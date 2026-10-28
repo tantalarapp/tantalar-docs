@@ -1,0 +1,14 @@
+services:
+  tantalar:
+    image: ghcr.io/tantalarapp/tantalar:${TANTALAR_IMAGE_TAG:?set TANTALAR_IMAGE_TAG}
+    ports:
+      - "127.0.0.1:8788:8790"
+    volumes:
+      - tantalar-data:/data
+      - tantalar-config:/config
+      - ./media:/media
+    restart: unless-stopped
+
+volumes:
+  tantalar-data:
+  tantalar-config:

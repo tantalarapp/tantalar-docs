@@ -1,0 +1,8 @@
+---
+import ThemeProvider from '@astrojs/starlight/components/ThemeProvider.astro';
+---
+<script is:inline>
+  // Keep Starlight's theme switcher. Choose dark only on the first visit.
+  try { if (!localStorage.getItem('starlight-theme')) localStorage.setItem('starlight-theme', 'dark'); } catch {}
+</script>
+<ThemeProvider />

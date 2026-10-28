@@ -1,0 +1,9 @@
+services:
+  tantalar:
+    cap_add:
+      - NET_ADMIN
+      - SYS_ADMIN
+    security_opt:
+      - apparmor=unconfined
+    environment:
+      TANTALAR_INSTALL_VPN_TOOLS: "1"

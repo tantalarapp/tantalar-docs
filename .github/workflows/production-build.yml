@@ -1,0 +1,31 @@
+name: Production build artifact
+# Manual artifact build only. This workflow does not deploy.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.repository == 'tantalarapp/tantalar-docs' && github.ref == 'refs/heads/main'
+    environment: production
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build production artifact
+        run: pnpm build
+        env:
+          PUBLIC_POSTHOG_KEY: phc_x9gbbpNvitKDHvodBjSSMbMyJi6biiAE62iBzasUbPyV
+          PUBLIC_POSTHOG_HOST: https://eu.i.posthog.com
+          PUBLIC_POSTHOG_SEARCH_TERMS: 'false'
+      - run: pnpm check:links
+      - run: pnpm check:spelling
+      - uses: actions/upload-artifact@v4
+        with:
+          name: production-site
+          path: dist/
