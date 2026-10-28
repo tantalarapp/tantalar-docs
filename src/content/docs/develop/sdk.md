@@ -32,6 +32,8 @@ runPlugin(definePlugin({
     subscriptions: [],
     entry: { command: 'node dist/plugin.js' },
   }),
+  mount() {},
+  unmount() {},
   handlers: {
     'org.example.capability.weather.current': async () => ({
       city: 'Example City',

@@ -6,9 +6,11 @@ sidebar:
 
 A `.tpk` is a gzip-compressed tar archive. Put `manifest.json` at its root. Include built assets and runtime dependencies. Packaging does not run your build or install dependencies.
 
-From a built Tantalar source checkout, use the package CLI:
+From the Tantalar source checkout root, install dependencies and build the workspace modules. Then use the package CLI:
 
 ```sh
+pnpm install
+pnpm typecheck
 node scripts/plugin-package.mjs pack --dir ./prepared-plugin --out ./plugin.tpk
 node scripts/plugin-package.mjs inspect --archive ./plugin.tpk
 sha256sum ./plugin.tpk

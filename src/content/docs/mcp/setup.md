@@ -8,7 +8,7 @@ Tantalar exposes an MCP server for compatible AI clients. Start with read-only a
 
 ## Create a connection
 
-1. Open **Administration → Integrations → MCP**.
+1. Open **Control → Integrations → MCP**.
 2. Create a read-only key.
 3. Run the protocol test.
 4. Choose **Copy configuration with key**.

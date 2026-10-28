@@ -28,6 +28,8 @@ The package root must contain `manifest.json`. Validate it with `validateManifes
 | `subscriptions` | Events the plugin subscribes to. |
 | `entry` | Runtime command and optional arguments. |
 
+`provides` must list at least one capability. A capability cannot appear in both `provides` and `requires`.
+
 The host rejects protocol mismatches and unresolved capabilities before mounting. A missing or ambiguous provider prevents resolution. Capability declarations limit contract calls; they do not restrict operating-system access.
 
 For uploads, keep script paths inside the package and use the Node interpreter. Absolute paths and traversal are rejected. Include the built script and all runtime dependencies.

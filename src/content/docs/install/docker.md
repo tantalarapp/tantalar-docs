@@ -22,7 +22,7 @@ docker compose pull
 docker compose up -d
 ```
 
-The example binds host port **8788** to loopback only. Open `http://127.0.0.1:8788` on the Docker host. On a remote host, use an authenticated HTTPS reverse proxy or a private SSH tunnel. Do not expose an unfinished installation to the internet.
+The example binds host port **8790** to loopback only. Open `http://127.0.0.1:8790` on the Docker host. On a remote host, use an authenticated HTTPS reverse proxy or a private SSH tunnel. Do not expose an unfinished installation to the internet.
 
 ## PostgreSQL
 
@@ -52,8 +52,8 @@ Run these commands from the installation directory:
 ```sh
 docker compose ps
 docker compose logs --tail=100 tantalar
-curl --fail http://127.0.0.1:8788/healthz
-curl --fail http://127.0.0.1:8788/readyz
+curl --fail http://127.0.0.1:8790/healthz
+curl --fail http://127.0.0.1:8790/readyz
 ```
 
 Readiness can fail while startup is in progress. If it continues to fail, inspect the logs. Complete [first run](/install/first-run/) when the app is ready.

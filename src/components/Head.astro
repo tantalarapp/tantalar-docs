@@ -2,55 +2,11 @@
 import Head from '@astrojs/starlight/components/Head.astro';
 const key = import.meta.env.PUBLIC_POSTHOG_KEY;
 const host = import.meta.env.PUBLIC_POSTHOG_HOST;
-const searchTerms = import.meta.env.PUBLIC_POSTHOG_SEARCH_TERMS === 'true';
 ---
 <Head />
-{key && host && <meta name="tantalar-analytics" content={JSON.stringify({ key, host, searchTerms })} />}
+{key && host && <meta name="tantalar-analytics" content={JSON.stringify({ key, host })} />}
 <script>
+  import { startAnalytics } from '../scripts/analytics';
   const config = document.querySelector<HTMLMetaElement>('meta[name="tantalar-analytics"]');
-  if (config) {
-    const { key, host, searchTerms } = JSON.parse(config.content);
-    const { default: posthog } = await import('posthog-js');
-    posthog.init(key, {
-      api_host: host, cookieless_mode: 'always', persistence: 'memory',
-      autocapture: false, capture_pageview: false, capture_pageleave: false,
-      disable_session_recording: true, person_profiles: 'never',
-      advanced_disable_feature_flags: true,
-      before_send: (event) => {
-        if (!event) return null;
-        event.properties.$current_url = location.origin + location.pathname;
-        event.properties.$referrer = '';
-        delete event.properties.$initial_referrer;
-        delete event.properties.$initial_current_url;
-        return event;
-      },
-      loaded: (client) => {
-        client.register({ surface: 'docs' });
-        // Never send URL query strings or fragments with page views.
-        client.capture('$pageview', { $current_url: location.origin + location.pathname, $referrer: '' });
-        let timer: ReturnType<typeof setTimeout>;
-        let sequence = 0;
-        document.addEventListener('input', (event) => {
-          const input = event.target;
-          if (!(input instanceof HTMLInputElement) || !input.closest('.pagefind-ui')) return;
-          const current = ++sequence;
-          clearTimeout(timer);
-          const query = input.value.trim();
-          if (!query) return;
-          timer = setTimeout(async () => {
-            try {
-              const modulePath = '/pagefind/pagefind.js';
-              const pagefind = await import(/* @vite-ignore */ modulePath);
-              const result = await pagefind.search(query);
-              if (current !== sequence) return;
-              client.capture('docs_search', {
-                result_count: result.results.length,
-                ...(searchTerms ? { query } : {}),
-              });
-            } catch { /* Search remains usable if analytics cannot count results. */ }
-          }, 500);
-        });
-      },
-    });
-  }
+  if (config) await startAnalytics(JSON.parse(config.content));
 </script>

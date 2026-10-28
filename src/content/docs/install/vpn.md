@@ -19,7 +19,7 @@ The override grants `NET_ADMIN` and `SYS_ADMIN` and removes the container's AppA
 
 ## Enable protection
 
-1. Open **Administration → Acquisition → VPN** and run the runtime check.
+1. Open **Control → Acquisition → VPN** and run the runtime check.
 2. Enable the native clients you want to protect.
 3. Export a WireGuard profile from your provider.
 4. Upload the profile and select the clients.

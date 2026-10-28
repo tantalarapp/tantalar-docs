@@ -13,7 +13,8 @@
     "preview": "astro preview --host 127.0.0.1",
     "check:links": "node scripts/check-links.mjs",
     "check:spelling": "cspell \"src/content/docs/**/*.{md,mdx}\" README.md CONTRIBUTING.md",
-    "test": "playwright test"
+    "test": "playwright test",
+    "check:samples": "node scripts/check-samples.mjs"
   },
   "dependencies": {
     "astro": "7.3.1",

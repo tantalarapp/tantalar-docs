@@ -32,3 +32,11 @@ The link check verifies built local links, including fragments and downloaded ex
 The tests use a built static site and a loopback server. CI does not deploy the site. Do not add tokens or production credentials to a pull request.
 
 Contributions use CC BY 4.0, including code samples and configuration. See [LICENSE](LICENSE).
+
+To check TypeScript samples against a built Tantalar source checkout, run:
+
+```sh
+pnpm check:samples /path/to/tantalar
+```
+
+Build that checkout with `pnpm install` and `pnpm typecheck` first. This optional check uses its SDK declarations and TypeScript compiler.

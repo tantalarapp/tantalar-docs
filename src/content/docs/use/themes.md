@@ -4,7 +4,7 @@ sidebar:
   order: 6
 ---
 
-Open **Settings → Appearance**. Choose a light or dark foundation and a preset theme. Adjust data density if you need more space between controls.
+Open **Control → System → Appearance**. Choose a light or dark foundation and a preset theme. Adjust data density if you need more space between controls.
 
 Use custom colour controls to preview changes. Save a theme to keep it for later. Applying a preset does not change saved themes.
 
