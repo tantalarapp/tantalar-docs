@@ -5,7 +5,7 @@ import { load } from 'cheerio';
 export default async function checkTestBuild() {
   const $ = load(await readFile('dist/index.html', 'utf8'));
   const meta = $('meta[name="tantalar-analytics"]').attr('content');
-  if (process.env.DOCS_ANALYTICS_TEST) {
+  if (process.env.DOCS_ANALYTICS_TEST === '1') {
     const config = meta ? JSON.parse(meta) : {};
     if (config.host !== 'https://analytics.example.test' || config.key !== 'phc_test_fixture') {
       throw new Error('Analytics tests require a built fixture key and the fake analytics host. No server will start.');
@@ -18,7 +18,7 @@ export default async function checkTestBuild() {
       else {
         const text = await readFile(path, 'utf8');
         if (/phc_(?!test_fixture)[a-zA-Z0-9]+/.test(text)) throw new Error(`Non-fixture analytics token in ${path}. No server will start.`);
-        if (!process.env.DOCS_ANALYTICS_TEST && /phc_|i\.posthog\.com/.test(text)) throw new Error(`Analytics code in default build: ${path}`);
+        if (process.env.DOCS_ANALYTICS_TEST !== '1' && /phc_|i\.posthog\.com/.test(text)) throw new Error(`Analytics code in default build: ${path}`);
       }
     }
   }

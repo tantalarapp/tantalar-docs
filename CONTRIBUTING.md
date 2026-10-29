@@ -40,3 +40,5 @@ pnpm check:samples /path/to/tantalar
 ```
 
 Build that checkout with `pnpm install` and `pnpm typecheck` first. This optional check uses its SDK declarations and TypeScript compiler.
+
+The site replaces two Starlight components: `src/components/ThemeProvider.astro` and `src/components/ThemeSelect.astro`. They keep the theme choice out of browser storage until a reader picks a theme. On each Starlight upgrade, compare them with `node_modules/@astrojs/starlight/dist/components/ThemeProvider.astro` and `ThemeSelect.astro`, and keep the `window.StarlightThemeProvider` and `starlight-theme-select` contracts.

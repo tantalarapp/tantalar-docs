@@ -68,5 +68,22 @@ for (const width of [1440, 390]) {
         await expect(page.locator('h1')).not.toHaveText('404');
       }
     });
+    test('theme selector works when storage is blocked or invalid', async ({ page }) => {
+      await page.addInitScript(() => localStorage.setItem('starlight-theme', 'blue'));
+      await page.goto('/');
+      await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+      await expect(page.locator('starlight-theme-select select').first()).toHaveValue('dark');
+      const errors: string[] = [];
+      page.on('pageerror', error => errors.push(error.message));
+      await page.addInitScript(() => {
+        Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('blocked', 'SecurityError'); } });
+      });
+      await page.goto('/install/docker/');
+      await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+      if (width < 800) await page.getByRole('button', { name: 'Menu' }).click();
+      await page.locator('starlight-theme-select select:visible').selectOption('light');
+      await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+      expect(errors).toEqual([]);
+    });
   });
 }

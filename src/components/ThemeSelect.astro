@@ -9,6 +9,21 @@
   </label>
 </starlight-theme-select>
 <script>
+  const themes = ['dark', 'light', 'auto'];
+  // Browsers that block site data throw on any storage access. Then the choice applies to this page only.
+  function readTheme() {
+    try {
+      const value = localStorage.getItem('starlight-theme');
+      return value && themes.includes(value) ? value : 'dark';
+    } catch {
+      return 'dark';
+    }
+  }
+  function writeTheme(value: string) {
+    try {
+      localStorage.setItem('starlight-theme', value);
+    } catch {}
+  }
   function applyTheme(preference: string) {
     document.documentElement.dataset.theme = preference === 'auto'
       ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : preference;
@@ -17,17 +32,17 @@
   class ThemeSelect extends HTMLElement {
     connectedCallback() {
       // Only an explicit selection writes a preference. First visits leave storage empty.
-      applyTheme(localStorage.getItem('starlight-theme') || 'dark');
+      applyTheme(readTheme());
       this.querySelector('select')?.addEventListener('change', (event) => {
         const value = (event.target as HTMLSelectElement).value;
-        localStorage.setItem('starlight-theme', value);
+        writeTheme(value);
         applyTheme(value);
       });
     }
   }
   customElements.define('starlight-theme-select', ThemeSelect);
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-    if (localStorage.getItem('starlight-theme') === 'auto') applyTheme('auto');
+    if (readTheme() === 'auto') applyTheme('auto');
   });
 </script>
 <style>
