@@ -1,0 +1,36 @@
+<starlight-theme-select>
+  <label>
+    <span class="sr-only">Select theme</span>
+    <select aria-label="Select theme">
+      <option value="dark">Dark</option>
+      <option value="light">Light</option>
+      <option value="auto">Auto</option>
+    </select>
+  </label>
+</starlight-theme-select>
+<script>
+  function applyTheme(preference: string) {
+    document.documentElement.dataset.theme = preference === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : preference;
+    for (const select of document.querySelectorAll<HTMLSelectElement>('starlight-theme-select select')) select.value = preference;
+  }
+  class ThemeSelect extends HTMLElement {
+    connectedCallback() {
+      // Only an explicit selection writes a preference. First visits leave storage empty.
+      applyTheme(localStorage.getItem('starlight-theme') || 'dark');
+      this.querySelector('select')?.addEventListener('change', (event) => {
+        const value = (event.target as HTMLSelectElement).value;
+        localStorage.setItem('starlight-theme', value);
+        applyTheme(value);
+      });
+    }
+  }
+  customElements.define('starlight-theme-select', ThemeSelect);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    if (localStorage.getItem('starlight-theme') === 'auto') applyTheme('auto');
+  });
+</script>
+<style>
+  select { background: var(--sl-color-bg-nav); color: var(--sl-color-text); border: 1px solid var(--sl-color-gray-5); border-radius: .25rem; padding: .5rem; font: inherit; min-height: 2.75rem; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+</style>

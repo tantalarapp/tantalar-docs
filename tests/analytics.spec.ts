@@ -2,9 +2,9 @@ import { test, expect } from '@playwright/test';
 import { gunzipSync } from 'node:zlib';
 
 const PUBLIC_POSTHOG_HOST = 'https://analytics.example.test';
-const allowed = new Set(['surface', 'result_count', '$lib', '$lib_version', 'token', 'distinct_id', '$device_id', '$session_id', '$pathname', '$host', 'timestamp', '$process_person_profile']);
+const allowed = new Set(['surface', 'result_count', '$lib', '$lib_version', 'token', 'distinct_id', '$device_id', '$session_id', '$pathname', '$host', 'timestamp', '$process_person_profile', '$cookieless_mode', '$raw_user_agent', '$timezone', '$current_url', '$browser', '$browser_version']);
 function permitted(key: string) {
-  return allowed.has(key) || /^(\$screen_|\$viewport_|\$browser|\$os)/.test(key) || key === '$device_type';
+  return allowed.has(key) || /^(\$screen_|\$viewport_|\$os)/.test(key) || key === '$device_type';
 }
 function decode(buffer: Buffer, url: string) {
   if (new URL(url).searchParams.get('compression') === 'gzip-js') return JSON.parse(gunzipSync(buffer).toString());
@@ -36,11 +36,6 @@ test('real SDK sends only allowed properties and one event per committed search'
       unexpected.push(url.href);
       return route.abort();
     }
-    if (request.isNavigationRequest() && url.pathname === '/') {
-      const response = await route.fetch();
-      const configuration = JSON.stringify({ key: 'local-test-fixture', host: PUBLIC_POSTHOG_HOST });
-      return route.fulfill({ response, body: (await response.text()).replace('<head>', `<head><meta name="tantalar-analytics" content='${configuration}'>`) });
-    }
     return route.continue();
   });
   await page.goto('/?utm_source=x&gclid=y&q=z#frag', { referer: 'https://referrer.example/path?private=value#ref' });
@@ -64,6 +59,10 @@ test('real SDK sends only allowed properties and one event per committed search'
   expect(searches[0].properties.result_count).toBeGreaterThan(0);
   expect(searches[1].properties.result_count).toBe(0);
   for (const event of events) {
+    expect(event.properties.$cookieless_mode).toBe(true);
+    expect(event.properties.$raw_user_agent).toBeTruthy();
+    expect(event.properties.$host).toBeTruthy();
+    expect(event.properties.$current_url).toBe('http://127.0.0.1:4388/');
     expect(event.properties.surface).toBe('docs');
     expect(event.properties.$process_person_profile).toBe(false);
     for (const [key, value] of Object.entries(event.properties)) {
@@ -75,4 +74,5 @@ test('real SDK sends only allowed properties and one event per committed search'
   }
   expect(unexpected).toEqual([]);
   expect(await context.cookies()).toEqual([]);
+  expect(await page.evaluate(() => ({ local: { ...localStorage }, session: { ...sessionStorage } }))).toEqual({ local: {}, session: {} });
 });

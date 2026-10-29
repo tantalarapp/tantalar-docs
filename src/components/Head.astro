@@ -6,7 +6,9 @@ const host = import.meta.env.PUBLIC_POSTHOG_HOST;
 <Head />
 {key && host && <meta name="tantalar-analytics" content={JSON.stringify({ key, host })} />}
 <script>
-  import { startAnalytics } from '../scripts/analytics';
+  if (import.meta.env.PUBLIC_POSTHOG_KEY && import.meta.env.PUBLIC_POSTHOG_HOST) {
+  const { startAnalytics } = await import('../scripts/analytics');
   const config = document.querySelector<HTMLMetaElement>('meta[name="tantalar-analytics"]');
   if (config) await startAnalytics(JSON.parse(config.content));
+  }
 </script>

@@ -1,6 +1,6 @@
 import type { PostHogConfig } from 'posthog-js';
 
-// Keep this switch separate from capture settings while the persistence choice is open.
+// Cookieless always is the approved persistence mode.
 const PERSISTENCE_MODE: 'cookieless' | 'memory' = 'cookieless';
 const persistenceConfig = (mode: 'cookieless' | 'memory'): Partial<PostHogConfig> =>
   mode === 'cookieless' ? { cookieless_mode: 'always', persistence: 'memory' } : { persistence: 'memory' };
@@ -8,9 +8,11 @@ const persistenceConfig = (mode: 'cookieless' | 'memory'): Partial<PostHogConfig
 const allowed = new Set([
   'surface', 'result_count', '$lib', '$lib_version', 'token', 'distinct_id',
   '$device_id', '$session_id', '$pathname', '$host', 'timestamp', '$process_person_profile',
+  '$cookieless_mode', '$raw_user_agent', '$timezone', '$current_url',
+  '$browser', '$browser_version',
 ]);
 function permitted(key: string) {
-  return allowed.has(key) || /^(\$screen_|\$viewport_|\$browser|\$os)/.test(key) || key === '$device_type';
+  return allowed.has(key) || /^(\$screen_|\$viewport_|\$os)/.test(key) || key === '$device_type';
 }
 
 export async function startAnalytics(config: { key: string; host: string }) {

@@ -12,7 +12,7 @@ export default defineConfig({
       { icon: 'github', label: 'Tantalar on GitHub', href: 'https://github.com/tantalarapp/tantalar' },
       { icon: 'open-book', label: 'GitHub Discussions', href: 'https://github.com/tantalarapp/tantalar/discussions' },
     ],
-    components: { Footer: './src/components/Footer.astro', Banner: './src/components/Banner.astro', Head: './src/components/Head.astro', ThemeProvider: './src/components/ThemeProvider.astro' },
+    components: { ThemeSelect: './src/components/ThemeSelect.astro', Footer: './src/components/Footer.astro', Banner: './src/components/Banner.astro', Head: './src/components/Head.astro', ThemeProvider: './src/components/ThemeProvider.astro' },
     customCss: ['./src/styles/custom.css'],
     sidebar: [
       { label: 'Overview', items: [{ label: 'Start here', slug: '' }, { slug: 'overview/concepts' }, { slug: 'overview/releases' }] },
