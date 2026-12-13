@@ -10,7 +10,7 @@ for (const width of [1440, 390]) {
       page.on('request', request => { if (/posthog|i\.posthog|\/_astro\/module\./.test(request.url())) analytics.push(request.url()); });
       await page.goto('/');
       await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-      for (const path of ['/', '/install/docker/']) {
+      for (const path of ['/', '/install/docker/', '/use/flows/']) {
         await page.goto(path);
         await expect(page.locator('.alpha-banner')).toContainText('Alpha');
         await expect(page.getByText('Content licensed under CC BY 4.0')).toBeVisible();
@@ -22,12 +22,15 @@ for (const width of [1440, 390]) {
           await page.locator('starlight-theme-select select:visible').selectOption(theme);
           if (width < 800) await page.getByRole('button', { name: 'Menu' }).click();
           await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+          const logo = page.locator('.site-title img:visible');
+          await expect(logo).toHaveCount(1);
+          await expect(logo).toHaveAttribute('src', new RegExp(`/logo-${theme}\\.`));
           expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
           const results = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa']).analyze();
           expect(results.violations).toEqual([]);
           if (artifacts) {
             await mkdir(artifacts, { recursive: true });
-            await page.screenshot({ path: `${artifacts}/${path === '/' ? 'home' : 'docker'}-${theme}-${width}.png`, fullPage: true });
+            await page.screenshot({ path: `${artifacts}/${path.split('/').filter(Boolean).pop() || 'home'}-${theme}-${width}.png`, fullPage: true });
           }
         }
       }

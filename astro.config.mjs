@@ -5,7 +5,7 @@ export default defineConfig({
   site: 'https://docs.tantalar.app',
   integrations: [starlight({
     title: 'Tantalar Docs', description: 'Install, use and extend Tantalar. Search, Manage, Play.',
-    logo: { src: './public/brand/wordmark.svg', replacesTitle: true },
+    logo: { dark: './public/brand/logo-dark.svg', light: './public/brand/logo-light.svg', replacesTitle: true },
     favicon: '/brand/favicon.svg',
     editLink: { baseUrl: `${DOCS_REPO}/edit/main/` },
     social: [

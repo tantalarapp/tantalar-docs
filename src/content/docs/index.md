@@ -30,6 +30,8 @@ Already running Tantalar? Read the [player guide](/use/player/), [configure acqu
 
 ## Extend your setup
 
+Use [Visual Flows](/use/flows/) to record each import or run a scheduled action.
+
 Connect a read-only [AI agent through MCP](/mcp/setup/). Build an extension with the [plugin SDK](/develop/sdk/).
 
 ## Alpha documentation
