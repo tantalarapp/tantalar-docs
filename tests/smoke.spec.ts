@@ -90,3 +90,14 @@ for (const width of [1440, 390]) {
     });
   });
 }
+
+test('search engines and AI assistants get the map of the site', async ({ page, request }) => {
+  expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap: https://docs.tantalar.app/sitemap-index.xml');
+  const map = await (await request.get('/llms.txt')).text();
+  const paths = [...map.matchAll(/\]\(https:\/\/docs\.tantalar\.app(\/[^)]*)\)/g)].map(match => match[1]!);
+  expect(paths.length).toBeGreaterThan(40);
+  for (const path of paths) expect((await request.get(path)).status(), path).toBe(200);
+  const data = async (path: string) => { await page.goto(path); return JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!); };
+  expect((await data('/')).name).toBe('Tantalar Docs');
+  expect((await data('/install/docker/')).itemListElement.at(-1).item).toBe('https://docs.tantalar.app/install/docker/');
+});
