@@ -32,7 +32,24 @@ A release is one download that an indexer offers.
 
 A **Rejected** release shows the reason, for example **Quality below the profile minimum**. If you want it anyway, select **Override**, read the reasons and select **Download anyway**. Some rejections have no **Override** button, for example a release that is no better than your current file.
 
+Tantalar replaces a file only with one of a higher resolution. To swap a bad file for another release of the same resolution:
+
+1. On the title's **Edit** page, set **Monitor** to **Unmonitored** and select **Save changes**. Otherwise Tantalar can choose a release before you do.
+2. Move the bad file out of the library folder.
+3. [Scan the library](/use/libraries/#scan-for-changes).
+4. Select **Search releases** on the title, then **Grab** on a different release.
+
+If you set **Monitor** back to **Monitored** later, check the [quality profile](/use/quality/) first. With **UHD**, Tantalar replaces a 1080p file with a 4K one.
+
 A **Blocked** release is one that you blocked in [Downloads](/use/downloads/#pause-retry-or-remove). To use it after all, select **Allow again**.
+
+If **Dispatch failed** appears after **Grab**, Tantalar could not start the download. Check these points:
+
+- For a Usenet release, you need [a news server](/use/acquisition/#usenet).
+- In **Control → Plugins**, **Native Torrent** or **Native Usenet** must not say **Disabled**. To turn it on, select **More → Enable**.
+- The folder under **Download roots** in **Control → Acquisition → Torrents** must exist.
+- You cannot download a torrent again while its files are in the torrent folder. Choose another release.
+- If you use qBittorrent or SABnzbd, [check the connection](/use/download-apps/#4-try-a-download).
 
 If no releases appear, check that you added an [indexer](/use/acquisition/#indexers) and that its **Interactive search** is on.
 

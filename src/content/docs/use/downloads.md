@@ -37,6 +37,8 @@ If a release is broken, select the arrow beside **Remove** and choose **Delete a
 
 ## Fix a failed download
 
+If you saw **Dispatch failed** when you selected **Grab**, the download is not on this page, because it never started. [See what to check](/use/titles/#choose-a-download-yourself).
+
 Failed downloads are also listed at the top of the page. **Acknowledge** takes one off that list. Its row stays in the queue.
 
 The **Detail** column says what went wrong. If it asks for another release and the title is **Monitored**, Tantalar tries one by itself at its next search. To do that now, choose **Delete and search again**. If it says how to fix the cause, do that, then select **Retry**. Three messages need more explanation:
@@ -49,17 +51,21 @@ The **Detail** column says what went wrong. If it asks for another release and t
 
 ## See what is missing
 
-The **Wanted** tab lists every monitored movie and episode that has no file. Every 15 minutes, Tantalar searches for 20 of those that are out. To search now, tick the rows and select **Auto search**, which downloads the best release for each one. To choose for yourself, select **Search releases** on a row.
+The **Wanted** tab lists every monitored movie and episode that has no file. Every 15 minutes, Tantalar searches for 20 of those that are already released. To search now, tick the rows and select **Auto search**, which downloads the best release for each one. To choose for yourself, select **Search releases** on a row.
 
 ## Limit downloads
 
 The **Settings** tab has separate limits for Usenet and torrents.
+
+<div class="settings">
 
 | Setting | At first | Effect |
 | --- | --- | --- |
 | **Simultaneous downloads** | 2 | More downloads wait as **Queued**. |
 | **Minimum free space** | 0 GB | If the disk has less room than this, Usenet downloads wait and new torrents are refused. |
 | **Maximum download size** | 0 GB, no limit | Tantalar refuses larger releases. |
+
+</div>
 
 Change a value, then select **Save Usenet** or **Save Torrents**.
 

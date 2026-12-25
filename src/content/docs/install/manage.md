@@ -17,7 +17,7 @@ The steps depend on how you installed Tantalar.
 
 On Linux, press `q` to close the log.
 
-On Windows, right-click the icon to open its menu.
+The icon is in the menu bar on a Mac, and in the taskbar next to the clock on Windows. On Windows, right-click it to open its menu.
 
 On a Mac or Windows, Tantalar runs only while you are signed in to the computer. The menu has **Start when I sign in**, which is on after the install.
 
@@ -38,7 +38,7 @@ In Docker, the settings are in `/config` and the rest is in `/data`. These folde
 
 ## Change the settings file
 
-You change almost everything in Tantalar itself. A few guides ask you to edit the settings file, `tantalar.yaml`. Spaces at the start of a line matter in this file. Copy them exactly as a guide shows them.
+You change almost everything in Tantalar itself. A few guides ask you to edit the settings file, `tantalar.yaml`. Spaces at the start of a line matter in this file. Copy them exactly as a guide shows them. Before you edit the file, save a copy of it under another name, so that you can put it back.
 
 **Mac, Windows and Linux:** open `tantalar.yaml` in the `config` folder inside [Tantalar's folder](#find-tantalars-files) with a text editor. On Windows, right-click the file, select **Open with** and choose **Notepad**. If you installed as root on Linux, run `sudo nano /var/lib/tantalar/config/tantalar.yaml`. Save the file, then [restart Tantalar](#restart-tantalar-and-read-its-log).
 

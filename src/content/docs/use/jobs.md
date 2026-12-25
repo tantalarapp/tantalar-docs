@@ -7,15 +7,19 @@ Jobs are the tasks that Tantalar runs by itself, such as scans, searches and bac
 
 ## What runs, and when
 
+<div class="settings">
+
 | Job | Default | What it does |
 |---|---|---|
-| **Missing media search** | Every 15 minutes | Looks for monitored movies and episodes that are out and have no file, 20 at a time. |
+| **Missing media search** | Every 15 minutes | Looks for [monitored](/use/titles/#start-or-stop-monitoring-many-titles) movies and episodes that are out and have no file, 20 at a time. |
 | **Quality upgrade search** | Every 6 hours | Looks for better copies of monitored titles that have a file, 20 files at a time. |
 | **Library scan** | Every 168 hours (one week) | Finds new and removed files. |
 | **Metadata refresh** | Daily at 03:00 UTC | Updates titles, release dates and artwork, up to 50 titles in each library. |
 | **Recycle-bin cleanup** | Daily at 04:30 UTC | Deletes recycled files that are past their limit. |
 | **Configuration backup** | Daily at 02:00 UTC | Saves a [backup](/install/backups/). |
 | **Run history cleanup** | Daily at 04:00 UTC | Deletes run records older than 30 days. |
+
+</div>
 
 Library scan, Metadata refresh and Recycle-bin cleanup have one job for each library, shown under **Scope**. Schedules use UTC, but **Next run** shows your local time.
 
@@ -31,6 +35,8 @@ On the **Schedules** tab, select **Run now** beside the job. The result appears 
 2. Under **Frequency**, choose **Interval** or **Daily**.
 3. Set the interval or the **Time (UTC)**.
 4. Select **Save schedule**.
+
+You cannot choose a day of the week. An **Interval** counts from the last run, so a weekly scan does not keep its hour. For a fixed hour, choose **Daily**.
 
 **Restore default** then appears beside the job and undoes your change. **Disable** stops the schedule, and **Enable** starts it again. Work that is already running continues.
 

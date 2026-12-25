@@ -63,6 +63,15 @@ When the page shows **Protected**, downloads go through the VPN. **Partly protec
 
 If Tantalar refuses the file, the page shows why. It refuses extra lines, such as `PostUp`, `PostDown` or `Table`. Delete them in a text editor and choose the file again. `DNS` must be an IP address, and `AllowedIPs` must be `0.0.0.0/0`, with or without `::/0`.
 
+### See the address yourself
+
+Tantalar does not show which address other people see. A torrent address check shows it: a web page that gives you a magnet link and then lists the address that connects. [ipleak.net](https://ipleak.net/) has one.
+
+1. On that page, select **Activate** under **Torrent Address detection**. Then right-click **this Magnet Link** and copy the link.
+2. In Tantalar, open **Control → Acquisition → Torrents** and select **Add Torrent job**.
+3. Type any **Title**, paste the link under **Magnet link, torrent URL or server path** and select **Add to Downloads**. After about ten seconds, Tantalar says **Download provider rejected the job**. That is normal, because the link has no movie.
+4. Go back to the web page. After a moment, a line with **IP:** appears under **Torrent Address detection**. It must not be the address that your server has without the VPN. If the server is in your home and you are too, that is the one under **Your IP addresses** at the top of the page. If you rent the server, your hosting provider shows it.
+
 ## If the page shows Blocked
 
 The VPN does not work, so Tantalar has stopped the protected downloads. This can take three minutes to appear. When the VPN is back, the page usually shows **Protected** again by itself. If it does not:
@@ -78,4 +87,4 @@ Protected downloads cannot reach your home network. If you run a program there t
 
 ## Stop using the VPN
 
-Turn off the **VPN** switch beside **Native Torrent** or **Native Usenet**, then select **Confirm direct connection**. From then on, other people can see your server's IP address. Turn the switch on again to use the saved file.
+Without the VPN, other people can see your server's IP address. Turn off the **VPN** switch beside **Native Torrent** or **Native Usenet**, then select **Confirm direct connection**. To use the saved file again, turn the switch on.

@@ -63,8 +63,15 @@ This works with an app that turns web requests into messages, such as [ntfy](htt
 2. Make a flow with the event `download.failed`.
 3. Select **Add block**, then **Custom HTTP request**. Leave **Method** on **POST**.
 4. Under **URL**, enter the address that the app gives you, such as `https://ntfy.sh/YOUR-TOPIC`. With ntfy.sh, everybody who knows the topic can read your messages, so choose a name that nobody can guess.
-5. Under **Body**, replace the text with `Download failed: ` and select `event.payload.error` under **Variables**.
-6. Turn on **Enabled** and select **Save**.
+5. Select **Add header**, then enter `Content-Type` and `text/plain`. Without it, the reason arrives in quotation marks.
+6. Under **Body**, replace the text with `Download failed: ` and select `event.payload.error` under **Variables**.
+7. Turn on **Enabled** and select **Save**.
+
+For Discord, allow `discord.com` and enter the address of your Discord webhook under **URL**. In step 5, enter `application/json` instead of `text/plain`. In step 6, enter this **Body**:
+
+```json
+{"content":"Download failed: {{event.payload.error}}"}
+```
 
 ## Test a flow
 

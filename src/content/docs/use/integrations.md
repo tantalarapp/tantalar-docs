@@ -35,15 +35,26 @@ curl -H "Authorization: Bearer YOUR_KEY" \
 
 `limit` is the number of events, and `typePrefix` keeps only those whose name begins with that text.
 
+<div class="settings">
+
 | Address | Scope | What you get |
 | --- | --- | --- |
 | `GET /api/v1/events` | `events.read` | Events, newest first. 100 at a time, or up to 500 with `limit`. |
 | `/api/v1/events/feed` | `events.read` | A WebSocket, a connection that stays open and sends each new event. |
 | `GET /api/v1/plugins` | `plugins.read` | The plugins on the server. |
-| `GET /api/v1/queue` | `queue.read` | The downloads. Each one has a `title` and a `jobId`. |
+| `GET /api/v1/queue` | `queue.read` | The downloads. Each one has a `title`, a `jobId` and a `state`. |
 | `POST /api/v1/queue/JOB_ID/actions` | `queue.write` | Changes one download. |
 
-To change a download, you need two keys, because a key has only one scope. Ask for the list with a `queue.read` key and find the `jobId` of the download. Then use a `queue.write` key. This pauses one download that is running:
+</div>
+
+To change a download, you need two keys, because a key has only one scope. Ask for the list with a `queue.read` key and find the `jobId` of the download. Its `state` is `queued`, `downloading`, `paused`, `completed` or `failed`. With the program `jq`, this command shows the `jobId` of each download that is running:
+
+```sh
+curl -s -H "Authorization: Bearer YOUR_KEY" "http://YOUR-SERVER:8790/api/v1/queue" \
+  | jq -r '.jobs[] | select(.state == "downloading") | .jobId'
+```
+
+Then use a `queue.write` key. This pauses one download that is running:
 
 ```sh
 curl -X POST -H "Authorization: Bearer YOUR_KEY" -H "Content-Type: application/json" \

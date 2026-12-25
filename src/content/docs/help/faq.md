@@ -27,7 +27,7 @@ Not yet. Tantalar is in alpha, so an update can break something. [Make a backup]
 
 No. It has no usage tracking and no adverts. It does contact outside services to do its work:
 
-- To find titles, posters and descriptions, it sends the names of your movies and series to Tantalar's metadata service, which passes them to TMDB. If you enter your own TMDB key, it asks TMDB directly. Posters come from TMDB.
+- To find titles, posters and descriptions, it sends the names of your movies and series to Tantalar's metadata service, which passes them to TMDB. That service also sees your server's IP address. If you enter your own TMDB key, it asks TMDB directly. Posters come from TMDB.
 - When it starts for the first time, it downloads from GitHub the tools that unpack your downloads. Outside Docker, it also downloads the tool that converts video.
 - It contacts the indexers and Usenet servers that you add. A torrent also connects it to trackers and to other people who share the same torrent.
 - If you use a VPN, it asks `api.ipify.org` which address the outside world sees.

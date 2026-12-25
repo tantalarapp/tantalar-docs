@@ -5,7 +5,7 @@ description: Add your media folders, scan them, and choose where new titles go.
 
 A library is a folder of movies or series. Add one for movies and one for series, and their titles appear in Media.
 
-Tantalar matches a file without help when the name gives the title and the year, or the series and the episode number, as `S01E01` or `1x01`:
+Tantalar knows which movie or episode a file is when its name gives the title and the year, or the series and the episode number, as `S01E01` or `1x01`:
 
 ```text
 Movies/Sintel (2010)/Sintel (2010) 1080p.mkv
@@ -37,7 +37,7 @@ After you rename or move files or folders inside the library, scan again. A file
 
 ### If files are missing
 
-A disk or network share that is not connected looks like deleted files. So Tantalar keeps the records of missing files when a disk can be the reason, for example if more than five titles lose files at once, or if a folder that held several movies or folders is now empty. The row then says so. Connect the disk and scan again.
+A disk or network share that is not connected looks like deleted files. So Tantalar keeps the records of missing files when a disk can be the reason. That is so if more than five titles lose files at once, or if a folder that held several movies or folders is now empty. The row then says so. Connect the disk and scan again.
 
 If you deleted the files yourself, look at the row:
 

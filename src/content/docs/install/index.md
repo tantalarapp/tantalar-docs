@@ -3,7 +3,7 @@ title: Install Tantalar
 description: Install Tantalar on a Mac, a Windows PC or a Linux computer, or run it with Docker.
 ---
 
-Install Tantalar on the computer that holds your movies and series. Your other devices connect to that computer, so it must be on while you watch. On a Mac or Windows PC, you must also be signed in to the computer.
+Install Tantalar on the computer that holds your movies and series. Your other devices connect to that computer, so it must be on and [awake](#keep-the-computer-awake) while you watch. On a Mac or Windows PC, Tantalar runs only while you are signed in to the computer, so sign in again after each restart.
 
 For a NAS or a home server, use [Docker](/install/docker/) or read the [Unraid steps](/install/unraid/).
 
@@ -75,13 +75,25 @@ To let Tantalar add downloads there too, use `o+rwX`. If your media is in your h
 
 ### On a server with a public address
 
-Tantalar answers only on the server itself, because the first person to open it creates the administrator account. Run this command on your own computer, with your user name on the server and its address, and leave it open. Then open `http://localhost:8790` on your own computer.
+On such a server, you can open Tantalar only from the server itself, because the first person to open it creates the administrator account. Run this command on your own computer, with your user name on the server and its address, and leave it open. Then open `http://localhost:8790` on your own computer.
 
 ```sh
 ssh -L 8790:localhost:8790 YOU@YOUR-SERVER
 ```
 
-Some rented cloud servers do not show Tantalar their public address, so it answers everyone. There, keep port 8790 closed in the provider's firewall until you have your account.
+On some rented cloud servers, Tantalar cannot see that the address is public, so anyone can open it. There, keep port 8790 closed in the provider's firewall until you have your account.
+
+## Keep the computer awake
+
+Your other devices cannot reach a computer that sleeps, and Tantalar does not keep it awake.
+
+- **Windows 11:** Open **Settings → System → Power & battery → Screen, sleep & hibernate timeouts**. Under **Make my device sleep after**, choose **Never**. A laptop has this setting twice: change the one for when it is plugged in.
+- **Mac laptop:** Open **System Settings → Battery → Options** and turn on **Prevent automatic sleeping on power adapter when the display is off**.
+- **Other Macs:** Open **System Settings → Energy** and turn on **Prevent automatic sleeping when the display is off**.
+
+Older versions of macOS use other names. [Apple's page](https://support.apple.com/guide/mac-help/mchle41a6ccd/mac) shows them when you choose your version at the top.
+
+Keep a laptop open and plugged in.
 
 ## Open Tantalar
 
@@ -91,7 +103,9 @@ To find that address:
 
 - **Mac:** Hold the Option key and select the Wi-Fi icon at the top of the screen. The address is beside **IP Address**.
 - **Windows:** Open **Settings → Network & internet**. Select **Wi-Fi** and then your network, or select **Ethernet**. The address is beside **IPv4 address**.
-- **Linux:** The install command shows it at the end.
+- **Linux:** The install command shows it at the end. To see it again, run `hostname -I`.
+
+If the address stops working one day, look it up again. Your router can give the computer a new one.
 
 Now [set up Tantalar](/install/first-run/).
 
@@ -105,9 +119,9 @@ Make a backup, then install Tantalar again in the same way. [Update Tantalar](/i
 
 Your settings, database and downloads stay in [Tantalar's folder](/install/manage/#find-tantalars-files), unless you delete them too. Your media folders always stay as they are.
 
-**Windows:** Open **Settings → Apps → Installed apps**, find Tantalar, select the three dots beside it and then **Uninstall**. To delete the settings, database and downloads too, paste `%LOCALAPPDATA%` into the address bar of File Explorer, press Enter and delete the folder `Tantalar Server`.
+**Windows:** Open **Settings → Apps → Installed apps**, find Tantalar, select the three dots beside it and then **Uninstall**. On Windows 10, the page is called **Apps & features**: select Tantalar there, then **Uninstall**. To delete the settings, database and downloads too, paste `%LOCALAPPDATA%` into the address bar of File Explorer, press Enter and delete the folder `Tantalar Server`.
 
-**Mac and Linux:** Run this command. Use `sudo sh` if you installed Tantalar as root. To delete the settings, database and downloads too, add `--delete-data` at the end.
+**Mac and Linux:** Run this command in a terminal, even if you dragged the app to **Applications**. If you only move the app to the Bin, its tools and the setting that starts it when you sign in stay behind. If you installed Tantalar as root, write `sudo sh` in place of `sh`. To delete the settings, database and downloads too, add `--delete-data` at the end.
 
 ```sh
 curl -fsSL https://tantalar.app/install.sh | sh -s -- --uninstall

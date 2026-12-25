@@ -26,11 +26,15 @@ To stop looking for a version, remove it from **Wanted versions** and save. If i
 
 ## Use a 4K file that you already have
 
-If you have a movie as a 1080p file and a 4K file, tell Tantalar which one is the 4K copy. If the 4K file is in another library, first [choose that library for 4K](#keep-4k-files-in-another-library).
+If you have a movie as a 1080p file and a 4K file, tell Tantalar which one is the 4K copy. You do this for one movie at a time. If the 4K file is in another library, first [choose that library for 4K](#keep-4k-files-in-another-library).
 
-1. On the movie's **Edit** page, add **4K** under **Wanted versions** and select **Save changes**.
-2. Under **Files**, set **File version** to **4K**.
-3. Choose the 4K file under **Catalog file** and select **Match file**. If Tantalar asks to rename the file, select **Confirm move**.
+1. On the movie's **Edit** page, set **Monitor** to **Unmonitored**. Otherwise Tantalar can download a 4K copy before you finish.
+2. Add **4K** under **Wanted versions** and select **Save changes**.
+3. Under **Files**, set **File version** to **4K**.
+4. Choose the 4K file under **Catalog file** and select **Match file**. If Tantalar asks to rename the file, select **Confirm move**.
+5. If you want Tantalar to look for better copies, set **Quality profile** to **HD, prefer 1080p** and **Monitor** back to **Monitored**, then save. With **UHD, prefer 2160p**, Tantalar replaces the 1080p file with a second 4K copy.
+
+A scan cannot tell the copies apart. It leaves the second file in [Matching](/use/matching/), as **Suspected duplicate** if both are in one folder. Do not select **Keep both** there, because that makes the file a second **Default** copy.
 
 ## Choose the copy to play
 
@@ -41,6 +45,8 @@ If you select **Play** instead, Tantalar can choose for you:
 - In **Movies**, each copy has its own card, with a label such as **4K**. Tantalar plays the copy on the card, except in two cases: only the other copy plays on your device without converting, or the copy on the card is above a [bitrate ceiling](/use/playback/#settings) that you changed.
 - On **Home**, a movie has one card. It starts the best copy that plays on your device without converting. If there is none, it starts the copy that is easiest to convert, usually the 1080p one.
 
+A [Jellyfin app](/use/jellyfin-clients/) shows the movie once, with the copies as versions named **Default** and **4K**. Choose one in the app's version menu. An app without that menu plays one of them, and you cannot set which. To give a TV only 4K copies, keep them in [a library of their own](#keep-4k-files-in-another-library). Then [add a viewer account](/use/users/#add-a-person) that can open only that library, and sign in with it in the app on the TV.
+
 ## Keep 4K files in another library
 
 A separate library lets you put 4K files on another disk, or [share them with only some people](/use/users/).
@@ -49,7 +55,7 @@ A separate library lets you put 4K files on another disk, or [share them with on
 2. Open **Control → Acquisition → Version profiles** and select **Edit** on **4K**.
 3. Choose the new **Library** and select **Save profile**.
 
-New 4K downloads go there. Files that you already have stay where they are. With two movie libraries, also [choose where new titles go](/use/libraries/#choose-where-new-titles-go).
+New 4K downloads go there. Tantalar does not move the files that you already have. With two movie libraries, also [choose where new titles go](/use/libraries/#choose-where-new-titles-go).
 
 To make a version with your own name and qualities, select **Create profile** on the same page. You can delete it when no movie, download or file uses it.
 

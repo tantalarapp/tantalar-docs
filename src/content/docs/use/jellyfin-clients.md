@@ -7,7 +7,7 @@ Apps made for Jellyfin, another media server, can play your Tantalar library on 
 
 ## Turn it on
 
-Jellyfin apps can connect after you add two lines to the settings file. On [Unraid](/install/unraid/) with our file, this is done already.
+Jellyfin apps can connect after you add two lines to the settings file. On [Unraid](/install/unraid/) with our Compose file, this is done already.
 
 :::caution
 Never open port 8096 on your router. Passwords and movies cross this connection without encryption, so keep it on your home network. To watch from elsewhere, [use a private connection](/use/remote-playback/).
@@ -63,6 +63,8 @@ You see the same libraries as in the browser.
 
 Movies and episodes that the app can play arrive in full quality. Tantalar converts the others, to at most 1080p at home and 720p elsewhere. Findroid plays only original files, so [use the browser](/use/player/) for a movie that your phone cannot play.
 
+If you keep [several copies](/use/versions/) of a movie, choose one in the app's version menu.
+
 Your place in a movie, what you have watched and your favourites are the same in the app and in the browser. A heart on a season or an episode marks the whole series.
 
 These parts stay in the browser:
@@ -70,7 +72,7 @@ These parts stay in the browser:
 - playlists
 - similar titles and pages for actors
 - subtitle files that lie beside a movie. Subtitles inside the movie work.
-- everything in **Control**, also for administrators
+- everything in **Control**, even for administrators
 
 While a movie is being converted, you cannot turn on its subtitles.
 
@@ -87,7 +89,7 @@ On an Android phone or tablet, Findroid can download a movie or episode, for exa
 1. Open **Control → System → Jellyfin clients** and find the device under **Signed-in devices**.
 2. Select **Revoke**, then **Sign out app**.
 
-The app is signed out, but movies that Findroid downloaded stay on the phone. The owner can sign in again with their password. To prevent that, [reset the password](/use/users/#reset-a-password) or [deactivate the account](/use/users/#stop-somebodys-access).
+The app is signed out, but movies that Findroid downloaded stay on the phone. The person can sign in again with their password. To prevent that, [reset the password](/use/users/#reset-a-password) or [deactivate the account](/use/users/#stop-somebodys-access).
 
 ## If the app cannot connect
 

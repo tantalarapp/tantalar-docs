@@ -17,16 +17,16 @@ Create an account with an indexer first. Its account or API page shows an addres
 4. Enter the **API key**. Tantalar cannot search without one.
 5. Select **Save indexer**, then **Test** on its row.
 
-If the test fails, the page shows why. If it works, you get the message **… is reachable**. To read it, select the [button with four small squares](/use/notifications/#read-your-messages) beside **Back to Media**, which then has a dot.
+If the test fails, the page shows why. If it works, you get the message **… is reachable**. To read it, select the [button with four small squares](/use/notifications/#read-your-messages) beside **Back to Media**. The button has a dot when a new message waits.
 
 Select **Edit** on the indexer to change these settings. All except **Priority** and the two search switches are under **Show advanced settings**.
 
 | Setting | What it does |
 | --- | --- |
-| **Priority** | Starts at 25. It decides only between two releases that are otherwise equal, also in size: Tantalar takes the one from the indexer with the lower number. Give the indexer that you prefer a number below 25. |
+| **Priority** | Starts at 25. When two releases are equal in every other way, size included, Tantalar takes the one from the indexer with the lower number. Give the indexer that you prefer a number below 25. |
 | **Searches per window**, **Window (seconds)** | Keep you within the limit of your account. For 100 searches a day, enter 100 and 86400. |
 | **Categories** | Limits searches to the category numbers that you enter, separated by commas. Empty uses the normal ones for movies and series. |
-| **Retention (days)** | Enter how many days your Usenet provider keeps files, on each Usenet indexer. Automatic searches then skip older ones. 0 means no limit. |
+| **Retention (days)** | On each Usenet indexer, enter how many days your Usenet provider keeps files. Automatic searches then skip older releases. 0 means no limit. |
 | **Automatic search** | Tantalar uses this indexer when it searches by itself. |
 | **Interactive search** | Tantalar uses this indexer when you select **Search releases**. |
 
@@ -40,7 +40,7 @@ A Usenet provider sells access to a news server, which holds the files. You get 
 4. Set **Connections**, from 1 to 32, within your provider's limit. It starts at 4.
 5. Select **Test connection**. When you see **Connected to …**, select **Save server**.
 
-You can add a second provider for when the first one lacks a part or does not answer. Tantalar tries it last. To change the order, edit **Priority** under **Show advanced settings**: the lowest number comes first.
+You can add a second provider, for when the first one is missing part of a download or does not answer. Tantalar tries it last. To change the order, edit **Priority** under **Show advanced settings**: the lowest number comes first.
 
 ### Check that repair and unpacking work
 
@@ -60,7 +60,9 @@ Torrents are on from the start. To stop them, turn off **Allow internet download
 
 ### Choose the folder for torrents
 
-In Docker, or if your library is on a second disk, choose a folder on the library's disk. The library and the torrent folder can then share one file, so a movie takes up space only once. If the disk cannot do that, for example with exFAT, Tantalar makes a copy. Do this before your first torrent, because you cannot change the folder while a torrent uses it. On Unraid, skip these steps: the folder is `downloads/torrent` in your `data` share.
+On Unraid, skip this section: the folder is `downloads/torrent` in your `data` share.
+
+In Docker, or if your library is on a second disk, choose a folder on the library's disk. The library and the torrent folder can then share one file, so a movie takes up space only once. If the disk cannot do that, for example with exFAT, Tantalar makes a copy. Do this before your first torrent, because you cannot change the folder while a torrent uses it.
 
 1. Make a folder called `torrents` on the library's disk, but not inside a folder that you added as a library. In Docker, put it beside your movie and series folders, such as `/srv/media/torrents` beside `/srv/media/movies`.
 2. On the **Torrents** page, select **Set download root**.
@@ -83,7 +85,7 @@ Tantalar downloads the files but does not add them to your library. [Downloads](
 
 To try your setup, [search releases](/use/titles/#choose-a-download-yourself) for a movie.
 
-From then on, Tantalar looks for monitored movies and episodes that have no file, 20 of them every 15 minutes. It downloads the best release that fits the title's [quality profile](/use/quality/), renames it and adds it to Media.
+Tantalar also searches by itself. Every 15 minutes, it looks for 20 monitored movies and episodes that have no file. It downloads the best release that fits the title's [quality profile](/use/quality/), renames it and adds it to Media.
 
 If nothing downloads, check that:
 

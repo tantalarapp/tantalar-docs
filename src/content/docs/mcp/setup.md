@@ -16,16 +16,16 @@ It depends on where the agent runs:
   ssh -L 8642:localhost:8642 YOU@YOUR-SERVER
   ```
 
-- **In all other cases, also with Docker:** first [open an address](#open-an-address-for-another-computer).
+- **In all other cases, and always with Docker:** first [open an address](#open-an-https-address).
 
-## Open an address for another computer
+## Open an HTTPS address
 
-Tantalar accepts agents from another computer only through HTTPS, also inside your home. So you need a reverse proxy, a web server that gives other services an HTTPS address, such as Caddy or Nginx Proxy Manager. The guide of your proxy shows how to get an HTTPS address.
+Tantalar accepts agents from another computer only through HTTPS, even inside your home. With Docker, an agent on the same computer needs HTTPS too. So you need a reverse proxy, a web server that gives other services an HTTPS address, such as Caddy or Nginx Proxy Manager. The guide of your proxy shows how to get an HTTPS address. If you have no proxy, it is easier to [install Tantalar without Docker](/install/), because an agent on the same computer then connects directly.
 
 1. If Tantalar runs in Docker, open your Compose file. Under `ports`, copy the line for 8790 and change 8790 to 8642 in both places. Then run `docker compose up -d`.
 2. In your reverse proxy, send an address of your own, such as `https://agents.example.com`, to port 8642 on the server. Do not add a sign-in page to this address, because an agent cannot use it. Do not open port 8642 on your router.
 3. In **Control → Integrations → MCP**, select **Show server settings**, then **Show advanced settings**.
-4. If the proxy runs on the same computer, and neither the proxy nor Tantalar runs in Docker, skip this step. Otherwise, change **Bind address** to `0.0.0.0`, so that the proxy can reach Tantalar.
+4. Change **Bind address** to `0.0.0.0`, so that the proxy can reach Tantalar. Skip this step only if the proxy and Tantalar run on the same computer, both without Docker.
 5. Turn on **Traffic uses a trusted reverse proxy with TLS**.
 6. In **Client endpoint**, enter your address, such as `https://agents.example.com/`.
 7. Select **Apply configuration**. The page now shows **Server ready** and your address.
@@ -44,7 +44,7 @@ Tantalar accepts agents from another computer only through HTTPS, also inside yo
 
 Paste the configuration into your agent's MCP settings. If the agent asks for each part, enter the address, the header name `x-tantalar-key` and the key.
 
-For Claude Code, run this instead. `YOUR_ADDRESS` is your address, such as `http://localhost:8642/`. `YOUR_KEY` is the text after `x-tantalar-key` in the configuration that you copied.
+For Claude Code, run this instead. Take both values from the configuration that you copied: `YOUR_ADDRESS` is after `"url"`, and `YOUR_KEY` is after `x-tantalar-key`.
 
 ```sh
 claude mcp add --scope user --transport http tantalar YOUR_ADDRESS --header "x-tantalar-key: YOUR_KEY"

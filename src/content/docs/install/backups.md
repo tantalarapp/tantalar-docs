@@ -9,7 +9,7 @@ Every day, Tantalar saves your settings, accounts, library records and watch his
 Backup files are not encrypted. They hold your saved passwords and API keys, for example the password of your Usenet account. Store them where only you can read them.
 :::
 
-A backup does not contain your movies and series, your downloads, or plugins that you installed yourself. After a restore on a new server, install those plugins again. It also leaves out two parts of the [settings file](/install/manage/#change-the-settings-file), `flows` and `remote`. If you edited them, keep a copy of that file too.
+A backup does not contain your movies and series, your downloads, or plugins that you installed yourself. After a restore on a new server, install those plugins again. A backup also leaves out two parts of the [settings file](/install/manage/#change-the-settings-file), `flows` and `remote`. If you edited them, keep a copy of that file too.
 
 ## Download a backup
 
@@ -22,12 +22,16 @@ Your browser downloads your backup, a file such as `tantalar-configuration-2026-
 
 Set these on the same page, then select **Save backup settings**.
 
+<div class="settings">
+
 | Setting | Default | What it does |
 |---|---|---|
 | **Enable automatic backups** | On | Makes the scheduled copies. |
 | **Schedule (UTC)** | `daily 02:00` | Use `daily` and a time in UTC, or an interval such as `every 24h`. If Tantalar is off then, it makes the copy when it starts again. |
 | **Backup directory** | `backups` in Tantalar's data folder (`/data/backups` in Docker, `/sqlite/backups` on Unraid) | In Docker, choose a folder that your Compose file mounts. Files elsewhere are lost when the container is recreated. |
-| **Automatic backups to retain** | 7 | Deletes the oldest automatic copies. `0` keeps them all. Copies that you make yourself stay until you delete them. |
+| **Automatic backups to retain** | 7 | Keeps this many automatic copies and deletes older ones. `0` keeps them all. Copies that you make yourself stay until you delete them. |
+
+</div>
 
 ## Restore a backup
 
@@ -35,7 +39,7 @@ Set these on the same page, then select **Save backup settings**.
 A restore replaces the current settings, accounts and saved passwords. Changes since the backup are lost, and every browser and Jellyfin app must sign in again.
 :::
 
-1. Make sure that the server runs the Tantalar version that made the backup. Tantalar refuses a file from a version that stores its data in another way.
+1. Make sure that the server runs the Tantalar version that made the backup. Tantalar refuses a file from a version that stores its data in another way. It then says **Configuration database schema differs** and changes nothing.
 2. On **Configuration and backups**, choose the file under **Configuration file**.
 3. Select **Validate and import**, then confirm.
 4. When you see **Restart required**, [restart Tantalar](/install/manage/#restart-tantalar-and-read-its-log). To stop the restore instead, select **Cancel pending import** first.
@@ -44,6 +48,16 @@ A restore replaces the current settings, accounts and saved passwords. Changes s
 To use a file that is already in the backup folder, select **Show server backup restore**, enter its full path, such as `/data/backups/YOUR_FILE.json` in Docker, and select **Validate and restore**.
 
 Before a restore, Tantalar saves the current state as a file that starts with `configuration-safety-`. To go back, restore that file with **Show server backup restore** too. It is in the `data` folder inside [Tantalar's folder](/install/manage/#find-tantalars-files). In Docker, it is in `/data` (`/sqlite` on Unraid), and `docker compose exec tantalar ls -lt /data` lists the newest files first. The file holds your saved passwords and stays there until you delete it.
+
+### If your backup is from an older version
+
+On a computer that does not have Tantalar yet, install that version, restore the backup, then [update Tantalar](/install/update/). Do not install it over a newer version, because it cannot open the newer database.
+
+The backup does not say which version made it, but its name has the date. On the [releases page](https://github.com/tantalarapp/tantalar/releases), look for the newest version before that date. If you were still on an older version then, use that one.
+
+- **Mac and Windows:** open the old version on that page and download `Tantalar-mac.dmg` or `Tantalar-windows.exe`.
+- **Docker:** [choose the version yourself](/install/docker/#stay-on-one-version).
+- **Linux without Docker:** [ask for help](/help/troubleshooting/#ask-for-help) with this.
 
 ### Move to a new computer or server
 
@@ -111,7 +125,7 @@ docker compose exec -T db pg_dump -U tantalar -Fc tantalar > tantalar.dump
 docker compose cp tantalar:/data/.secrets.json ./tantalar-secrets.json
 ```
 
-The second command copies your saved passwords. If Docker cannot find the file, there is nothing to copy.
+If the first command shows an error, `tantalar.dump` is not a usable backup. The second command copies your saved passwords. If Docker cannot find the file, there is nothing to copy.
 
 To restore on a new server, first start Tantalar there and copy the passwords into it:
 
@@ -123,6 +137,8 @@ Then restore the database. On the same server, you need only these commands:
 
 ```sh
 docker compose stop tantalar
-docker compose exec -T db pg_restore -U tantalar -d tantalar --clean --if-exists < tantalar.dump
+docker compose exec -T db pg_restore -U tantalar -d postgres --clean --create --exit-on-error < tantalar.dump
 docker compose up -d
 ```
+
+The second line replaces the present database with the one in `tantalar.dump`. If the file is missing or empty, the line stops and changes nothing.

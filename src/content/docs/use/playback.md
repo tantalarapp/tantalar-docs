@@ -19,6 +19,8 @@ A Jellyfin app that plays the original file carries on. To end that, [sign the a
 
 Change the settings under **Playback policy**, then select **Apply policy**. They apply to the next movie that someone starts.
 
+<div class="settings">
+
 | Setting | Default | What it does |
 | --- | --- | --- |
 | **Prefer direct play** | On | Plays a file as it is when the browser can. Off converts everything that people watch in a browser. |
@@ -31,7 +33,9 @@ Change the settings under **Playback policy**, then select **Apply policy**. The
 | **Idle session timeout** | 60 seconds | Ends a session when the viewer's device stops answering for this long. |
 | **Transcode cache limit for each stream** | 10 GB | Disk space for each movie that is being converted. |
 
-If long movies stop part-way, raise **Transcode cache limit for each stream**. That happens in Safari, on an iPhone or iPad and in Jellyfin apps, and in every browser if Tantalar runs on Windows. At home, a higher limit can also give converted movies a better picture.
+</div>
+
+Long movies can stop part-way in Safari, on an iPhone or iPad, and in Jellyfin apps. If Tantalar runs on Windows, they can stop in every browser. To prevent that, set **Transcode cache limit for each stream** to 4 GB for each hour of your longest movie, such as 16 GB for four hours. If people at home choose a **Quality** above 1080p, use 12 GB for each hour. The default is enough for a movie of two and a half hours in 1080p.
 
 After you change a ceiling, Tantalar also converts files above it that the browser could play as they are. Jellyfin apps still get such files as they are, unless the viewer chooses a smaller quality in the app.
 
@@ -39,7 +43,14 @@ Unless a viewer chooses a **Quality** in the player, a converted picture is at m
 
 If you use a reverse proxy, a program that gives Tantalar its own web address, it must send the viewer's address in the `X-Forwarded-For` header, as Caddy and Nginx Proxy Manager do. Without the header, everyone counts as at home. With it, you can count as elsewhere even on your own network, so use an address such as `http://192.168.1.20:8790` there.
 
-To see whether one movie would be converted, and why, go to **Playback compatibility check**. Type its name in **Catalog item**, choose it and select **Check playback**.
+### See whether a movie is converted
+
+Under **Playback compatibility check**, type the movie's name in **Catalog item**, choose it and select **Check playback**.
+
+- **Decision** says **Direct play** if the browser can play the file as it is, or **HLS transcode** if Tantalar converts it. **Reason** says why.
+- **Video** shows how hard that is. `remux` is light work, because the picture stays as it is. `to H.264` is heavy work. The name in brackets after it is `libx264` for the processor. Any other name there is the graphics card.
+
+The check is for a basic browser, which plays only H.264 in MP4 files. To see what your own device gets, play the movie and select **Info** in the player.
 
 ## Convert with a graphics card
 
@@ -53,15 +64,15 @@ A graphics card takes the conversion work off the processor. On a Windows or Lin
 | **VideoToolbox ready** | The graphics of your Mac |
 | **No verified GPU encoder** | The processor |
 
-**GPU readings unavailable** is normal for every card that is not from NVIDIA.
+While the card converts a movie, the page says **active** in place of **ready**. For a movie that plays as it is, it stays **ready**. **GPU readings unavailable** is normal for every card that is not from NVIDIA.
 
 On Linux, Intel and AMD graphics are often closed to normal users. If you did not install as root, run `sudo usermod -aG video,render "$USER"` and restart the computer.
 
-In Docker, you need a [Compose file](/install/docker/), and you must share the card with Tantalar first. On Unraid, [edit the stack](/install/unraid/#3-choose-your-folders) and select **Compose Up** instead of running the last command.
+In Docker, you need a [Compose file](/install/docker/), and you must share the card with Tantalar first. On Unraid, select the stack's icon, then **Edit Stack**, and add the lines on the **Compose** tab. Select **Okay**, then the icon and **Compose Up**. You do not need the `docker compose up -d` command below.
 
 ### Intel or AMD in Docker
 
-The server must run Linux, and `ls /dev/dri` must list `renderD128`.
+The server must run Linux, and `ls /dev/dri` must list `renderD128`. If it does not, the server has no driver loaded for the card, or the graphics are turned off in its BIOS.
 
 1. In your Compose file, add these lines to the `tantalar` service:
 
@@ -76,7 +87,7 @@ The server must run Linux, and `ls /dev/dri` must list `renderD128`.
    docker compose up -d
    ```
 
-**GPU acceleration** now says **VAAPI ready** or **Quick Sync ready**. If it does not, the image may have no driver for your card yet, and the processor does the work.
+**GPU acceleration** now says **VAAPI ready** or **Quick Sync ready**. If it does not, the image may have no driver for your card yet, and the processor does the work. If you set `PUID` and `PGID`, Tantalar can still use the card, unless the group `root` owns `renderD128`.
 
 ### NVIDIA in Docker
 
@@ -102,8 +113,8 @@ The server must run Linux, and `ls /dev/dri` must list `renderD128`.
 
 ## Add a subtitle file to a movie
 
-Put the file beside the movie and give it the same name, with the language before the ending: `Sintel (2010).en.srt` for `Sintel (2010).mkv`. SRT and VTT files of up to 5 MB work. The subtitle appears in the player the next time someone starts the movie.
+Put the file beside the movie and give it the same name, with the language before the ending: `Sintel (2010).en.srt` for `Sintel (2010).mkv`. SRT and VTT files of up to 5 MB work. Write the language as a code of two or three letters, such as `de` or `ger` for German. Tantalar ignores a file with a whole word there, such as `German`. The subtitle appears in the browser player the next time someone starts the movie. Jellyfin apps do not show it.
 
 ## Turn off Media
 
-If everyone watches in another app, turn off the **Tantalar Media** switch. People can then no longer browse or play in the browser. Control and Jellyfin apps keep working.
+If everyone watches in another app, turn off the **Tantalar Media** switch in **Control → Playback**. People can then no longer browse or play in the browser. Control and Jellyfin apps keep working.

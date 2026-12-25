@@ -3,7 +3,7 @@ title: Sync with Trakt and Simkl
 description: Link your Trakt or Simkl account, so that what you watch in one place counts in the other.
 ---
 
-Trakt and Simkl keep a list of everything you watch. Link your account, and each time you select **Sync now**, Tantalar adds what you finished to that list. What the list has as watched becomes watched in Tantalar too.
+Trakt and Simkl keep a list of everything you watch. Link your account, and each time you select **Sync now**, Tantalar adds what you finished to that list. What the list has as watched becomes watched in Tantalar too. Tantalar cannot read watched titles from a file or from another service.
 
 ## Set up a service
 

@@ -29,11 +29,15 @@ Media and Control keep separate messages.
 
 Select the bell in the menu, then **Settings**. Change what you need and select **Save preferences**. The settings are yours alone, and they apply in Media and Control.
 
+<div class="settings">
+
 | Setting | At first | What it does |
 | --- | --- | --- |
 | **Show in-app notifications** | On | Off removes the dot. Messages still go into the panel. |
 | **Minimum severity** | Success | With **Warning** or **Error**, less serious messages no longer cause a dot. |
 | **Downloads**, **Imports**, **Plugins**, **VPN**, **Indexers** | On | Off stops the server's messages about that subject. Only administrators have these. |
+
+</div>
 
 Administrators also have **Position**, **Maximum visible** and **Display duration**. They change only the messages that pop up during the setup, so you can leave them.
 

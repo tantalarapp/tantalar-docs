@@ -9,7 +9,7 @@ There are two access levels. A **Viewer** can use Media and watch the libraries 
 
 ## Add a person
 
-For a child, first put the children's movies in a folder of their own and [add it as a library](/use/libraries/#add-a-library).
+For a child, first put the children's movies in a folder of their own and [add it as a library](/use/libraries/#add-a-library). Make that folder beside your movie folder, not inside it. Otherwise everyone who can open both libraries sees those movies twice.
 
 1. Open **Control → People** and select **Add person**.
 2. Enter a **Username** and a **Temporary password** of at least 8 characters.
@@ -57,4 +57,4 @@ Everybody has this page. Select your name in the menu to open **Your account**.
 - **Start page:** For administrators. Choose whether Tantalar opens in **Control** or **Media**.
 - **Watch history:** Connect Trakt or Simkl. See [watch history](/use/watch-history/).
 
-Tantalar signs you out when you close the browser, unless the browser reopens your last tabs when you start it, and at the latest after 7 days. If you tick **Remember me** when you sign in, you stay signed in for 30 days.
+Tantalar signs you out when you close the browser, and at the latest after 7 days. A browser that reopens your last tabs when it starts keeps you signed in until then. If you tick **Remember me** when you sign in, you stay signed in for 30 days.

@@ -53,7 +53,7 @@ docker run -d --name tantalar --restart unless-stopped \
 
 ## Run Tantalar as your own user
 
-In Docker, Tantalar runs as root, so root owns the files that it downloads into your media folder. To make them yours, add your user and group numbers to the `tantalar` service in `compose.yml`, at the same depth as `ports:`. The commands `id -u` and `id -g` show them. If `environment:` is already in the file, add only the two lines below it.
+In Docker, Tantalar runs as root, so root owns the files that it downloads into your media folder. To make them yours, add your user and group numbers to the `tantalar` service in `compose.yml`, with as many spaces in front as `ports:`. The commands `id -u` and `id -g` show them. If `environment:` is already in the file, add only the two lines below it.
 
 ```yaml
     environment:
@@ -98,7 +98,7 @@ To get a new version, see [Update Tantalar](/install/update/).
 
 ## Stay on one version
 
-`docker compose pull` normally gets the newest version. To choose the version yourself, save [compose.sqlite.yml](/examples/compose.sqlite.yml) as `compose.yml` instead, and make your changes in it again. It runs the version that the first command writes into `.env`, a hidden text file in the same folder:
+`docker compose pull` normally gets the newest version. To choose the version yourself, save [compose.sqlite.yml](/examples/compose.sqlite.yml) as `compose.yml` instead, and make your changes in it again. The first command below writes the version into `.env`, a hidden text file in the same folder. Put the version that you want in place of `0.0.1-alpha.1`:
 
 ```sh
 (export TANTALAR_IMAGE_TAG=0.0.1-alpha.1 && echo "TANTALAR_IMAGE_TAG=$TANTALAR_IMAGE_TAG" >> .env)

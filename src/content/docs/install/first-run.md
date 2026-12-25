@@ -47,7 +47,7 @@ After you finish, select **Setup** at the top of Control to change your answers.
 
 ## Restore from a backup instead
 
-Use this when you move Tantalar to a new server. The [backup](/install/backups/) must come from the same Tantalar version. If the old server has an older one, [update it](/install/update/) and make a new backup.
+Use this when you move Tantalar to a new server. If the old server still works, [update it](/install/update/) and make a new [backup](/install/backups/), because both servers need the same Tantalar version. If the old server no longer works, first install [the version that made your backup](/install/backups/#if-your-backup-is-from-an-older-version) on the new one.
 
 1. On the first screen, select **Restore from a backup instead**.
 2. Create a temporary account and select **Create account and continue**. The backup replaces it.

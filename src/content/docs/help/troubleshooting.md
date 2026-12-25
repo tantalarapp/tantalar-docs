@@ -18,6 +18,7 @@ Read the reason first:
 | `address already in use` or `port is already allocated` (Docker) | In `compose.yml`, change `"8790:8790"` to `"8791:8790"`. Run `docker compose up -d`, then open `http://localhost:8791`. |
 | `does not exist, but this database data does` (Docker) | The settings file names a database that is not there. The message lists the ones that Tantalar found. Put the right path under `database.sqlite.path` in [the settings file](/install/manage/#change-the-settings-file), then restart Tantalar. It has deleted nothing. |
 | `needs … MB of free disk space to keep a copy of your database` | Free that much space, then start Tantalar again. |
+| A line number, such as `at line 3, column 1` | [The settings file](/install/manage/#change-the-settings-file) has a mistake on that line, usually in the spaces at its start. Correct it, or put your copy of the file back, and restart Tantalar. In Docker, the copy commands also work while the container is stopped or keeps restarting. |
 
 ## Another device cannot open Tantalar
 
@@ -51,7 +52,7 @@ Open **Control → Acquisition → Downloads** and find the download in the **Qu
 
 - **Verifying**, **Repairing**, **Extracting** or **Importing**: Tantalar is still working on it. Wait until the row disappears.
 - **Failed**: the **Detail** column gives the reason. [See what to do](/use/downloads/#fix-a-failed-download).
-- **No row**: turn on **Show history**. If **Import handoff** says **Imported**, the file is in your library. Search for the title in Media.
+- **No row**: turn on **Show history**. If **Import handoff** says **Imported**, the file is in your library. Search for the title in Media. If that column is empty, somebody removed the download before Tantalar added it. [Choose a release](/use/titles/#choose-a-download-yourself) again.
 
 ## A download cannot be repaired or unpacked
 

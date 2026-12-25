@@ -30,12 +30,14 @@ The **Health** column shows the state of each plugin.
 | Healthy | The plugin works. |
 | Degraded | The plugin does not answer. Select **Details** to see why and what to do. |
 | Starting, Restarting | Tantalar is starting the plugin. Wait a minute. |
-| Failed | The plugin crashed too often, so Tantalar stopped starting it. Restart it. If **Details** shows a **Last failure** with the words **package verification failed**, its files have changed: uninstall it and [install it again](/plugins/install/). |
+| Failed | The plugin crashed too often, so Tantalar stopped starting it. Restart it. |
 | Disabled | An administrator turned the plugin off. |
+
+If **Details** on a failed plugin shows a **Last failure** with the words **package verification failed**, its files have changed. Uninstall it and [install it again](/plugins/install/).
 
 To restart a built-in plugin, select **More → Restart**. This stops its work in progress, including downloads. For a plugin that you installed, select **More → Disable**, then **More → Enable**.
 
-If you select **More → Disable**, the plugin's feature stops and stays off, also after a restart. To get it back, select **More → Enable**.
+If you select **More → Disable**, the plugin's feature stops and stays off, even after a restart. To get it back, select **More → Enable**.
 
 ## Add a plugin
 

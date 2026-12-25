@@ -26,12 +26,14 @@ You can stop there. Downloads are optional.
 
 - **Fix a movie that shows the wrong title:** [match it again](/use/matching/).
 - **Find and download a movie or series:** [set up downloads](/use/acquisition/), then [add the title](/use/titles/).
+- **Get 4K, or save disk space with smaller files:** [choose a quality](/use/quality/).
 - **Give your family their own accounts:** [add people](/use/users/).
 - **Watch away from home:** [connect safely from outside](/use/remote-playback/).
 - **Keep your watched list in Trakt or Simkl:** [link your account](/use/watch-history/).
 - **Send downloads through a VPN:** [set up a VPN](/install/vpn/).
 - **Let Tantalar do things by itself:** [make a flow](/use/flows/).
 - **Connect other software:** use [a script or a webhook](/use/integrations/), [an AI agent](/mcp/) or [a plugin](/plugins/).
+- **Change when Tantalar scans and searches:** [edit its jobs](/use/jobs/).
 - **Protect your settings:** [make a backup](/install/backups/).
 - **Get a new version:** [update Tantalar](/install/update/).
 - **Solve a problem:** [see the common ones](/help/troubleshooting/).

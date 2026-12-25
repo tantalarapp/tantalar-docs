@@ -6,7 +6,7 @@ description: Get a new version of Tantalar and keep your settings, accounts and 
 An update keeps your settings, accounts and library. Before you start:
 
 1. Write down [the exact version that you have](/overview/releases/#see-which-version-you-have). You need it if you want to go back.
-2. [Download a backup](/install/backups/#download-a-backup) and keep it on another device, in case the server itself breaks. To go back to the old version, you use the copy that the steps below make. If the backup buttons are disabled or fail, use the steps for a [large database](/install/backups/#back-up-a-large-database) or [PostgreSQL](/install/backups/#back-up-postgresql).
+2. [Download a backup](/install/backups/#download-a-backup) and keep it on another device, in case the server itself breaks. If the button fails, use the steps for a [large database](/install/backups/#back-up-a-large-database). The steps below make another copy, which takes you back to the old version. With PostgreSQL, use [its own steps](/install/backups/#back-up-postgresql) instead, and keep that copy: it is also your way back.
 
 ## On a Mac, Windows or Linux computer
 
@@ -17,7 +17,7 @@ Run the same [install command](/install/) as the first time, or download the app
 If you [stay on one version](/install/docker/#stay-on-one-version) or use PostgreSQL, first open `.env`, a hidden text file beside your Compose file. After `TANTALAR_IMAGE_TAG=`, enter [the new version](/overview/releases/). On Unraid, follow [its own steps](/install/unraid/#update).
 
 :::caution
-If you use PostgreSQL and your Compose file has no volume for `/data`, an update deletes your saved passwords and plugins. [Copy them out first](https://github.com/tantalarapp/tantalar/blob/main/docs/deploy.md#postgresql-mode).
+If you use PostgreSQL, look under `volumes:` in the `tantalar` service of your Compose file. If no line there ends in `:/data`, an update deletes your saved passwords and plugins. [Copy them out first](https://github.com/tantalarapp/tantalar/blob/main/docs/deploy.md#postgresql-mode).
 :::
 
 Run this in the folder with your Compose file. With PostgreSQL, leave out the first line.
@@ -43,7 +43,7 @@ The first line saves a copy of the database and prints its name. Write the name 
 
 Then run the same [`docker run` command](/install/docker/#start-it-without-a-compose-file) as before. Your data is in the volumes, so it stays.
 
-Keep the volume names of your first command. With a different name, Tantalar starts empty.
+Keep the names after `-v` from your first command, such as `tantalar-data`. With a different name, Tantalar starts empty.
 
 ## If the new version does not work
 
@@ -72,7 +72,7 @@ On Linux without Docker, ask for help with this. The `before-update` folder has 
    docker compose up -d
    ```
 
-With PostgreSQL, [restore your own copy](/install/backups/#back-up-postgresql) instead. On Unraid, follow [its own steps](/install/unraid/#go-back-to-the-old-version).
+With PostgreSQL, do step 1 and skip step 2. Then run the three commands under [Back up PostgreSQL](/install/backups/#back-up-postgresql) that start with `docker compose stop tantalar`. They restore your `tantalar.dump`. On Unraid, follow [its own steps](/install/unraid/#go-back-to-the-old-version).
 
 ### With Docker, without a Compose file
 

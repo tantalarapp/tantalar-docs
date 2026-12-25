@@ -13,13 +13,13 @@ Each movie and series has a quality profile, which sets the resolutions that Tan
 | **HD** | 1080p, 720p | 1080p |
 | **UHD** | 2160p, 1080p | 2160p |
 
-2160p is the same as 4K. Movies start on **UHD** and series on **HD**. If you do not have a 4K screen, change your movies to **HD**, because 4K files are much larger.
+2160p is the same as 4K. **Any quality** also accepts movies that somebody recorded in a cinema; the other two never do.
+
+Movies start on **UHD** and series on **HD**. If you do not have a 4K screen, change your movies to **HD**, because 4K files are much larger.
 
 1. Open **Control → Media → Managed titles** and select **Edit** on the title.
 2. Under **Monitoring and quality**, choose the **Quality profile**. The menu calls them **HD, prefer 1080p** and **UHD, prefer 2160p**.
 3. Select **Save changes**.
-
-**Any quality** also accepts movies that somebody recorded in a cinema. The other two never do.
 
 ## Change what a profile accepts
 
