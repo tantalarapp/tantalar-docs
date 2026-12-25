@@ -5,6 +5,8 @@ description: Run Tantalar with Docker Compose, choose your media folder, and use
 
 Run Tantalar with Docker on a NAS, a home server or a Raspberry Pi 4 or 5. You need a 64-bit system and Docker with Docker Compose. If a command answers `permission denied` on Linux, [let your user run Docker](https://docs.docker.com/engine/install/linux-postinstall/) first.
 
+On a Windows PC, use the [Windows installer](/install/#windows) instead. Some commands on this page do not work in PowerShell.
+
 ## Start Tantalar
 
 1. Make a folder called `tantalar` and save [compose.yml](https://github.com/tantalarapp/tantalar/releases/latest/download/compose.yml) in it.

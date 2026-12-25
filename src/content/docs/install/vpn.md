@@ -69,12 +69,12 @@ Tantalar does not show which address other people see. A torrent address check s
 
 1. On that page, select **Activate** under **Torrent Address detection**. Then right-click **this Magnet Link** and copy the link.
 2. In Tantalar, open **Control → Acquisition → Torrents** and select **Add Torrent job**.
-3. Type any **Title**, paste the link under **Magnet link, torrent URL or server path** and select **Add to Downloads**. After about ten seconds, Tantalar says **Download provider rejected the job**. That is normal, because the link has no movie.
+3. Type any **Title**, paste the link under **Magnet link, torrent URL or server path** and select **Add to Downloads**. Within about ten seconds, Tantalar says **Download provider rejected the job**. That is normal, because the link has no movie.
 4. Go back to the web page. After a moment, a line with **IP:** appears under **Torrent Address detection**. It must not be the address that your server has without the VPN. If the server is in your home and you are too, that is the one under **Your IP addresses** at the top of the page. If you rent the server, your hosting provider shows it.
 
 ## If the page shows Blocked
 
-The VPN does not work, so Tantalar has stopped the protected downloads. This can take three minutes to appear. When the VPN is back, the page usually shows **Protected** again by itself. If it does not:
+The VPN does not work, so Tantalar has stopped the protected downloads. This can take three minutes to appear. When the VPN is back, the page usually shows **Protected** again by itself. If it does not, for example because Tantalar restarted in the meantime:
 
 1. Check that your VPN account is active, then select **Retry connection**.
 2. If that does not help, download a new file from your provider and select **Replace WireGuard file**. Choose the file and select **Connect**.
