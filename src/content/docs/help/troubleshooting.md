@@ -18,13 +18,13 @@ Read the reason first:
 | `address already in use` or `port is already allocated` (Docker) | In `compose.yml`, change `"8790:8790"` to `"8791:8790"`. Run `docker compose up -d`, then open `http://localhost:8791`. |
 | `does not exist, but this database data does` (Docker) | The settings file names a database that is not there. The message lists the ones that Tantalar found. Put the right path under `database.sqlite.path` in [the settings file](/install/manage/#change-the-settings-file), then restart Tantalar. It has deleted nothing. |
 | `needs … MB of free disk space to keep a copy of your database` | Free that much space, then start Tantalar again. |
-| A line number, such as `at line 3, column 1` | [The settings file](/install/manage/#change-the-settings-file) has a mistake on that line, usually in the spaces at its start. Correct it, or put your copy of the file back, and restart Tantalar. In Docker, the copy commands also work while the container is stopped or keeps restarting. |
+| A line number, such as `at line 3, column 1` | [The settings file](/install/manage/#change-the-settings-file) has a mistake on that line or the next one, usually in the spaces at the start. Correct it, or put your copy of the file back, and restart Tantalar. In Docker, the copy commands also work while the container is stopped or keeps restarting. |
 
 ## Another device cannot open Tantalar
 
 1. On the computer that runs Tantalar, open `http://localhost:8790`. If that fails too, Tantalar is not running.
 2. On the other device, use [the computer's own address](/install/#open-tantalar), such as `http://192.168.1.20:8790`. `localhost` always means the device that you are holding.
-3. Allow Tantalar in the computer's firewall. On Windows, open **Windows Security → Firewall & network protection → Allow an app through firewall**, select **Change settings** and tick **Node.js JavaScript Runtime**. On Linux, open port 8790, and port 8096 for Jellyfin apps.
+3. Allow Tantalar in the computer's firewall. On Windows, open **Windows Security → Firewall & network protection → Allow an app through firewall**, select **Change settings** and tick **node.exe**, the program that runs Tantalar. It can also be called **Node.js JavaScript Runtime**. On Linux, open port 8790, and port 8096 for Jellyfin apps.
 4. Open [the settings file](/install/manage/#change-the-settings-file) and look at `host`. With `127.0.0.1`, only the computer itself can connect. With `0.0.0.0`, other devices can too. Restart Tantalar after a change.
 
 The Linux install sets `127.0.0.1` on a server with a public address. Read [Security](/help/security/) before you change it there.

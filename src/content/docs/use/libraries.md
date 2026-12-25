@@ -15,8 +15,8 @@ Series/The Beverly Hillbillies/Season 01/The Beverly Hillbillies - S01E01.mkv
 ## Add a library
 
 1. Open **Control → Media → Libraries** and select **Add library**.
-2. Select **Folder**, open the folder and select **Use this folder**. On a Mac, Windows or Linux computer, the list starts with your home folder and other drives. You can also type a path, such as `/Users/anna/Movies` or `D:\Movies`. A whole Windows drive, such as `D:\`, does not work, so put the movies in a folder on it first.
-3. Check the **Library name** and choose the **Media type**: **Movies**, **Series**, or **Mixed media** for a folder that holds both.
+2. Select **Folder**, open the folder and select **Use this folder**. On a Mac, Windows or Linux computer, the list starts with your home folder and other drives. You can also type a path, such as `/Users/anna/Movies` or `D:\Movies`. On Windows, the list then says **No folder here matches**, but you can still save. A whole Windows drive, such as `D:\`, does not work, so put the movies in a folder on it first.
+3. Check the **Library name**. On Windows, Tantalar fills in the whole path, so type a shorter name, such as `Movies`. Then choose the **Media type**: **Movies**, **Series**, or **Mixed media** for a folder that holds both.
 4. Select **Save library**. Tantalar scans the folder.
 
 When the scan finishes, the row shows a count, such as **4 files · 4 new**. If a title is missing or wrong in Media, [match the file](/use/matching/).

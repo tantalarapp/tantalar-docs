@@ -36,7 +36,7 @@ You need a 64-bit version of Windows.
 
 The first start downloads the tools that play video and unpack downloads. Then your browser opens Tantalar. While it runs, its icon stays in the taskbar, next to the clock. If you do not see it, select the arrow (**^**) there.
 
-If Windows asks about network access for **Node.js JavaScript Runtime**, the program that runs Tantalar, allow it, or your other devices cannot connect. This is the only step that needs administrator rights.
+If Windows asks about network access for **Node.js JavaScript Runtime** or **node.exe**, the program that runs Tantalar, allow it, or your other devices cannot connect. This is the only step that needs administrator rights.
 
 On Windows 11, a feature called **Smart App Control** can block Tantalar. The message then has no **Run anyway**. You cannot allow only one program, so turn the feature off under **Windows Security → App & browser control**, or use [Docker](/install/docker/). When it is off, Windows no longer blocks other unknown programs this way.
 
@@ -87,7 +87,7 @@ On some rented cloud servers, Tantalar cannot see that the address is public, so
 
 Your other devices cannot reach a computer that sleeps, and Tantalar does not keep it awake.
 
-- **Windows 11:** Open **Settings → System → Power & battery → Screen, sleep & hibernate timeouts**. Under **Make my device sleep after**, choose **Never**. A laptop has this setting twice: change the one for when it is plugged in.
+- **Windows 11:** Open **Settings → System → Power & battery**, which is called **Power** on some desktop PCs. Open the section that starts with **Screen, sleep**. Under **Make my device sleep after**, choose **Never**. A laptop has this setting twice: change the one for when it is plugged in.
 - **Mac laptop:** Open **System Settings → Battery → Options** and turn on **Prevent automatic sleeping on power adapter when the display is off**.
 - **Other Macs:** Open **System Settings → Energy** and turn on **Prevent automatic sleeping when the display is off**.
 
@@ -119,7 +119,7 @@ Make a backup, then install Tantalar again in the same way. [Update Tantalar](/i
 
 Your settings, database and downloads stay in [Tantalar's folder](/install/manage/#find-tantalars-files), unless you delete them too. Your media folders always stay as they are.
 
-**Windows:** Open **Settings → Apps → Installed apps**, find Tantalar, select the three dots beside it and then **Uninstall**. On Windows 10, the page is called **Apps & features**: select Tantalar there, then **Uninstall**. To delete the settings, database and downloads too, paste `%LOCALAPPDATA%` into the address bar of File Explorer, press Enter and delete the folder `Tantalar Server`.
+**Windows:** Open **Settings → Apps → Installed apps**, find Tantalar, select the three dots beside it and then **Uninstall**. On Windows 10, the page is called **Apps & features**: select Tantalar there, then **Uninstall**. To delete the settings, database and downloads too, paste `%LOCALAPPDATA%` into the address bar of File Explorer, press Enter and delete the folder `Tantalar Server`. The box **Delete the application data** in the uninstaller does not delete them.
 
 **Mac and Linux:** Run this command in a terminal, even if you dragged the app to **Applications**. If you only move the app to the Bin, its tools and the setting that starts it when you sign in stay behind. If you installed Tantalar as root, write `sudo sh` in place of `sh`. To delete the settings, database and downloads too, add `--delete-data` at the end.
 

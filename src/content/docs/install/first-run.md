@@ -27,8 +27,8 @@ The first person to open the address creates the administrator account. Create y
 A whole drive, such as `D:\`, does not work. If your movies are directly on the drive, first make a folder there, such as `D:\Movies`, and move them into it.
 
 1. On **Libraries**, select **Add library**.
-2. Select **Folder**, open the folder that holds your movies and select **Use this folder**. On a Mac, Windows or Linux computer, the list starts with your home folder and other drives. For a folder that is not in the list, type its path. In Docker, your media is under `/media`.
-3. Check the **Library name** and choose the **Media type**: **Movies**, **Series** or **Mixed media**.
+2. Select **Folder**, open the folder that holds your movies and select **Use this folder**. On a Mac, Windows or Linux computer, the list starts with your home folder and other drives. For a folder that is not in the list, type its path. On Windows, the list then says **No folder here matches**, but you can still save. In Docker, your media is under `/media`.
+3. Check the **Library name**. On Windows, Tantalar fills in the whole path, so type a shorter name, such as `Movies`. Then choose the **Media type**: **Movies**, **Series** or **Mixed media**.
 4. Select **Save library**.
 
 Tantalar checks the folder and scans it. The row then shows a count, such as **4 files · 4 new**. Add your series the same way.
