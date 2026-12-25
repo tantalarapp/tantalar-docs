@@ -43,7 +43,7 @@ test('real SDK sends only allowed properties and one event per committed search'
   await page.getByRole('button', { name: 'Search', exact: true }).click();
   const input = page.locator('.pagefind-ui__search-input');
   await input.fill('Wire');
-  await expect(page.locator('.pagefind-ui__message')).toContainText('results for Wire');
+  await expect(page.locator('.pagefind-ui__message')).toContainText(/results? for Wire/);
   await input.fill('WireGuard');
   await expect(page.locator('.pagefind-ui__message')).toContainText('result');
   expect(events.filter(e => e.event === 'docs_search')).toHaveLength(0);

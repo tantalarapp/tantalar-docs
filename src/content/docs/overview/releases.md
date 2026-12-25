@@ -1,13 +1,22 @@
 ---
 title: Versions and release notes
-sidebar:
-  order: 2
+description: The current version of Tantalar, and where to see which version you have.
 ---
 
-These docs cover the latest alpha only. The current application version is **0.0.1-alpha.1** (0.0.1 Alpha).
+The current application version is **0.0.1-alpha.1** (0.0.1 Alpha). These docs cover the latest alpha only.
 
-Check your installed version before following a guide. Read the [public release notes](https://github.com/tantalarapp/tantalar/releases) for changes and available image tags.
+## See which version you have
 
-Use a published version tag with `ghcr.io/tantalarapp/tantalar`. Do not assume that `latest` names an alpha release. Verify that your chosen tag exists before installation.
+On a computer, the short version is at the top of every page in Tantalar, beside the word **Media** or **Control**.
 
-Alpha updates can change data formats. Follow [upgrades and backups](/install/backups/) before changing versions.
+For the exact number, open **Control → System → Health** and select **Show advanced diagnostics**. It is in the row **Tantalar**.
+
+If a guide does not match your screen, you probably have an older version. [Update Tantalar](/install/update/).
+
+## See what changed
+
+Each version has its own notes on the [releases page](https://github.com/tantalarapp/tantalar/releases).
+
+## What alpha means
+
+Tantalar is unfinished. A new version can change features, settings and the way your data is stored, so [make a backup](/install/backups/) before every update.

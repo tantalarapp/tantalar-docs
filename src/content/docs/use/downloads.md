@@ -1,0 +1,70 @@
+---
+title: Downloads
+description: Follow, pause, retry and remove downloads, and limit the space they use.
+---
+
+**Control → Acquisition → Downloads** shows what Tantalar is downloading and what it still looks for. If you have not connected anything yet, [set up downloads](/use/acquisition/) first.
+
+## Follow a download
+
+The **Queue** tab has one row for each download.
+
+| **Status** | What it means |
+| --- | --- |
+| **Queued** | It waits for its turn, or a torrent has not found anyone who shares it yet. |
+| **Waiting** | A Usenet download needs more free space. The row shows how much, and the download continues by itself after you free some. |
+| **Downloading** | The **Progress** column shows the speed and size. |
+| **Verifying**, **Repairing**, **Extracting** | Tantalar checks a Usenet download, repairs it and unpacks it. |
+| **Paused** | You paused it. |
+| **Awaiting import**, **Importing** | Tantalar adds the file to your library. |
+| **Completed** | You added it with **Add Usenet job** or **Add Torrent job**, so it does not go into your library. The **Detail** column shows where the files are. |
+| **Failed** | The **Detail** column gives the reason. |
+
+A row disappears when the file is in your library. To see it again, turn on **Show history**. Its status there is **Removed**, because it left the queue. **Imported** in the **Import handoff** column means that the file is in your library.
+
+## Pause, retry or remove
+
+The buttons are at the end of each row. If you cannot see them, scroll the table sideways.
+
+- The pause button stops a download that is running. Select it again to resume.
+- **Retry** tries a failed download again.
+- **Search** opens the list of releases, so that you can choose another one. If Tantalar then tells you to remove this download, do that first.
+- **Remove** asks if you want to keep or delete the downloaded files. If you tick **Block this release**, Tantalar skips it for this title until you [allow it again](/use/titles/#choose-a-download-yourself). It can still take the same release from another indexer.
+
+To change several downloads at once, tick their rows. **Retry**, **Resume**, **Pause** and **Remove** appear above the list, each only when it fits a ticked row. **Remove** then keeps the downloaded files. To delete them too, use **Remove** on each row.
+
+If a release is broken, select the arrow beside **Remove** and choose **Delete and search again**. Tantalar deletes the files, blocks the release and starts the next best one, if there is one.
+
+## Fix a failed download
+
+Failed downloads are also listed at the top of the page. **Acknowledge** takes one off that list. Its row stays in the queue.
+
+The **Detail** column says what went wrong. If it asks for another release and the title is **Monitored**, Tantalar tries one by itself at its next search. To do that now, choose **Delete and search again**. If it says how to fix the cause, do that, then select **Retry**. Three messages need more explanation:
+
+| **Detail** says | What to do |
+| --- | --- |
+| **This download is a copy of a DVD or Blu-ray disc** | Choose **Delete and search again**. Tantalar does not replace this one by itself. |
+| **Post-processing tools are unavailable** | [Check the tools](/use/acquisition/#check-that-repair-and-unpacking-work), then select **Retry**. |
+| **Tantalar cannot write to …** | [Give Tantalar write access](/use/libraries/#check-folder-access) to the library folder, then select **Retry**. |
+
+## See what is missing
+
+The **Wanted** tab lists every monitored movie and episode that has no file. Every 15 minutes, Tantalar searches for 20 of those that are out. To search now, tick the rows and select **Auto search**, which downloads the best release for each one. To choose for yourself, select **Search releases** on a row.
+
+## Limit downloads
+
+The **Settings** tab has separate limits for Usenet and torrents.
+
+| Setting | At first | Effect |
+| --- | --- | --- |
+| **Simultaneous downloads** | 2 | More downloads wait as **Queued**. |
+| **Minimum free space** | 0 GB | If the disk has less room than this, Usenet downloads wait and new torrents are refused. |
+| **Maximum download size** | 0 GB, no limit | Tantalar refuses larger releases. |
+
+Change a value, then select **Save Usenet** or **Save Torrents**.
+
+At first, downloads share a disk with Tantalar's database, except on Unraid. Set **Minimum free space** to 20 GB, for example, so that they do not fill it. Tantalar checks the space for a torrent only when it starts, so leave extra room for a large one.
+
+## Check how much you downloaded
+
+The chart at the top shows the amount for each of the last **7 days** or **30 days**. **Live** shows the speed while the page is open. If your Usenet account has a monthly limit, select **30 days** and **Show table** to see the figures for each news server.

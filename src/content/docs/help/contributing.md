@@ -1,15 +1,23 @@
 ---
-title: Contribute to these docs
-sidebar:
-  order: 4
+title: Improve these docs
+description: Correct a mistake or suggest a change to the Tantalar documentation.
 ---
 
-Use **Edit this page** to propose a change in the public documentation repository. Open a pull request against `main`.
+If something here is wrong or hard to follow, you can fix it.
 
-Write plain English with short sentences. Give one action per step. Use the labels shown in the application. State alpha limits where they affect a task.
+1. Select **Edit this page** at the bottom of the page and sign in to GitHub. You need a free account.
+2. Select **Fork this repository** if GitHub shows it. This makes your own copy.
+3. Change the text, select **Commit changes…** and say what you changed and why. Then select **Propose changes**.
+4. Select **Create pull request**.
 
-Test commands before you publish them. Describe required tools, the working directory and expected result. Use fake example values. Never include private addresses, credentials or personal data.
+If you would rather tell someone, write in [GitHub Discussions](https://github.com/tantalarapp/tantalar/discussions).
 
-Read the [contribution guide](https://github.com/tantalarapp/tantalar-docs/blob/main/CONTRIBUTING.md) for local checks. CI builds the site and checks local links and spelling on pull requests.
+## Before you send a change
 
-Content, code samples and configuration in this repository use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Check the steps in Tantalar itself, and use the exact words from its screen.
+- Write short, plain sentences. Give one action in each step.
+- Use made-up names, addresses and keys in examples. Never include your own.
+
+For a larger change, read the [contribution guide](https://github.com/tantalarapp/tantalar-docs/blob/main/CONTRIBUTING.md). It explains how to write a page and check your work.
+
+By sending a change, you agree to publish it under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), which lets anyone reuse it if they name the source.

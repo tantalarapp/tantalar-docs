@@ -1,21 +1,27 @@
+# Tantalar with a PostgreSQL database.
+# https://docs.tantalar.app/install/docker/#postgresql
 services:
   tantalar:
     image: ghcr.io/tantalarapp/tantalar:${TANTALAR_IMAGE_TAG:?set TANTALAR_IMAGE_TAG}
+    restart: unless-stopped
     ports:
-      - "127.0.0.1:8790:8790"
+      # On a server with a public address, use "127.0.0.1:8790:8790".
+      - "8790:8790"
     environment:
       TANTALAR_DB_DIALECT: postgres
       TANTALAR_SECRET_DATABASE_POSTGRES_URL: "postgres://tantalar:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db:5432/tantalar"
     volumes:
       - tantalar-data:/data
       - tantalar-config:/config
+      # Your movies and series. Change the part before the colon to your folder.
       - ./media:/media
     depends_on:
       db:
         condition: service_healthy
-    restart: unless-stopped
+
   db:
     image: postgres:16-alpine
+    restart: unless-stopped
     environment:
       POSTGRES_USER: tantalar
       POSTGRES_DB: tantalar
@@ -27,7 +33,7 @@ services:
       interval: 5s
       timeout: 3s
       retries: 12
-    restart: unless-stopped
+
 volumes:
   tantalar-data:
   tantalar-config:

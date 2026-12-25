@@ -1,41 +1,43 @@
 ---
 title: Tantalar documentation
-sidebar:
-  order: 1
+description: Install Tantalar, add your movies and series, and watch them in a browser or on your TV.
 hero:
   title: Your media. Your server.
-  tagline: Install, use and extend Tantalar. From your first library to your own plugin.
+  tagline: Tantalar keeps your movies and series on your own server, finds the ones you want, and plays them in your browser or on your TV.
   actions:
     - text: Install Tantalar
-      link: /install/docker/
+      link: /install/
       icon: right-arrow
-    - text: Explore the guides
+    - text: How Tantalar works
       link: /overview/concepts/
       variant: secondary
 ---
 
-Tantalar is a self-hosted application for your media. Search for releases, manage libraries and play media in your browser.
+## New to Tantalar?
 
-## Search, Manage, Play
+1. [Install it](/install/) on a computer that stays on.
+2. [Create your account and choose your settings](/install/first-run/).
+3. [Add the folders that hold your movies and series](/use/libraries/).
+4. [Watch in your browser](/use/player/), on [another device in your home](/install/#open-tantalar), or [in a Jellyfin app on your TV or phone](/use/jellyfin-clients/).
 
-- **Search:** connect indexers and configure acquisition.
-- **Manage:** organise libraries, files and movie versions.
-- **Play:** watch media with track selection and saved progress.
+You can stop there. Downloads are optional.
 
-## Start with your server
+## What do you want to do?
 
-[Install with Docker Compose](/install/docker/) for a persistent SQLite or PostgreSQL setup. Then follow [first run](/install/first-run/).
+- **Fix a movie that shows the wrong title:** [match it again](/use/matching/).
+- **Find and download a movie or series:** [set up downloads](/use/acquisition/), then [add the title](/use/titles/).
+- **Give your family their own accounts:** [add people](/use/users/).
+- **Watch away from home:** [connect safely from outside](/use/remote-playback/).
+- **Keep your watched list in Trakt or Simkl:** [link your account](/use/watch-history/).
+- **Send downloads through a VPN:** [set up a VPN](/install/vpn/).
+- **Let Tantalar do things by itself:** [make a flow](/use/flows/).
+- **Connect other software:** use [a script or a webhook](/use/integrations/), [an AI agent](/mcp/) or [a plugin](/plugins/).
+- **Protect your settings:** [make a backup](/install/backups/).
+- **Get a new version:** [update Tantalar](/install/update/).
+- **Solve a problem:** [see the common ones](/help/troubleshooting/).
 
-Already running Tantalar? Read the [player guide](/use/player/), [configure acquisition](/use/acquisition/) or [install a plugin](/plugins/install/).
+## Tantalar is in alpha
 
-## Extend your setup
+Some features are unfinished, and an update can change how your data is stored. [Make a backup](/install/backups/) before you update.
 
-Use [Visual Flows](/use/flows/) to record each import or run a scheduled action.
-
-Connect a read-only [AI agent through MCP](/mcp/setup/). Build an extension with the [plugin SDK](/develop/sdk/).
-
-## Alpha documentation
-
-These pages describe the latest alpha. Features and data formats can change. Back up before each upgrade. Read [release information](/overview/releases/) for version details.
-
-Ask questions in [GitHub Discussions](https://github.com/tantalarapp/tantalar/discussions). Report documentation errors with the edit link below.
+If you are stuck, ask in [GitHub Discussions](https://github.com/tantalarapp/tantalar/discussions).

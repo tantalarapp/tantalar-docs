@@ -1,5 +1,10 @@
+# Lets Tantalar send its downloads through a WireGuard VPN.
+# Save this file next to compose.yml.
+# https://docs.tantalar.app/install/vpn/
 services:
   tantalar:
+    tmpfs:
+      - /run/netns:rw,nosuid,nodev,noexec,size=1m
     cap_add:
       - NET_ADMIN
       - SYS_ADMIN

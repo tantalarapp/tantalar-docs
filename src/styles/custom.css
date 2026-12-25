@@ -58,4 +58,6 @@ h1,h2,h3 { text-wrap: balance; letter-spacing: -.025em; }
 .hero h1 { font-size: clamp(2.4rem, 5vw, 4.3rem); max-width: 14ch; }
 .hero .tagline { max-width: 38ch; }
 @media (max-width: 50rem) { .alpha-banner { padding: .6rem 1rem; } }
+/* On a phone, the address in the install commands fits on one line beside the copy button. */
+@media (max-width: 30rem) { :root { --sl-text-code: .78rem; } }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; } }

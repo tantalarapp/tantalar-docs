@@ -1,0 +1,27 @@
+# Tantalar on Unraid.
+# https://docs.tantalar.app/install/unraid/
+services:
+  tantalar:
+    container_name: tantalar
+    image: ghcr.io/tantalarapp/tantalar:${TANTALAR_IMAGE_TAG:?set TANTALAR_IMAGE_TAG}
+    ports:
+      - "8790:8790" # Tantalar in your browser
+      - "8096:8096" # Jellyfin apps on your TV and phone
+    volumes:
+      - /mnt/user/appdata/tantalar/config:/config
+      - /mnt/user/data:/media
+      - type: bind
+        source: /mnt/cache/appdata/tantalar/db
+        target: /sqlite
+        bind:
+          create_host_path: false
+    environment:
+      PUID: "99"
+      PGID: "100"
+      UMASK: "002"
+      TANTALAR_DATA_DIR: /sqlite
+      TANTALAR_DB_HOST_PATH: /mnt/cache/appdata/tantalar/db
+      TANTALAR_REQUIRE_MOUNTS: "1"
+      TANTALAR_DOWNLOADS_DIR: /media/downloads
+      TANTALAR_JELLYFIN: "1"
+    restart: unless-stopped

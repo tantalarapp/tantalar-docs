@@ -1,65 +1,122 @@
 ---
-title: Visual Flows
-description: Create a flow in Control, test both branches with sample events and check what ran.
-sidebar:
-  order: 8
+title: Automate with flows
+description: Make Tantalar run steps for you after an event or at set times, and test them first.
 ---
 
-A flow connects an event or schedule to a list of actions. For example, you can record a note when a library import finishes.
+A flow runs steps for you when something happens in Tantalar, or at set times. It can pause downloads every evening, scan a library after a download, or send a message to your phone.
 
-Sign in as an administrator and open **Control → Flows**, below **Jobs**. If you cannot see **Flows**, check your [permissions](/use/users/) and whether your installed build includes the editor.
+Only administrators can make flows, in **Control → Flows**.
 
-## Record an import
+## Make your first flow
 
-1. Select **New flow**.
-2. Replace **Untitled flow** with **Import log**.
-3. Leave **Enabled** off while you test.
-4. Select the **Event trigger** block. In **Block settings**, check that **Event** is `import.completed`.
-5. Select **Add block → Add activity note**.
-6. In **Message**, enter `Imported {{event.payload.itemKey}}`.
+This flow pauses your downloads every evening, so that they do not slow down what you watch.
 
-The variable inserts the imported item's identifier. To insert a variable without typing it, place the cursor in the message and select the variable in the inspector.
+1. Select **New flow** and change the name to `Evening pause`.
+2. Choose **Schedule** and enter `daily 18:00`. The time is in UTC, not your local time: 18:00 in UTC is 19:00 in Berlin in winter and 20:00 in summer.
+3. Select **Add block**, then **Pause downloads**.
+4. Turn on **Enabled** and select **Save**.
 
-## Test without running actions
+The downloads stay paused until you resume them. To do that every night, make a second flow with `daily 23:00` and **Resume downloads**. A download that Tantalar adds after 18:00 still starts.
 
-1. Select **2160p import** in **Test sample**.
-2. Select **Save and test run**. If you already saved the flow, select **Test run**.
-3. In **Run trace**, check that **Add activity note** shows **Dry run ok**.
-4. Expand **Rendered values**. Look for `Imported movie:sample-2160p`.
+To check the flow now, select **Test run**. It shows **Dry run ok** and pauses nothing.
 
-A test saves pending edits and records the result in **History**. It does not write the activity note, wait through delays, send requests or run scripts. Pause a live flow before testing changes that you do not want to take effect yet.
+## Choose when it starts
 
-To check the fields your server actually sends, choose **Event from the log** and enter an **Event ID** for a completed import. Run the test again.
+- **Event:** pick one from the list, such as `import.completed`, which happens when Tantalar has added a download to your library. To run for one library only, select **Add filter**. Keep `{{event.payload.libraryName}}` and **equals**, and enter the library's name under **Compare with**. If you add more filters, all of them must match.
+- **Schedule:** enter a time such as `every 15m`, `every 1h` or `daily 03:00`. Daily times are in UTC. If Tantalar is off at that time, the flow runs when Tantalar starts again.
 
-## Enable or pause the flow
+## Choose what it does
 
-1. Turn on **Enabled**.
-2. Select **Save**.
-3. After the next [import](/use/acquisition/#search-and-import), open **History** and select the **Live** run.
-4. Expand **Output** on the note to find its event ID.
+| Block | What it does |
+| --- | --- |
+| **Rescan library** | Scans the library that the event is about. To scan at set times, [change the library's schedule](/use/jobs/) instead. |
+| **Refresh metadata** | Fetches the details of the movie or series in the event again. |
+| **Pause downloads** | Pauses the downloads that are running or waiting, or only the torrents or the Usenet ones. Downloads added later still start. |
+| **Resume downloads** | Resumes the paused downloads, including those you paused yourself. |
+| **Send webhook** | Sends a message with your own **Note** to a [webhook](/use/integrations/#send-events-to-another-program). Enter the webhook's ID, which you see next to it in **Control → Integrations → API and webhooks**. |
+| **Add activity note** | Writes a note of your own, which you read in the flow's **History**. |
+| **Condition** | Compares a detail of the event with a value that you enter. If they match, the blocks under **Then** run. If not, those under **Otherwise** run. |
+| **Wait** | Waits 1 to 300 seconds. |
+| **Custom HTTP request** | Sends a web request, for example [a message to your phone](#send-a-message-to-your-phone). |
+| **Custom script** | Runs [a script that you put on the server](#allow-web-requests-and-scripts). |
 
-To stop future runs, select **Back to flows** and choose **Pause** for **Import log**. Choose **Enable** to resume it.
+To switch a block off without deleting it, select it, turn on **Mute this block** and select **Save**.
 
-## Try both branches
+## Use details from the event
 
-Return to the flow list. Choose **From template → 4K import alert**. Keep this example paused. The **Condition** block checks whether the import quality equals `2160p`.
+An event brings details, such as the title of the movie that arrived. You can put them in a note or a message. For example, this flow writes a note with the title of each movie or episode that arrives:
 
-| Test sample | Path | Expected result in Run trace |
-| --- | --- | --- |
-| **2160p import** | **Then** | An activity note and a metadata refresh |
-| **1080p import** | **Otherwise** | An activity note only |
+1. Make a flow with the event `import.completed`.
+2. Select **Add block**, then **Add activity note**.
+3. In the **Message** field, replace the text with `Arrived: `. Then select `event.payload.title` under **Variables**. Tantalar adds `{{event.payload.title}}`, which becomes the title when the flow runs.
+4. Turn on **Enabled** and select **Save**.
 
-Run both samples. The other branch shows **Skipped** each time. The built-in samples include quality and title. The library's live `import.completed` event omits both fields. Check **Rendered values** for **Missing values** before you use this template with real imports.
+Each event has its own list of variables.
 
-## Edit the diagram
+To read a note, open the flow, select **History** and open a run marked **Live**, a real run and not a test. Then select **Show rendered values** under the note.
 
-Select a block to change its settings in the inspector. Use **Add block** inside a branch to add an action to that branch only.
+## Send a message to your phone
 
-Drag a block by its handle to reorder actions or move one between branches. With a keyboard, focus the handle and press **Enter** to choose a destination. Press **Escape** to cancel a drag.
+This works with an app that turns web requests into messages, such as [ntfy](https://ntfy.sh/).
 
-## Troubleshoot a flow
+1. [Allow the address](#allow-web-requests-and-scripts) of its server, such as `ntfy.sh`.
+2. Make a flow with the event `download.failed`.
+3. Select **Add block**, then **Custom HTTP request**. Leave **Method** on **POST**.
+4. Under **URL**, enter the address that the app gives you, such as `https://ntfy.sh/YOUR-TOPIC`. With ntfy.sh, everybody who knows the topic can read your messages, so choose a name that nobody can guess.
+5. Under **Body**, replace the text with `Download failed: ` and select `event.payload.error` under **Variables**.
+6. Turn on **Enabled** and select **Save**.
 
-- **No live run appears.** Check that the flow is enabled and all trigger filters match. For a schedule, use an interval such as `every 1h` or a UTC time such as `daily 03:00`.
-- **An action failed.** Open **History**, select the run and inspect the failed block in **Run trace**. Use the correlation ID to find related events.
-- **An action is unavailable.** Check the server's HTTP allowlist and script settings in **Flows**. The editor cannot change server policy.
-- **You cannot add a block.** A flow supports up to 20 blocks, including the trigger. A branch cannot contain another condition.
+## Test a flow
+
+Choose a **Test sample** that fits the flow's event and select **Test run**. Tantalar goes through the steps without carrying them out, and actions show **Dry run ok**. With unsaved changes, the button says **Save and test run** and saves them first.
+
+If the result says **Skipped: trigger did not match**, the sample does not fit the event. Choose another one. If none fits, turn on the flow and cause the event yourself, for example with a scan. Then look in **History**.
+
+## Stop or delete a flow
+
+In the list of flows, select **Pause** next to the flow. **Enable** starts it again. **Delete** removes the flow and its history.
+
+## Start from a template
+
+**From template** offers three flows. Each stays off until you turn on **Enabled**.
+
+- **VPN drop guard** pauses all downloads when the [download VPN](/install/vpn/) goes down. When it comes back, all paused downloads resume.
+- **Failed download triage** notes why a download failed.
+- **4K import alert** notes each movie or episode that Tantalar adds in 4K, and fetches its details again. Other imports get a note with their quality.
+
+## Allow web requests and scripts
+
+Both are off at first. Add the lines you need at the end of the settings file, `tantalar.yaml`, and restart Tantalar. [Change the settings file](/install/manage/#change-the-settings-file) shows how.
+
+```yaml
+flows:
+  http:
+    allowHosts: ["192.168.1.20", "ntfy.example.com"]
+  scripts:
+    enabled: true
+    dir: /home/anna/scripts
+```
+
+The bottom of the **Flows** page shows what is on.
+
+**Web requests** go only to the names and addresses in `allowHosts`. Leave out `http://` and the port there, but include them in the block's **URL**.
+
+To keep a password out of the flow, put the whole header value, such as `Bearer YOUR_TOKEN`, in an environment variable. Its name must start with `TANTALAR_FLOW_SECRET_` and end with a word of your own in capitals, such as `NTFY`. [Set an environment variable](/install/manage/#set-an-environment-variable) shows how. In the block, select **Add secret header**, then enter the header's name, such as `Authorization`, and `env:` followed by the name of the variable, without a space.
+
+**Scripts** work on a Mac, on Linux and in Docker, but not on Windows. They can read and change every file that Tantalar can, so add only those you trust. Put them in one folder, give its full path in `dir`, and make them executable with `chmod +x`. In the block, choose the file under **Script**. To give the script a detail of the event, select **Add argument** and then a name under **Variables**.
+
+In Docker, leave out the `dir` line. Make a folder called `scripts` next to your Compose file, put your executable scripts in it, and copy it into the container. Copy it again after each change:
+
+```sh
+docker compose cp scripts tantalar:/config/
+```
+
+On Unraid, put the folder in `/mnt/user/appdata/tantalar/config` instead.
+
+## Limits
+
+- A flow has up to 20 blocks. Its event or schedule counts as one. A condition cannot contain another condition.
+- A run stops at the first step that fails, or after 60 seconds, not counting waits.
+- An error answer to a web request does not stop the run. Its step in **History** shows **ok: false**.
+- A web request stops after 5 seconds, and a script after 15. With **Timeout (ms)**, you can raise that to 15 seconds for a web request and 30 for a script.
+- **History** keeps the last 200 runs of each flow, including test runs.

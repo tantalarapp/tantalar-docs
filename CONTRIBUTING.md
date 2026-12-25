@@ -1,23 +1,33 @@
-# Contribute to Tantalar documentation
+# Contribute to the Tantalar documentation
 
-Open a pull request against `main`. Small corrections are welcome.
+Small corrections are welcome. Open a pull request against `main`.
 
-## Style
+## Write for someone at home
 
-- Use plain English and short sentences.
-- Give one action per step.
-- Match labels in the current application.
-- Explain prerequisites and expected results.
-- Test commands before publishing them.
-- Mark commands that have not been tested.
-- Describe features without comparisons to other applications.
-- State that every plugin runs with full access.
-- Use invented values in examples.
-- Never include secrets or private infrastructure details.
+The reader runs a media server at home. They know what a folder, a password and a web address are. They do not know how Tantalar works inside.
 
-## Checks
+- Say what the reader can do, then how.
+- Use short, plain sentences and the active voice. Address the reader as "you".
+- Leave out every word and fact that does not help with the task.
+- Give one action in each step, and say what the reader sees when it worked.
+- Copy button and page names exactly as Tantalar shows them, and make them **bold**.
+- Give real values: the default, the limit, the unit.
+- Explain a technical word where you first use it.
+- Put a warning before the step it protects.
+- Describe Tantalar without comparing it to other applications.
+- Say that every plugin has full access to the server wherever someone could install one.
 
-Use Node 22.12 or later and pnpm 10.33.0. From the repository root:
+Do every step in the current version of Tantalar before you publish it. If you could not test something, leave it out.
+
+Use made-up names, addresses and keys in examples. Never include secrets, personal data or private addresses.
+
+## The menu
+
+`astro.config.mjs` holds the menu. If you add a page, add it there too.
+
+## Check your work
+
+You need Node 22.12 or later and pnpm 10.33.0. From the top folder:
 
 ```sh
 pnpm install
@@ -27,18 +37,19 @@ pnpm check:spelling
 pnpm test --workers=2
 ```
 
-The link check verifies built local links, including fragments and downloaded examples. It does not check external services. The spell checker reads all documentation pages. Add only product names and necessary technical terms to its dictionary.
+- `check:links` checks links within the site, not links to other websites.
+- `check:spelling` reads every page. Add a word to `cspell.json` only if it is a product name or a necessary technical term.
 
-The tests use a built static site and a loopback server. CI does not deploy the site. Do not add tokens or production credentials to a pull request.
-
-Contributions use CC BY 4.0, including code samples and configuration. See [LICENSE](LICENSE).
-
-To check TypeScript samples against a built Tantalar source checkout, run:
+If you change a TypeScript sample, also check it against Tantalar's source code. Run `pnpm install` and `pnpm typecheck` in that copy first:
 
 ```sh
 pnpm check:samples /path/to/tantalar
 ```
 
-Build that checkout with `pnpm install` and `pnpm typecheck` first. This optional check uses its SDK declarations and TypeScript compiler.
+## When you update Starlight
 
-The site replaces two Starlight components: `src/components/ThemeProvider.astro` and `src/components/ThemeSelect.astro`. They keep the theme choice out of browser storage until a reader picks a theme. On each Starlight upgrade, compare them with `node_modules/@astrojs/starlight/dist/components/ThemeProvider.astro` and `ThemeSelect.astro`, and keep the `window.StarlightThemeProvider` and `starlight-theme-select` contracts.
+The site replaces two Starlight components, `src/components/ThemeProvider.astro` and `src/components/ThemeSelect.astro`, so that it stores nothing in the browser until a reader picks a theme. Compare them with the new versions in `node_modules/@astrojs/starlight/dist/components/`. Keep `window.StarlightThemeProvider` and the `starlight-theme-select` element.
+
+## Licence
+
+Your contribution uses CC BY 4.0, including code samples and configuration. See [LICENSE](LICENSE).

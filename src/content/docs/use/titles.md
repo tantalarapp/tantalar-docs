@@ -1,0 +1,68 @@
+---
+title: Find and manage titles
+description: Find movies and series, choose what Tantalar downloads, and correct their details.
+---
+
+A managed title is a movie or series that Tantalar keeps track of. Your own files become managed titles when Tantalar [matches](/use/matching/) them. Add the ones that you do not have yet in Discover.
+
+**Monitored** means that Tantalar looks for a title by itself and downloads it. For that, you must have set up [an indexer and a download service](/use/acquisition/).
+
+## Add a movie or series
+
+1. Open **Control → Media → Discover**.
+2. Pick a suggestion, or enter a name under **Title** and select **Search**.
+3. Select **Add** on the right result.
+4. Choose the **Destination library**, the folder that new files go to. Tantalar lists only [libraries that it can write to](/use/libraries/#check-folder-access).
+5. Choose a **Quality profile**. Movies start on **UHD — prefer 2160p** and series on **HD — prefer 1080p**. See [quality](/use/quality/) for what each one accepts.
+6. For a movie, leave **Minimum availability** on **Released**, so that Tantalar waits until the movie is out before it searches.
+7. To limit the languages, enter them under **Languages**, separated by commas. Write each one as your indexer names it, such as `English` or `German`. Tantalar still accepts a release if the indexer does not give its language.
+8. Under **Monitor**, choose what Tantalar searches for by itself. Movies start on **Monitored**. For a series, **All episodes** and **Missing episodes** search for every episode that you do not have. **Future episodes** searches only for those that come out from today on, and **None** for nothing.
+9. Select how to start:
+   - **Add & auto search** looks for the best download now.
+   - **Add & search manually** opens a list so that you can choose.
+   - **Add only** starts nothing now. Tantalar still searches for monitored titles every 15 minutes. To prevent that, choose **Unmonitored** or **None** under **Monitor**.
+
+## Choose a download yourself
+
+A release is one download that an indexer offers.
+
+1. Open **Control → Media → Managed titles** and select **Search releases** on the title. For a series, choose the episode, such as **S01E02**, in the menu above the list.
+2. Compare the size, quality and source. **Accepted · Best match** marks the one that fits the quality profile best.
+3. Select **Grab**, then follow it in [Downloads](/use/downloads/).
+
+A **Rejected** release shows the reason, for example **Quality below the profile minimum**. If you want it anyway, select **Override**, read the reasons and select **Download anyway**. Some rejections have no **Override** button, for example a release that is no better than your current file.
+
+A **Blocked** release is one that you blocked in [Downloads](/use/downloads/#pause-retry-or-remove). To use it after all, select **Allow again**.
+
+If no releases appear, check that you added an [indexer](/use/acquisition/#indexers) and that its **Interactive search** is on.
+
+## Correct a title or its artwork
+
+In **Managed titles**, select **Edit** on the title.
+
+- **Details:** Change the title, year, overview and tags.
+- **Artwork:** Upload your own poster or backdrop, as a JPEG, PNG or WebP file of up to 8 MB. **Use TMDB image** brings the original back.
+- **Monitoring and quality:** Change the choices that you made when you added the title.
+- **Files:** See which files belong to the title, and match another file from the library.
+- **Episodes:** See the episodes of a series and search releases for each one.
+
+Select **Save changes** after you edit details or monitoring. Uploaded images are saved at once. **Refresh metadata** gets new information from TMDB and keeps your changes.
+
+## Start or stop monitoring many titles
+
+Titles that came from your own files start **Unmonitored**. You can let Tantalar look for better copies.
+
+:::caution
+Before you monitor a movie, look at the **Target** column in **Managed titles**. Movies that Tantalar matched by itself aim for **UHD**, so it can replace an HD file with a much larger 4K copy. The old file goes to the [recycle bin](/use/jobs/#set-how-long-recycled-files-stay).
+:::
+
+1. In **Managed titles**, tick the titles.
+2. Select **Monitor**, then confirm.
+
+Tantalar then looks for better copies of [20 files every 6 hours](/use/quality/#when-tantalar-replaces-a-file). It skips titles that you added by matching a file by hand. **Unmonitor** stops the search.
+
+## Remove a title
+
+In **Managed titles**, select **Edit** on the title. Select **Remove title** at the bottom, then confirm. Tantalar stops looking for it, and deletes its tags and the artwork that you uploaded. The files stay, and you can still play them in Media. To manage the title again, add it in Discover.
+
+If you want to delete the files of a **Monitored** title from the disk, first remove the title or [stop monitoring it](#start-or-stop-monitoring-many-titles). Otherwise Tantalar can download it again after the next scan.

@@ -1,32 +1,75 @@
 ---
-title: Connect an AI agent with MCP
-sidebar:
-  order: 1
+title: Connect an AI agent
+description: Give your AI agent a key, so that it can read from your server.
 ---
 
-Tantalar exposes an MCP server for compatible AI clients. Start with read-only access. Tool availability depends on enabled server capabilities.
+This lets an AI agent, such as Claude Code, [read from your server](/mcp/). You need an administrator account, and an agent that connects to MCP servers over HTTP and lets you add a header.
 
-## Create a connection
+## Find the address
 
-1. Open **Control → Integrations → MCP**.
-2. Create a read-only key.
-3. Run the protocol test.
-4. Choose **Copy configuration with key**.
-5. Paste it into the client's private MCP configuration.
-6. Test the connection from that client.
+It depends on where the agent runs:
 
-The client must support Streamable HTTP and custom headers. Authentication uses the `x-tantalar-key` header. The explicit copy contains a credential. The displayed template and placeholder-only copy do not contain it.
+- **On the computer where you installed Tantalar, without Docker:** the address is `http://localhost:8642/`, and it already works. Go to [Make a key](#make-a-key).
+- **On another computer, if Tantalar runs without Docker and you can sign in to its server with SSH:** run this command on the agent's computer and leave it open. The address is then `http://localhost:8642/` there too.
 
-**Clear key** removes the credential from the setup form. It does not replace key revocation. Revoke a compromised or unused key through key management.
+  ```sh
+  ssh -L 8642:localhost:8642 YOU@YOUR-SERVER
+  ```
 
-## Remote clients
+- **In all other cases, also with Docker:** first [open an address](#open-an-address-for-another-computer).
 
-A passing server-side protocol test does not prove a remote client can connect. Loopback refers to the server or container itself.
+## Open an address for another computer
 
-Use **Remote access setup** for a trusted HTTPS reverse proxy. Preserve `x-tantalar-key`. Configure the HTTPS client endpoint and enable a non-loopback bind only behind that proxy. Do not expose the MCP listener directly.
+Tantalar accepts agents from another computer only through HTTPS, also inside your home. So you need a reverse proxy, a web server that gives other services an HTTPS address, such as Caddy or Nginx Proxy Manager. The guide of your proxy shows how to get an HTTPS address.
 
-## Read-only scope
+1. If Tantalar runs in Docker, open your Compose file. Under `ports`, copy the line for 8790 and change 8790 to 8642 in both places. Then run `docker compose up -d`.
+2. In your reverse proxy, send an address of your own, such as `https://agents.example.com`, to port 8642 on the server. Do not add a sign-in page to this address, because an agent cannot use it. Do not open port 8642 on your router.
+3. In **Control → Integrations → MCP**, select **Show server settings**, then **Show advanced settings**.
+4. If the proxy runs on the same computer, and neither the proxy nor Tantalar runs in Docker, skip this step. Otherwise, change **Bind address** to `0.0.0.0`, so that the proxy can reach Tantalar.
+5. Turn on **Traffic uses a trusted reverse proxy with TLS**.
+6. In **Client endpoint**, enter your address, such as `https://agents.example.com/`.
+7. Select **Apply configuration**. The page now shows **Server ready** and your address.
 
-Keep mutation tools disabled. Grant only the read scopes needed for the client. A key's permissions and the server's enabled tools both apply. The MCP interface does not offer unrestricted commands or account administration.
+## Make a key
 
-Do not paste keys into prompts, screenshots or public issues. Inspect audit activity when diagnosing an unexpected call.
+1. In **Control → Integrations → MCP**, enter a **Key name**, such as the name of your computer.
+2. To keep something from the agent, select **Show connection permissions** and clear its box:
+   - `events.read`: the events, such as downloads and playback
+   - `operations.read`: the state of the plugins, which every agent can also see in the health check
+   - `config.read`: the server's configuration
+3. Select **Create read-only key**. Tantalar also tests your address.
+4. When you see **Protocol test passed**, select **Copy configuration with key**. Tantalar does not show the key again after you leave the page.
+
+## Add it to your agent
+
+Paste the configuration into your agent's MCP settings. If the agent asks for each part, enter the address, the header name `x-tantalar-key` and the key.
+
+For Claude Code, run this instead. `YOUR_ADDRESS` is your address, such as `http://localhost:8642/`. `YOUR_KEY` is the text after `x-tantalar-key` in the configuration that you copied.
+
+```sh
+claude mcp add --scope user --transport http tantalar YOUR_ADDRESS --header "x-tantalar-key: YOUR_KEY"
+```
+
+Then ask: "Use Tantalar to check that every plugin works." The request appears in **Control → Audit → MCP calls**.
+
+## Remove an agent
+
+In **Control → Integrations → MCP**, select **Show existing keys**, then **Revoke** next to the key. The agent loses access at once.
+
+## Change the limits
+
+At first, an agent can make 120 requests a minute, and one answer can be up to 1 MB and take up to 30 seconds.
+
+1. In **Control → Integrations → MCP**, select **Show server settings**, then **Show advanced settings**.
+2. Change **Requests per minute**, **Maximum result (bytes)** or **Timeout (ms)**.
+3. Select **Apply configuration**.
+
+## If it does not connect
+
+| What you see | What to do |
+| --- | --- |
+| **Server needs attention** | Another program probably uses port 8642. Select **Show server settings**, enter another **Port**, such as `8643`, and select **Apply configuration**. Use that port in the address too. |
+| "The server rejected the API key" | Make a new key. |
+| "The endpoint did not accept the transport request" | Check that your reverse proxy runs and sends the address to port 8642. |
+| The test passes, but the agent cannot connect | The test runs on the server. Check that the agent's computer can open the address too. |
+| "insufficient scope" | The key lacks a permission. Make a new key with that box ticked. |

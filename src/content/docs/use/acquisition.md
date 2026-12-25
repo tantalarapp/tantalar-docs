@@ -1,27 +1,92 @@
 ---
-title: Acquisition setup
-sidebar:
-  order: 2
+title: Set up downloads
+description: Connect an indexer and a Usenet account or torrents, so that Tantalar can fetch movies and series.
 ---
 
-Configure indexers and download clients in Control under Acquisition. An indexer finds releases. A download client transfers the selected release. Import places the completed media in a library.
+Tantalar can find a movie or series, download it and add it to your library, without another download app. You need an indexer, a site that lists what you can download, and either a paid Usenet account or torrents.
+
+If you already use qBittorrent or SABnzbd, [Tantalar can use them](/use/download-apps/) instead of its own downloader. This is experimental.
 
 ## Indexers
 
-Add the service endpoint and credentials required by your indexer. Test the connection. Check categories and search results before enabling automation. Remove credentials before sharing diagnostics.
+Create an account with an indexer first. Its account or API page shows an address and an API key, a code that lets Tantalar search it.
+
+1. Open **Control → Acquisition → Indexers** and select **Add indexer**.
+2. Enter a **Name** and choose the **Protocol** that the indexer lists: **Newznab (Usenet)** or **Torznab (torrent)**.
+3. Enter the **Base URL**, such as `https://indexer.example.com`, without `/api` at the end.
+4. Enter the **API key**. Tantalar cannot search without one.
+5. Select **Save indexer**, then **Test** on its row.
+
+If the test fails, the page shows why. If it works, you get the message **… is reachable**. To read it, select the [button with four small squares](/use/notifications/#read-your-messages) beside **Back to Media**, which then has a dot.
+
+Select **Edit** on the indexer to change these settings. All except **Priority** and the two search switches are under **Show advanced settings**.
+
+| Setting | What it does |
+| --- | --- |
+| **Priority** | Starts at 25. It decides only between two releases that are otherwise equal, also in size: Tantalar takes the one from the indexer with the lower number. Give the indexer that you prefer a number below 25. |
+| **Searches per window**, **Window (seconds)** | Keep you within the limit of your account. For 100 searches a day, enter 100 and 86400. |
+| **Categories** | Limits searches to the category numbers that you enter, separated by commas. Empty uses the normal ones for movies and series. |
+| **Retention (days)** | Enter how many days your Usenet provider keeps files, on each Usenet indexer. Automatic searches then skip older ones. 0 means no limit. |
+| **Automatic search** | Tantalar uses this indexer when it searches by itself. |
+| **Interactive search** | Tantalar uses this indexer when you select **Search releases**. |
 
 ## Usenet
 
-Enable Native Usenet and configure the news-server address, port, TLS settings, credentials and connection limit. Test the connection before you start a transfer.
+A Usenet provider sells access to a news server, which holds the files. You get its host name, a sign-in and a maximum number of connections.
 
-Repair requires `par2`. Archive extraction requires `7zz` or `7z` with the required archive codecs. The standard image does not bundle these tools. Supply Linux tools and their shared libraries on the container's `PATH` if your workflow needs them. Host macOS executables cannot run in a Linux container.
+1. Open **Control → Acquisition → Usenet** and select **Add server**.
+2. Enter the **Host**. Leave **TLS port** on 563, unless your provider gives another SSL port.
+3. Enter the **Username** and **Password**, and repeat the password under **Confirm password**.
+4. Set **Connections**, from 1 to 32, within your provider's limit. It starts at 4.
+5. Select **Test connection**. When you see **Connected to …**, select **Save server**.
 
-Password-protected archives are rejected. Allow space for download, repair and extracted output. A completed transfer can still fail repair or import; inspect each stage separately.
+You can add a second provider for when the first one lacks a part or does not answer. Tantalar tries it last. To change the order, edit **Priority** under **Show advanced settings**: the lowest number comes first.
+
+### Check that repair and unpacking work
+
+Many Usenet downloads are packed, and some arrive damaged. Tantalar repairs and unpacks them with two tools that it downloads when it first starts.
+
+On the **Usenet** page, under **Downloader**, **Repair** and **Archive extraction** must show **Available**. If one does not, check the server's internet connection and [restart Tantalar](/install/manage/#restart-tantalar-and-read-its-log).
+
+The same page shows the **Download root**, the folder for Usenet downloads. Its disk needs room for the packed and the unpacked copy.
 
 ## Torrents
 
-Enable Native Torrent and configure its download location. Check the client's status and the title's destination library. Use the [VPN option](/install/vpn/) if you want protected native downloads.
+:::caution
+Everybody who shares a torrent can see your server's IP address. To hide it, [use a VPN](/install/vpn/) first.
+:::
+
+Torrents are on from the start. To stop them, turn off **Allow internet downloads** in **Control → Acquisition → Torrents**.
+
+### Choose the folder for torrents
+
+In Docker, or if your library is on a second disk, choose a folder on the library's disk. The library and the torrent folder can then share one file, so a movie takes up space only once. If the disk cannot do that, for example with exFAT, Tantalar makes a copy. Do this before your first torrent, because you cannot change the folder while a torrent uses it. On Unraid, skip these steps: the folder is `downloads/torrent` in your `data` share.
+
+1. Make a folder called `torrents` on the library's disk, but not inside a folder that you added as a library. In Docker, put it beside your movie and series folders, such as `/srv/media/torrents` beside `/srv/media/movies`.
+2. On the **Torrents** page, select **Set download root**.
+3. Enter the full path, such as `D:\Torrents` or, [in Docker](/use/libraries/#enter-a-folder-path-in-docker), `/media/torrents`. Select **Save root**.
+
+### After a torrent finishes
+
+Tantalar adds the movie or episode to your library. It also keeps the file in the torrent folder and uploads it to other people until you turn torrents off. You cannot stop one torrent by itself. Do not delete the file there, or Tantalar downloads it again.
+
+## Download from a link
+
+You do not need an indexer if you already have a link to a download: a magnet link or the address of a torrent file for torrents, or the address of an NZB file for Usenet.
+
+1. Open **Control → Acquisition → Torrents** and select **Add Torrent job**. For an NZB file, open **Usenet** and select **Add Usenet job**.
+2. Enter a **Title** and the link, then select **Add to Downloads**.
+
+Tantalar downloads the files but does not add them to your library. [Downloads](/use/downloads/#follow-a-download) shows where they are.
 
 ## Search and import
 
-Search for a title, review the release facts and select a release. Follow the job through download and import. Check the Activity view and job failure details if progress stops. Configure quality and wanted versions before enabling recurring acquisition.
+To try your setup, [search releases](/use/titles/#choose-a-download-yourself) for a movie.
+
+From then on, Tantalar looks for monitored movies and episodes that have no file, 20 of them every 15 minutes. It downloads the best release that fits the title's [quality profile](/use/quality/), renames it and adds it to Media.
+
+If nothing downloads, check that:
+
+- the title is **Monitored**. Titles from your own files [start unmonitored](/use/titles/#start-or-stop-monitoring-many-titles).
+- the indexer passes its test and its **Automatic search** is on.
+- **Search releases** shows an **Accepted** release. The others show why Tantalar rejected them.

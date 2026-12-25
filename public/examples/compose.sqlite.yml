@@ -1,13 +1,18 @@
+# Tantalar with Docker Compose, on the version that you name.
+# https://docs.tantalar.app/install/docker/#stay-on-one-version
 services:
   tantalar:
     image: ghcr.io/tantalarapp/tantalar:${TANTALAR_IMAGE_TAG:?set TANTALAR_IMAGE_TAG}
+    container_name: tantalar
+    restart: unless-stopped
     ports:
-      - "127.0.0.1:8790:8790"
+      # On a server with a public address, use "127.0.0.1:8790:8790".
+      - "8790:8790"
     volumes:
       - tantalar-data:/data
       - tantalar-config:/config
+      # Your movies and series. Change the part before the colon to your folder.
       - ./media:/media
-    restart: unless-stopped
 
 volumes:
   tantalar-data:

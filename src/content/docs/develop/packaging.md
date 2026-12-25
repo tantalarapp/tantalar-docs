@@ -1,40 +1,49 @@
 ---
-title: Packaging and SHA-256
-sidebar:
-  order: 3
+title: Package a plugin
+description: Turn your plugin folder into a .tpk file, check it and install it on a test server.
 ---
 
-A `.tpk` is a gzip-compressed tar archive. Put `manifest.json` at its root. Include built assets and runtime dependencies. Packaging does not run your build or install dependencies.
+People install a plugin from one `.tpk` file. The packaging tool in Tantalar's source code makes it from your plugin folder.
 
-From the Tantalar source checkout root, install dependencies and build the workspace modules. Then use the package CLI:
+These steps use the `weather-package` folder from [Build a plugin](/develop/sdk/). Run them from the `tantalar` folder.
 
-```sh
-pnpm install
-pnpm typecheck
-node scripts/plugin-package.mjs pack --dir ./prepared-plugin --out ./plugin.tpk
-node scripts/plugin-package.mjs inspect --archive ./plugin.tpk
-sha256sum ./plugin.tpk
-```
+## Make the package
 
-Output files must not already exist. The CLI inspects the package without running plugin code. Keep release assets immutable.
+1. Pack the folder:
 
-## Two different digests
+   ```sh
+   node scripts/plugin-package.mjs pack --dir ./weather-package --out ./weather.tpk
+   ```
 
-**Release asset SHA-256** hashes the whole `.tpk` file. Put this hash in the directory submission so automated checks can verify the download.
+   The tool does not overwrite a file. Delete an old `weather.tpk` first.
 
-**Package content digest** is the canonical digest shown by `inspect`. It is used in the package signature. It differs from the release asset hash:
+2. Look at the result:
 
-1. Exclude only the root `tantalar-signature.json`.
-2. Hash the exact bytes of each regular file with SHA-256.
-3. Create pairs of relative path and lowercase file hash.
-4. Sort pairs by the UTF-8 bytes of each path.
-5. Encode the array with `JSON.stringify`, without whitespace.
-6. Hash those UTF-8 JSON bytes with SHA-256.
+   ```sh
+   node scripts/plugin-package.mjs inspect --archive ./weather.tpk
+   ```
 
-Archive order, directory entries and tar metadata do not affect the content digest. A changed file does.
+   Check the version, the capabilities and `fileCount`. `tier` is `unlisted`, because nobody has signed the package.
 
-## Archive rules
+3. Use a test server, a second copy of Tantalar that holds nothing you want to keep, because a faulty plugin can change or delete your data. You can [run one with Docker](/install/docker/). There, open **Control → Plugins → Import plugin** and [install the file](/plugins/install/).
 
-Use relative paths with forward slashes. Do not include links, devices, traversal paths or duplicate paths. Extraction discards executable permissions; use `node dist/plugin.js` as the installed entry.
+To publish a change, raise `version` in `plugins/weather/src/plugin.ts` and in `weather-package/manifest.json` to the same number. The one in `package.json` does not matter. Then bundle again and pack again.
 
-Default limits include 32 MiB compressed input, 128 MiB total file content and 4,096 file or explicit directory entries. Inspect the final archive before submission.
+## Limits
+
+| What | Limit |
+| --- | --- |
+| `.tpk` file | 32 MiB |
+| All files, unpacked | 128 MiB |
+| One file, unpacked | 32 MiB |
+| Files and folders | 4,096 |
+| Length of a path | 240 bytes |
+
+The tool refuses folders that contain links. A `node_modules` folder made by pnpm is full of them, so bundle your dependencies into your script instead.
+
+## The two fingerprints
+
+A package has two SHA-256 fingerprints, which people use to check that a file has not changed. They are different numbers.
+
+- **The file's fingerprint** covers the `.tpk` file itself. Publish it beside your download, so people can check what they received. To get it, run `sha256sum ./weather.tpk`. On a Mac, run `shasum -a 256 ./weather.tpk`.
+- **The content digest** covers the files inside. `inspect` prints it as `digest`, and Tantalar shows its first 16 characters in the install preview. It depends only on the paths and contents of the files. A signature covers this one.

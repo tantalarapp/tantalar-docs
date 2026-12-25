@@ -1,31 +1,65 @@
 ---
 title: The player
-sidebar:
-  order: 4
+description: Play movies and series in your browser, change sound, subtitles and quality, and fix a movie that does not play.
 ---
 
-Open a playable title from Media. Tantalar resumes saved progress when it has a resume point. Playback availability depends on the file, browser and server resources.
+Select **Play** on a movie or episode. Tantalar remembers your place in your account, so next time you carry on where you stopped, on any device. To start again, drag the bar back to the beginning.
 
-## Settings and information
+Move the mouse or tap the screen to show the controls.
 
-Open the player's settings menu to choose available audio, subtitles and quality options. Options depend on the current stream. Open playback information to inspect the active stream. The help panel lists keyboard shortcuts.
+## Subtitles
+
+Select **Subtitles** and choose a language. To use a subtitle file of your own, select **Open subtitle file…** and choose an SRT or VTT file of up to 5 MB. Only you see it, and only until you leave the movie. To keep a subtitle for everybody, an administrator can [put the file beside the movie](/use/playback/#add-a-subtitle-file-to-a-movie).
+
+Tantalar cannot show picture subtitles (PGS or VobSub), which copies of discs often contain.
+
+## Sound, quality and speed
+
+Select **Settings**:
+
+| Setting | What you can do |
+| --- | --- |
+| **Version** | Choose between [copies](/use/versions/) of the same movie, such as 1080p and 4K. You see this only when there is more than one. |
+| **Audio** | Choose another language or sound track, if the file has more than one. |
+| **Quality** | Choose the size of the picture, from 360p up to the size of the file. A smaller one helps on a slow connection. |
+| **Mode** | Leave it on **Auto**. **Direct play** sends the file as it is. **Convert** changes it, while you watch, into a form that your browser plays. |
+| **Encoder** | Leave it on **Auto**. This chooses what converts the movie: the graphics card (**GPU**) or the processor (**Software**). |
+| **Speed** | Play from 0.5× to 2×. |
+| **Autoplay next** | Start the next episode, or the next title in a playlist, when this one ends. It is on by default. You do not see it for a single movie. |
+
+Your choices here and under **Subtitles** last until you leave the player, so the next episode keeps them.
 
 ## Keyboard shortcuts
 
 | Key | Action |
 | --- | --- |
 | Space or K | Play or pause |
-| J or Left arrow | Back 10 seconds |
-| L or Right arrow | Forward 10 seconds |
-| M | Mute or unmute |
-| F | Toggle fullscreen |
-| ? | Open keyboard shortcuts |
-| Escape | Close the panel |
+| J or ← | Back 10 seconds |
+| L or → | Forward 10 seconds |
+| M | Sound off or on |
+| C | Subtitles on or off |
+| F | Full screen on or off |
+| ? | Show the shortcuts |
+| Esc | Close the open panel |
 
-Use shortcuts while focus is in the player. Text inputs and menu controls have their own keyboard behaviour.
+## Send a movie to your TV with AirPlay
 
-## Direct and converted streams
+In Safari, an **AirPlay** button appears when an Apple TV or another AirPlay screen is nearby. The TV gets the movie directly from Tantalar, not from your browser. So open Tantalar at an address that the TV can reach too, such as `http://192.168.1.20:8790`, not at `localhost`.
 
-Direct playback sends file bytes to the browser. When conversion is required, the server creates a converted stream. Conversion uses server CPU and temporary disk space. A seek can need a new conversion segment.
+For other TVs and streaming boxes, [use a Jellyfin app](/use/jellyfin-clients/).
 
-If a stream fails, inspect playback information and server health. Check available disk space and conversion capacity. Try another available version when the selected file cannot play in your browser.
+## If a movie does not play
+
+Select **Try again** first, and a second time if the message comes back. If that does not help, look for a part of the message here. Some of these words are in the smaller text below it.
+
+| Message | What to do |
+| --- | --- |
+| "The browser blocked autoplay" | Select **Play**. |
+| "no playable file" | The file has gone, or its disk is not connected to the server. Tell an administrator. |
+| "taking longer than usual" or "The video stopped loading" | Check that your device can still reach Tantalar. If it can, choose a smaller **Quality**. If a long movie stops part-way, ask an administrator to [raise the disk limit](/use/playback/#settings). |
+| "This browser could not play the video" | Set **Settings → Mode** to **Convert**. |
+| "already converting as many videos as it can" | Wait until someone finishes, or ask an administrator to [raise the limit](/use/playback/#settings). |
+| "within 12 seconds" | The server is too slow for this movie, or the file is damaged. Choose a smaller **Quality**, or ask an administrator about [a graphics card](/use/playback/#convert-with-a-graphics-card). |
+| "Playback session ended on the server" | An administrator stopped the movie, or your device slept for more than a minute. **Try again** carries on. |
+
+**Info** shows whether the movie is played as it is or converted, and why.

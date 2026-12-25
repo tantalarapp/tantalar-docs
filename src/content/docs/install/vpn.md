@@ -1,32 +1,81 @@
 ---
-title: Download VPN option
-sidebar:
-  order: 3
+title: Use a VPN for downloads
+description: Send torrent and Usenet downloads through your VPN provider.
 ---
 
-Tantalar can route its Native Torrent and Native Usenet clients through one shared WireGuard tunnel. Choose protection for each client. Control, metadata, playback and external download applications keep their existing routes.
+Tantalar can send its downloads through a WireGuard VPN, so that other people see the VPN's address instead of yours. If the VPN stops, the downloads stop too. They never switch to your normal connection by themselves.
 
-## Prepare Docker
+Playing movies, loading posters and searching indexers still use your normal connection. So do [qBittorrent and SABnzbd](/use/download-apps/).
 
-Save [compose.vpn.yml](/examples/compose.vpn.yml) beside your existing `compose.yml`. Keep the same project directory and data volumes.
+You need a VPN provider that offers WireGuard files. OpenVPN files do not work. You also need Tantalar in [Docker Compose](/install/docker/) on a server with Linux 5.6 or newer, which includes WireGuard. To see the version, run `uname -r`. If you started Tantalar with one `docker run` command, it [starts empty](/install/docker/#start-it-without-a-compose-file) when you change to Compose.
 
-```sh
-docker compose -f compose.yml -f compose.vpn.yml config --quiet
-docker compose -f compose.yml -f compose.vpn.yml up -d
-```
+On a Mac, a Windows PC or Linux without Docker, use your VPN provider's own app instead. It covers the whole computer. If you manage Linux services yourself, **Control → Acquisition → VPN** also has steps for a **Linux service**.
 
-The override grants `NET_ADMIN` and `SYS_ADMIN` and removes the container's AppArmor restriction. These are elevated privileges. It installs runtime tools at startup and needs network access. The Linux host needs kernel WireGuard support and permission to create namespaces.
+## 1. Prepare Docker
 
-## Enable protection
+:::caution
+This step gives the Tantalar container more control over your server's network and turns off one of Docker's protections, AppArmor. Do it only if you want the VPN.
+:::
 
-1. Open **Control → Acquisition → VPN** and run the runtime check.
-2. Enable the native clients you want to protect.
-3. Export a WireGuard profile from your provider.
-4. Upload the profile and select the clients.
-5. Choose **Enable protection** and check each connection status.
+1. Save [compose.vpn.yml](/examples/compose.vpn.yml) in the same folder as your `compose.yml`.
+2. In that folder, tell Docker to use both files and start Tantalar again:
 
-Use a profile with one peer, an IPv4 address, provider DNS and `AllowedIPs = 0.0.0.0/0`. IPv6 also needs an IPv6 address and `::/0`. Custom routing hooks and OpenVPN profiles are not supported.
+   ```sh
+   echo "COMPOSE_FILE=compose.yml:compose.vpn.yml" >> .env
+   docker compose up -d
+   ```
 
-**Blocked** means a protected client cannot use the direct network. Use **Retry connection** after fixing the profile or host. **Use direct connection** requires confirmation.
+3. Open **Control → Acquisition → VPN**. The page shows **Connect your VPN**.
 
-Protected clients cannot reach host-local or LAN services. Configure external download clients' VPN protection in their own runtime. Protect exported backups because they include VPN credentials.
+If the page shows **Prepare the server** instead, Docker did not use the second file. Check that both files and `.env` are in the same folder, then run `docker compose up -d` again.
+
+### On Unraid
+
+1. Select the stack's icon, then **Edit Stack**. On the **Compose** tab, find the line `environment:`.
+2. Paste these lines directly above it:
+
+   ```yaml
+       tmpfs:
+         - /run/netns:rw,nosuid,nodev,noexec,size=1m
+       cap_add:
+         - NET_ADMIN
+         - SYS_ADMIN
+       security_opt:
+         - apparmor=unconfined
+   ```
+
+3. Paste this line directly below it:
+
+   ```yaml
+         TANTALAR_INSTALL_VPN_TOOLS: "1"
+   ```
+
+4. Select **Okay**. Then select the stack's icon and **Compose Up**.
+
+## 2. Connect
+
+1. On your VPN provider's website, create a WireGuard configuration for Linux and download the `.conf` file.
+2. On Tantalar's **VPN** page, choose the file under **WireGuard file**.
+3. Under **Protect**, leave **Native Torrent** and **Native Usenet** ticked. These are Tantalar's own torrent and Usenet downloads. If you untick one, it uses your normal connection.
+4. Select **Connect**.
+
+When the page shows **Protected**, downloads go through the VPN. **Partly protected** means that only one of the two does.
+
+If Tantalar refuses the file, the page shows why. It refuses extra lines, such as `PostUp`, `PostDown` or `Table`. Delete them in a text editor and choose the file again. `DNS` must be an IP address, and `AllowedIPs` must be `0.0.0.0/0`, with or without `::/0`.
+
+## If the page shows Blocked
+
+The VPN does not work, so Tantalar has stopped the protected downloads. This can take three minutes to appear. When the VPN is back, the page usually shows **Protected** again by itself. If it does not:
+
+1. Check that your VPN account is active, then select **Retry connection**.
+2. If that does not help, download a new file from your provider and select **Replace WireGuard file**. Choose the file and select **Connect**.
+
+Downloads that were running when the VPN stopped may have failed. When the page shows **Protected**, open [Downloads](/use/downloads/) and select **Retry** on each failed row.
+
+## Indexers on your home network
+
+Protected downloads cannot reach your home network. If you run a program there that manages several indexers, searches still work, but **Grab** shows **The indexer could not provide the release file**. Add the indexer's own internet address instead, or turn off the VPN for that kind of download.
+
+## Stop using the VPN
+
+Turn off the **VPN** switch beside **Native Torrent** or **Native Usenet**, then select **Confirm direct connection**. From then on, other people can see your server's IP address. Turn the switch on again to use the saved file.

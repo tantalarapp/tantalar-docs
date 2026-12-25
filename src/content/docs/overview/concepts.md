@@ -1,21 +1,43 @@
 ---
-title: Core concepts
-sidebar:
-  order: 1
+title: How Tantalar works
+description: The two parts of Tantalar, how a movie gets from a search to your screen, and the words these guides use.
 ---
 
-## Two surfaces
+Tantalar is a program that runs on your own computer or server. You use it in a web browser. It shows the movies and series you own, and it can find and download more.
 
-**Media** is for browsing and playback. **Control** is for server administration, acquisition, libraries, jobs and extensions. Access depends on the signed-in user's permissions.
+## Media and Control
 
-## Plugins and capabilities
+- **Media** is where people browse and watch.
+- **Control** is where administrators run the server: libraries, downloads, people and settings. Viewers, the people you give an ordinary account, cannot open it.
 
-Product modules run as plugins. A manifest declares capabilities that a plugin provides or requires. The host resolves those declarations before it starts the plugin.
+Administrators move between them with the **Open Control** and **Back to Media** buttons.
 
-Plugins run as separate processes, but they have full access under the server's operating-system identity. Process separation is not a security sandbox. Read [plugin trust tiers](/plugins/trust/).
+## From a search to your screen
 
-## Events, jobs and logs
+If you only want to watch files that you already have, you need a library and nothing else. If you want Tantalar to find movies and series too, this is what happens:
 
-Events record activity. Correlation identifiers connect related actions, such as a release download and import. Jobs run scheduled work. Use Control to inspect job history and failures.
+1. You add a movie or series that you want.
+2. Tantalar searches your **indexers**, the sites that list what you can download.
+3. It compares the results with the quality you asked for and picks the best one.
+4. It downloads that release from Usenet or as a torrent.
+5. It adds the finished file to your library, with a clear name.
+6. The movie appears in **Media**, ready to play.
 
-Server logs help diagnose startup and plugin failures. Remove credentials and personal paths before sharing logs.
+Tantalar can keep looking after that, and replace the file when a better one appears. You decide [when it should stop](/use/quality/).
+
+## Words in these guides
+
+| Word | Meaning |
+| --- | --- |
+| Server | The computer that runs Tantalar. |
+| Library | A folder of movies or series that Tantalar reads. |
+| Match | Link a file to the right movie or episode, so that it gets a title and a poster. |
+| Managed title | A movie or series that Tantalar keeps track of. It can download the title, and later replace it with a better copy. |
+| Indexer | A site that lists what you can download. |
+| Release | One download that an indexer offers. The same movie often has many. |
+| Usenet and torrents | Two ways to download files. You can use one or both. |
+| Version | One copy of a movie. You can keep more than one, such as a 4K copy and a smaller one. |
+| Flow | A set of steps that Tantalar runs for you, such as a message after each download. |
+| Plugin | A part that adds a feature to Tantalar. |
+
+Next, [install Tantalar](/install/).
