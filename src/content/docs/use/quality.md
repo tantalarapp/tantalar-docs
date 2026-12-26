@@ -35,7 +35,7 @@ Leave **Prefer proper / repack releases** ticked. A proper or repack is a correc
 
 ## When Tantalar replaces a file
 
-Tantalar looks for better copies of [monitored titles](/use/titles/#start-or-stop-monitoring-many-titles). Every 6 hours, it searches for better copies of 20 files that are below the resolution under **Upgrade until**, so a large library can take days. It replaces a file only with one of a higher resolution.
+For [monitored titles](/use/titles/#start-or-stop-monitoring-many-titles), Tantalar searches every 6 hours for better copies of 20 files that are below the resolution under **Upgrade until**, so a large library can take days. It replaces a file only with one of a higher resolution.
 
 The old file stays in the [recycle bin](/use/jobs/#get-a-file-back-from-the-recycle-bin) for 7 days.
 

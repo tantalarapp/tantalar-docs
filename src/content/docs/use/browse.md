@@ -20,6 +20,7 @@ The rows below come from your own library: **New in your library**, then suggest
 - **Search** looks for a title, a person, a genre or a year. It searches only the page you are on.
 - **Filters** narrows the list by watch status, year, rating, age certificate, actor, director, genre or picture quality.
 - **Sort** changes the order. Tantalar remembers it for your account.
+- **Customize** chooses the details that each title shows. The six buttons after it change the layout: a table, a list, two columns, or posters in three sizes.
 - The letters on the right jump to titles that start with that letter. They turn grey when you sort by anything other than the title.
 
 **Upcoming** shows when new movies and episodes come out. It lists only **Monitored** titles, the ones that Tantalar [looks for by itself](/use/titles/#start-or-stop-monitoring-many-titles).

@@ -62,7 +62,7 @@ A movie belongs to one library, so a copy in another library stays unmatched. To
 
 ## Find files with a wrong name or folder
 
-The **File issues** tab compares a library with a naming scheme, which is the pattern for folder and file names. Choose a **Library** to see each **Suspected duplicate**, each file in the **Wrong folder** and each file whose **Name differs**. To rename some of them, select them and then **Preview 2 fixes** (or your number).
+The **File issues** tab compares a library with a naming scheme, which is the pattern for folder and file names. Choose a **Library** to see each **Suspected duplicate**, each file in the **Wrong folder** and each file whose **Name differs**. To rename some of them, select them and then **Preview 2 fixes** (or your number). Under **Fix 2 files**, select the files again, then select **Rename 2 files** and confirm.
 
 ## Rename files
 
@@ -78,6 +78,8 @@ Tantalar does not rename a video with a separate subtitle file, or a file with s
 4. Select **Rename 2 files** (or your number) above the list, then confirm.
 
 The old folder stays, even when it is empty. The preview shows 100 files at a time, and **Next** opens the rest.
+
+To rename the files of some titles only, tick them in **Control → Media → Managed titles** and select **Rename files**. The preview then shows only the files of those titles.
 
 ## Rename every day
 

@@ -1,6 +1,6 @@
 ---
 title: Downloads
-description: Follow, pause, retry and remove downloads, and limit the space they use.
+description: Follow, pause, retry and remove downloads, and limit their speed and the space they use.
 ---
 
 **Control → Acquisition → Downloads** shows what Tantalar is downloading and what it still looks for. If you have not connected anything yet, [set up downloads](/use/acquisition/) first.
@@ -71,6 +71,17 @@ Change a value, then select **Save Usenet** or **Save Torrents**.
 
 At first, downloads share a disk with Tantalar's database, except on Unraid. Set **Minimum free space** to 20 GB, for example, so that they do not fill it. Tantalar checks the space for a torrent only when it starts, so leave extra room for a large one.
 
+### Limit the speed
+
+**Speed limits**, at the top of the **Settings** tab, has a field for each news server and one, **Torrent peers**, for all torrents together.
+
+1. Enter the highest download speed in MB/s, such as 20 or 2.5. The line under the field shows the same speed in Mbit/s, the unit in which internet connections are sold.
+2. Select **Save limits**.
+
+The text beside the buttons changes from **Unsaved changes** to **Saved**. The limit applies at once, also to downloads that are running. Every field starts at 0, which means no limit. The lowest limit is 0.1 MB/s.
+
+All connections and downloads of one news server share its limit. The limits do not slow what Tantalar [uploads to other people](/use/acquisition/#after-a-torrent-finishes).
+
 ## Check how much you downloaded
 
-The chart at the top shows the amount for each of the last **7 days** or **30 days**. **Live** shows the speed while the page is open. If your Usenet account has a monthly limit, select **30 days** and **Show table** to see the figures for each news server.
+The chart at the top of the **Queue** and **Wanted** tabs shows the amount for each of the last **7 days** or **30 days**. **Live** shows the speed of the last 5 minutes. If your Usenet account has a monthly limit, select **30 days** and **Show table** to see the figures for each news server.

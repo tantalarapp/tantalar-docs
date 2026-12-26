@@ -55,7 +55,7 @@ The official Jellyfin app works only on Android TV and Fire TV. On phones, table
 
 1. In the app, add a Jellyfin server.
 2. Type the **Server address** from **Control → System → Jellyfin clients**, such as `http://192.168.1.20:8096`. If you see `<server address>` in it, type [the address of the computer that runs Tantalar](/install/#open-tantalar) there. The app cannot find Tantalar by itself.
-3. Type your Tantalar user name and password. Quick Connect, the sign-in with a code, does not work.
+3. Type your Tantalar username and password. Quick Connect, the sign-in with a code, does not work.
 
 You see the same libraries as in the browser.
 

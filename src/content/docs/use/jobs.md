@@ -18,12 +18,15 @@ Jobs are the tasks that Tantalar runs by itself, such as scans, searches and bac
 | **Recycle-bin cleanup** | Daily at 04:30 UTC | Deletes recycled files that are past their limit. |
 | **Configuration backup** | Daily at 02:00 UTC | Saves a [backup](/install/backups/). |
 | **Run history cleanup** | Daily at 04:00 UTC | Deletes run records older than 30 days. |
+| **Update check** | Every 24 hours | Looks for a [new version of Tantalar](/install/update/). **Disable** does the same as the switch **Check for updates every day** in **Control → System → Updates**. |
 
 </div>
 
 Library scan, Metadata refresh and Recycle-bin cleanup have one job for each library, shown under **Scope**. Schedules use UTC, but **Next run** shows your local time.
 
 The list also has **Download and import reconciliation**. It follows your downloads every 2 seconds, and you cannot change it.
+
+A [flow](/use/flows/) that runs at set times is in the list too, as **Flow:** and its name. To change its time, select **Change in Flows**.
 
 ## Run a job now
 
@@ -47,7 +50,7 @@ Open the **Runs** tab and select **Details** on the run. A failed, partial, bloc
 - **Partial:** Some items worked and some did not.
 - **Blocked:** Another job was still running, or a service was not available.
 - **Interrupted:** Tantalar stopped during the run.
-- **Skipped:** There was nothing to do, the library is turned off, or no [indexer](/use/acquisition/#indexers) has **Automatic search** on.
+- **Skipped:** There was nothing to do, the library is turned off, or no [indexer](/use/acquisition/#indexers) has **Automatic search** on. For **Update check**, it means that Tantalar could not look for a new version, for example without an internet connection.
 
 ## Set how long recycled files stay
 

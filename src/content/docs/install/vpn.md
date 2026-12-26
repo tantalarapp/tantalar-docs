@@ -88,3 +88,5 @@ Protected downloads cannot reach your home network. If you run a program there t
 ## Stop using the VPN
 
 Without the VPN, other people can see your server's IP address. Turn off the **VPN** switch beside **Native Torrent** or **Native Usenet**, then select **Confirm direct connection**. To use the saved file again, turn the switch on.
+
+To take back the extra permissions from step 1, first turn off both switches, or the protected downloads stop. Then delete the line `COMPOSE_FILE=compose.yml:compose.vpn.yml` from `.env` and run `docker compose up -d`. On Unraid, delete the lines that you pasted, select **Okay**, then select the stack's icon and **Compose Up**. The **VPN** page then shows **Prepare the server**.

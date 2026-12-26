@@ -83,6 +83,8 @@ ssh -L 8790:localhost:8790 YOU@YOUR-SERVER
 
 On some rented cloud servers, Tantalar cannot see that the address is public, so anyone can open it. There, keep port 8790 closed in the provider's firewall until you have your account.
 
+To open Tantalar without SSH later, see [Watch away from home](/use/remote-playback/#on-a-server-with-a-public-address).
+
 ## Keep the computer awake
 
 Your other devices cannot reach a computer that sleeps, and Tantalar does not keep it awake.
@@ -107,13 +109,15 @@ To find that address:
 
 If the address stops working one day, look it up again. Your router can give the computer a new one.
 
+If Tantalar does not open, see [Troubleshooting](/help/troubleshooting/).
+
 Now [set up Tantalar](/install/first-run/).
 
 To restart Tantalar, read its log or edit its settings file later, see [Restart, log and settings file](/install/manage/).
 
 ## Update Tantalar
 
-Make a backup, then install Tantalar again in the same way. [Update Tantalar](/install/update/) has the steps for each kind of install.
+When a new version is ready, open **Control → System → Updates** and select **Update now**. [Update Tantalar](/install/update/) has the steps for each kind of install.
 
 ## Remove Tantalar
 

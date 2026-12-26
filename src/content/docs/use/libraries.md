@@ -21,6 +21,8 @@ Series/The Beverly Hillbillies/Season 01/The Beverly Hillbillies - S01E01.mkv
 
 When the scan finishes, the row shows a count, such as **4 files · 4 new**. If a title is missing or wrong in Media, [match the file](/use/matching/).
 
+A scan adds only video files, such as `.mkv`, `.mp4` and `.avi`. It skips disc images (`.iso`) and symbolic links.
+
 Viewers see the new library only after you [give them access](/use/users/). If somebody should see only some movies, such as a child, put those in a folder of their own, outside the other library folders, and add it as another library.
 
 ## Enter a folder path in Docker

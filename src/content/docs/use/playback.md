@@ -45,7 +45,7 @@ If you use a reverse proxy, a program that gives Tantalar its own web address, i
 
 ### See whether a movie is converted
 
-Under **Playback compatibility check**, type the movie's name in **Catalog item**, choose it and select **Check playback**.
+Under **Playback compatibility check**, type the movie's name in **Catalog item**, choose it and select **Check playback**. To see what a person who watches from elsewhere gets, set **Client network** to **Remote** first.
 
 - **Decision** says **Direct play** if the browser can play the file as it is, or **HLS transcode** if Tantalar converts it. **Reason** says why.
 - **Video** shows how hard that is. `remux` is light work, because the picture stays as it is. `to H.264` is heavy work. The name in brackets after it is `libx264` for the processor. Any other name there is the graphics card.

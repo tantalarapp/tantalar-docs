@@ -10,6 +10,8 @@ If something here is wrong or hard to follow, you can fix it.
 3. Change the text, select **Commit changes…** and say what you changed and why. Then select **Propose changes**.
 4. Select **Create pull request**.
 
+When your change is accepted, it appears on this site with the next release of Tantalar.
+
 If you would rather tell someone, write in [GitHub Discussions](https://github.com/tantalarapp/tantalar/discussions).
 
 ## Before you send a change

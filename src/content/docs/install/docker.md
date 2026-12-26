@@ -26,6 +26,8 @@ On a Windows PC, use the [Windows installer](/install/#windows) instead. Some co
 5. Open `http://localhost:8790` on the same computer, or use its address, such as `http://192.168.1.20:8790`, from another device. If you did step 3, [connect through SSH](#connect-to-a-server-with-a-public-address) first.
 6. [Set up Tantalar](/install/first-run/). In Tantalar, your media folder is called `/media`.
 
+If Tantalar does not open, see [Troubleshooting](/help/troubleshooting/).
+
 ### Connect to a server with a public address
 
 Run this command on your own computer, with your user name on the server and its address, and leave it open:
@@ -95,6 +97,8 @@ Run these in the folder with `compose.yml`:
 | `docker compose restart tantalar` | Restarts Tantalar. |
 | `docker compose down` | Stops Tantalar and keeps its data. `docker compose up -d` starts it again. |
 | `docker compose down --volumes` | Stops Tantalar and **deletes** its database, settings and downloads. Your media folder stays. |
+
+Without a Compose file, run `docker rm -f tantalar` to stop Tantalar, then `docker volume rm tantalar-data tantalar-config` to delete its data.
 
 To get a new version, see [Update Tantalar](/install/update/).
 

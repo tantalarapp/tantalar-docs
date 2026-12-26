@@ -34,12 +34,12 @@ A **Rejected** release shows the reason, for example **Quality below the profile
 
 Tantalar replaces a file only with one of a higher resolution. To swap a bad file for another release of the same resolution:
 
-1. On the title's **Edit** page, set **Monitor** to **Unmonitored** and select **Save changes**. Otherwise Tantalar can choose a release before you do.
+1. On the title's **Edit** page, set **Monitor** to **Unmonitored**, or to **None** for a series, and select **Save changes**. Otherwise Tantalar can choose a release before you do.
 2. Move the bad file out of the library folder.
 3. [Scan the library](/use/libraries/#scan-for-changes).
 4. Select **Search releases** on the title, then **Grab** on a different release.
 
-If you set **Monitor** back to **Monitored** later, check the [quality profile](/use/quality/) first. With **UHD**, Tantalar replaces a 1080p file with a 4K one.
+If you monitor the title again later, check the [quality profile](/use/quality/) first. With **UHD**, Tantalar replaces a 1080p file with a 4K one.
 
 A **Blocked** release is one that you blocked in [Downloads](/use/downloads/#pause-retry-or-remove). To use it after all, select **Allow again**.
 
@@ -57,7 +57,7 @@ If no releases appear, check that you added an [indexer](/use/acquisition/#index
 
 In **Managed titles**, select **Edit** on the title.
 
-- **Details:** Change the title, year, overview and tags.
+- **Details:** Change the title, year, overview and tags. A tag is a label of your own. In **Managed titles**, **Filters → Tags** shows only the titles with that tag.
 - **Artwork:** Upload your own poster or backdrop, as a JPEG, PNG or WebP file of up to 8 MB. **Use TMDB image** brings the original back.
 - **Monitoring and quality:** Change the choices that you made when you added the title.
 - **Files:** See which files belong to the title, and match another file from the library.

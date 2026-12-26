@@ -31,7 +31,7 @@ A number with a red square next to **Media**, **Acquisition** or **Jobs** counts
 
 To test the database, select **Check** next to **Database storage**. **Ready** means that it found no problem.
 
-When you [ask for help](/help/troubleshooting/#ask-for-help), select **Download support bundle** at the bottom of **Health** and add the file to your question. It holds the version of Tantalar, the state of each plugin and the last 100 events, without passwords, keys, titles or folder names. If your question is about one movie or folder, use **Download with titles and folders** instead.
+When you [ask for help](/help/troubleshooting/#ask-for-help), select **Download support bundle** at the bottom of **Health** and add the file to your question.
 
 ## See who did what
 

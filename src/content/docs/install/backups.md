@@ -57,7 +57,7 @@ The backup does not say which version made it, but its name has the date. On the
 
 - **Mac and Windows:** open the old version on that page and download `Tantalar-mac.dmg` or `Tantalar-windows.exe`.
 - **Docker:** [choose the version yourself](/install/docker/#stay-on-one-version).
-- **Linux without Docker:** [ask for help](/help/troubleshooting/#ask-for-help) with this.
+- **Linux without Docker:** use the command in step 4 of [the Linux steps](/install/update/#on-linux), with that version in place of `OLD-VERSION`.
 
 ### Move to a new computer or server
 
@@ -87,7 +87,7 @@ Run these commands in the folder with your Compose file. On Unraid, follow [its 
 
 ```sh
 docker compose exec tantalar tantalar-entrypoint backup
-docker compose cp tantalar:/data/backups ./tantalar-backups
+docker compose cp tantalar:/data/backups/. ./tantalar-backups
 docker compose cp tantalar:/data/.secrets.json ./tantalar-secrets.json
 ```
 
@@ -114,7 +114,7 @@ Then run the three commands above, with `/data/YOUR_FILE.db` in the second one.
 
 ### On a Mac, Windows or Linux computer
 
-Quit Tantalar from its icon. On Linux, run `systemctl --user stop tantalar`, or `sudo systemctl stop tantalar` if you installed it as root. Then copy `tantalar.db` and the hidden file `.secrets.json`, if there is one, from the `data` folder inside [Tantalar's folder](/install/manage/#find-tantalars-files). To restore, stop Tantalar again and put both files back. If you installed as root, then run `sudo chown -R tantalar: /var/lib/tantalar`, so that Tantalar can read them.
+Quit Tantalar from its icon. On Linux, run `systemctl --user stop tantalar`, or `sudo systemctl stop tantalar` if you installed it as root. Then copy `tantalar.db` and the hidden file `.secrets.json`, if there is one, from the `data` folder inside [Tantalar's folder](/install/manage/#find-tantalars-files). To restore, stop Tantalar again. Move each file whose name starts with `tantalar.db` out of the `data` folder, then put both files back. If you installed as root, then run `sudo chown -R tantalar: /var/lib/tantalar`, so that Tantalar can read them.
 
 ## Back up PostgreSQL
 

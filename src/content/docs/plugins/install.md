@@ -45,6 +45,7 @@ If other plugins need this one, Tantalar names them before you confirm.
 | `This package is already installed` | You have this exact version. There is nothing to do. |
 | `Install token is invalid or expired` | You waited longer than 15 minutes. Select **Preview** again. |
 | `Request body is too large` | The file is larger than 32 MB. Ask the plugin's author for a smaller one. |
+| `archive rejected` | The file is damaged or is not a plugin package. Download it again from the author. |
 | `Plugin installer is busy` | Another install is running. Wait for it, then try again. |
 | `protocolVersion must be` | The plugin was made for a different version of Tantalar. Ask its author for a new one. |
 | `invalid Ed25519 signature` or `signature digest mismatch` | Someone changed the file after it was signed. Do not use it. Download it again from the author. |

@@ -3,8 +3,6 @@ title: Restart, log and settings file
 description: Restart Tantalar, read its log, find its files, edit the settings file and set an environment variable.
 ---
 
-The steps depend on how you installed Tantalar.
-
 ## Restart Tantalar and read its log
 
 | Installed on | Restart | Log |

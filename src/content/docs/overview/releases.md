@@ -7,7 +7,7 @@ The current application version is **0.0.1-alpha.1** (0.0.1 Alpha). These docs c
 
 ## See which version you have
 
-On a computer, the short version is at the top of every page in Tantalar, beside the word **Media** or **Control**.
+On a computer, the short version is at the top of every page in Tantalar, beside the word **Media** or **Control**. When Tantalar finds a newer version, Control shows **Update available** there instead.
 
 For the exact number, open **Control → System → Health** and select **Show advanced diagnostics**. It is in the row **Tantalar**.
 

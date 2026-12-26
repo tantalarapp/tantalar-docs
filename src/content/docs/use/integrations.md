@@ -20,7 +20,7 @@ Give a key only to programs you trust.
 | `events.read` | Read the events on your server, past and live. |
 | `plugins.read` | List the plugins and their state. |
 | `plugins.invoke` | Run any plugin operation. This is close to full control of the server. |
-| `operations.read`, `config.read` | Not for scripts. An AI agent gets its key [on another page](/mcp/setup/). |
+| `operations.read`, `config.read` | Not for scripts. An AI agent gets its key in [Connect an AI agent](/mcp/setup/). |
 | `queue.read` | Read the list of downloads. |
 | `queue.write` | Pause, resume, retry, reorder and remove downloads. |
 

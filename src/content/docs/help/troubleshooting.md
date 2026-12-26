@@ -18,6 +18,7 @@ Read the reason first:
 | `address already in use` or `port is already allocated` (Docker) | In `compose.yml`, change `"8790:8790"` to `"8791:8790"`. Run `docker compose up -d`, then open `http://localhost:8791`. |
 | `does not exist, but this database data does` (Docker) | The settings file names a database that is not there. The message lists the ones that Tantalar found. Put the right path under `database.sqlite.path` in [the settings file](/install/manage/#change-the-settings-file), then restart Tantalar. It has deleted nothing. |
 | `needs … MB of free disk space to keep a copy of your database` | Free that much space, then start Tantalar again. |
+| `This was the first start after the update` | The new version does not start. The first part of the message gives the reason. If you cannot solve it, [go back to the old version](/install/update/#if-the-new-version-does-not-work). |
 | A line number, such as `at line 3, column 1` | [The settings file](/install/manage/#change-the-settings-file) has a mistake on that line or the next one, usually in the spaces at the start. Correct it, or put your copy of the file back, and restart Tantalar. In Docker, the copy commands also work while the container is stopped or keeps restarting. |
 
 ## Another device cannot open Tantalar
@@ -50,7 +51,8 @@ If the player shows a message, [find it in this list](/use/player/#if-a-movie-do
 
 Open **Control → Acquisition → Downloads** and find the download in the **Queue**.
 
-- **Verifying**, **Repairing**, **Extracting** or **Importing**: Tantalar is still working on it. Wait until the row disappears.
+- **Verifying**, **Repairing**, **Extracting**, **Awaiting import** or **Importing**: Tantalar is still working on it. Wait until the row disappears.
+- **Completed**: you added this download with **Add Usenet job** or **Add Torrent job**, so Tantalar does not add it to your library. The **Detail** column shows where the files are.
 - **Failed**: the **Detail** column gives the reason. [See what to do](/use/downloads/#fix-a-failed-download).
 - **No row**: turn on **Show history**. If **Import handoff** says **Imported**, the file is in your library. Search for the title in Media. If that column is empty, somebody removed the download before Tantalar added it. [Choose a release](/use/titles/#choose-a-download-yourself) again.
 
@@ -58,19 +60,19 @@ Open **Control → Acquisition → Downloads** and find the download in the **Qu
 
 If a download says **Post-processing tools are unavailable**, you do not need to install anything. Restart Tantalar while the server has an internet connection, and it downloads the tools. [Check that they are there](/use/acquisition/#check-that-repair-and-unpacking-work), then select **Retry** on the download.
 
-If the tools are there, the release itself is usually damaged or needs a password. [Choose another release](/use/titles/).
+If the tools are there, the release itself is usually damaged or needs a password. [Choose another release](/use/titles/#choose-a-download-yourself).
 
 ## Downloads stop because of the VPN
 
-Tantalar stops downloads when the VPN connection fails, so that they never use your normal connection. See [Download VPN](/install/vpn/).
+Tantalar stops downloads when the VPN connection fails, so that they never use your normal connection. [See what to do when the VPN page shows **Blocked**](/install/vpn/#if-the-page-shows-blocked).
 
 ## A plugin does not install
 
-See the messages on [Install a plugin](/plugins/install/).
+Find the message under [If the install fails](/plugins/install/#if-the-install-fails).
 
 ## An AI agent cannot connect
 
-See [Connect an AI agent](/mcp/setup/).
+[See what to do](/mcp/setup/#if-it-does-not-connect).
 
 ## I forgot my password
 

@@ -9,7 +9,7 @@ Yes. Tantalar is open-source software under the MIT licence. Usenet providers, i
 
 ## Do I need Usenet, torrents or a VPN?
 
-No. You can point Tantalar at the movies and series you have and watch them. Choose **Not now** when the setup asks about downloads. You can turn them on later.
+No. You can point Tantalar at the movies and series you have and watch them. Choose **Not now** when the setup asks about downloads. You can [set them up](/use/acquisition/) later.
 
 ## Can I keep qBittorrent or SABnzbd?
 
@@ -27,10 +27,11 @@ Not yet. Tantalar is in alpha, so an update can break something. [Make a backup]
 
 No. It has no usage tracking and no adverts. It does contact outside services to do its work:
 
-- To find titles, posters and descriptions, it sends the names of your movies and series to Tantalar's metadata service, which passes them to TMDB. That service also sees your server's IP address. If you enter your own TMDB key, it asks TMDB directly. Posters come from TMDB.
+- To find titles, posters and descriptions, it sends the names of your movies and series to Tantalar's metadata service, which passes them to TMDB. That service also sees your server's IP address. If you [enter your own TMDB key](/use/libraries/#choose-where-titles-and-posters-come-from), it asks TMDB directly. Posters come from TMDB.
 - When it starts for the first time, it downloads from GitHub the tools that unpack your downloads. Outside Docker, it also downloads the tool that converts video.
+- Once a day, it reads one file from GitHub to see whether there is a new version of Tantalar. GitHub sees your server's IP address, and nothing about your library or your version. You can [turn this off](/install/update/#turn-off-the-daily-check). When you select **Update now**, it downloads the new version from GitHub.
 - It contacts the indexers and Usenet servers that you add. A torrent also connects it to trackers and to other people who share the same torrent.
-- If you use a VPN, it asks `api.ipify.org` which address the outside world sees.
+- If you use a VPN, it connects to the VPN server in your WireGuard file and looks up `example.com` through it, to test the connection. In Docker, it also downloads the VPN tools from Debian when the container is new.
 - If you connect Trakt or Simkl, it sends them what you watch.
 
 ## I forgot my password. What now?

@@ -39,6 +39,7 @@ pnpm test --workers=2
 
 - `check:links` checks links within the site, not links to other websites.
 - `check:spelling` reads every page. Add a word to `cspell.json` only if it is a product name or a necessary technical term.
+- `test` needs a browser. The first time, run `pnpm exec playwright install chromium`.
 
 If you change a TypeScript sample, also check it against Tantalar's source code. Run `pnpm install` and `pnpm typecheck` in that copy first:
 

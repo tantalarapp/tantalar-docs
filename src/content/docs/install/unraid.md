@@ -41,7 +41,7 @@ One share holds both downloads and libraries. That lets Tantalar add a finished 
 1. In the **Apps** tab, install **Compose Manager Plus**.
 2. Open **Docker → Compose** and select **Add New Stack**. Name it `tantalar` and select **Create**. The editor opens.
 3. On the **Compose** tab, replace the text with [compose.unraid.yml](/examples/compose.unraid.yml).
-4. If your pool is not called `cache`, change `/mnt/cache` in **both** places.
+4. If your pool is not called `cache`, change `/mnt/cache` in both places.
 5. On the **.env** tab, select **Create .env Template** and add this line, with the number from [the current version](/overview/releases/):
 
    ```sh

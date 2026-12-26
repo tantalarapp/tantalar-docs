@@ -42,6 +42,8 @@ You cannot delete an account or deactivate your own.
 
 In **Control → People**, select **Manage profile** on the person. On the **Picture** tab, choose a picture or select **Upload photo**, then select **Save picture**.
 
+Administrators can also change the pictures that everyone chooses from. Under the pictures, **Import** adds JPEG, PNG or WebP files of up to 2 MB each. To remove the picture in the middle, select **Delete**, then **Remove from album**. People who already use that picture keep it.
+
 ## Change what somebody can do
 
 On the **Access** tab, change **Access level** and select **Save access level**. A person who becomes a viewer is signed out and sees only the libraries that you tick. The last administrator cannot become a viewer.

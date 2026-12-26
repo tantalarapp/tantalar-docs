@@ -17,7 +17,7 @@ Create an account with an indexer first. Its account or API page shows an addres
 4. Enter the **API key**. Tantalar cannot search without one.
 5. Select **Save indexer**, then **Test** on its row.
 
-If the test fails, the page shows why. If it works, you get the message **… is reachable**. To read it, select the [button with four small squares](/use/notifications/#read-your-messages) beside **Back to Media**. The button has a dot when a new message waits.
+If the test fails, the page shows why. If it works, you get the message **… is reachable**. To read it, select the [button with four small squares](/use/notifications/#read-your-messages) beside **Back to Media**.
 
 Select **Edit** on the indexer to change these settings. All except **Priority** and the two search switches are under **Show advanced settings**.
 
@@ -42,13 +42,15 @@ A Usenet provider sells access to a news server, which holds the files. You get 
 
 You can add a second provider, for when the first one is missing part of a download or does not answer. Tantalar tries it last. To change the order, edit **Priority** under **Show advanced settings**: the lowest number comes first.
 
+To keep the password out of Tantalar, turn on **Read the password from an environment variable** under **Show advanced settings**. Under **Environment variable**, enter a name that starts with `TANTALAR_SECRET_` and ends with a word of your own in capitals, such as `USENET_PASSWORD`. Select **Save server**. Then [set an environment variable](/install/manage/#set-an-environment-variable) with that name and the password as its value. After Tantalar starts again, the server shows **Password saved**.
+
 ### Check that repair and unpacking work
 
 Many Usenet downloads are packed, and some arrive damaged. Tantalar repairs and unpacks them with two tools that it downloads when it first starts.
 
 On the **Usenet** page, under **Downloader**, **Repair** and **Archive extraction** must show **Available**. If one does not, check the server's internet connection and [restart Tantalar](/install/manage/#restart-tantalar-and-read-its-log).
 
-The same page shows the **Download root**, the folder for Usenet downloads. Its disk needs room for the packed and the unpacked copy.
+The same page shows the **Download root**, the folder for Usenet downloads. Its disk needs room for the packed and the unpacked copy. To use another folder, add the `downloadRoots` lines from [Move to a new computer or server](/install/backups/#move-to-a-new-computer-or-server) to the settings file.
 
 ## Torrents
 
@@ -74,7 +76,7 @@ Tantalar adds the movie or episode to your library. It also keeps the file in th
 
 ## Download from a link
 
-You do not need an indexer if you already have a link to a download: a magnet link or the address of a torrent file for torrents, or the address of an NZB file for Usenet.
+You do not need an indexer if you already have a link to a download: a magnet link or the address of a torrent file for torrents, or the address of an NZB file for Usenet. A `.torrent` or `.nzb` file works too. Put it on the server and enter its full path in place of the link, such as `/media/Sintel.nzb` in Docker.
 
 1. Open **Control → Acquisition → Torrents** and select **Add Torrent job**. For an NZB file, open **Usenet** and select **Add Usenet job**.
 2. Enter a **Title** and the link, then select **Add to Downloads**.

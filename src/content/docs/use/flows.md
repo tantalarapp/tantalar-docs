@@ -31,7 +31,7 @@ To check the flow now, select **Test run**. It shows **Dry run ok** and pauses n
 | --- | --- |
 | **Rescan library** | Scans the library that the event is about. To scan at set times, [change the library's schedule](/use/jobs/) instead. |
 | **Refresh metadata** | Fetches the details of the movie or series in the event again. |
-| **Pause downloads** | Pauses the downloads that are running or waiting, or only the torrents or the Usenet ones. Downloads added later still start. |
+| **Pause downloads** | Pauses the downloads that are running or waiting, or only the torrents or the Usenet ones. Downloads added later still start. This block and **Resume downloads** leave out downloads in [qBittorrent or SABnzbd](/use/download-apps/). |
 | **Resume downloads** | Resumes the paused downloads, including those you paused yourself. |
 | **Send webhook** | Sends a message with your own **Note** to a [webhook](/use/integrations/#send-events-to-another-program). Enter the webhook's ID, which you see next to it in **Control → Integrations → API and webhooks**. |
 | **Add activity note** | Writes a note of your own, which you read in the flow's **History**. |
@@ -51,7 +51,7 @@ An event brings details, such as the title of the movie that arrived. You can pu
 3. In the **Message** field, replace the text with `Arrived: `. Then select `event.payload.title` under **Variables**. Tantalar adds `{{event.payload.title}}`, which becomes the title when the flow runs.
 4. Turn on **Enabled** and select **Save**.
 
-Each event has its own list of variables.
+**Variables** lists the details of three events only: `import.completed`, `download.failed` and `tunnel.health.changed`. For another event, type the name yourself, such as `{{event.payload.libraryId}}` for `library.rescan.completed`. To find the names, open **Control → Audit → Trace**, select an event of that kind, then **Raw**.
 
 To read a note, open the flow, select **History** and open a run marked **Live**, a real run and not a test. Then select **Show rendered values** under the note.
 
@@ -75,7 +75,7 @@ For Discord, allow `discord.com` and enter the address of your Discord webhook u
 
 ## Test a flow
 
-Choose a **Test sample** that fits the flow's event and select **Test run**. Tantalar goes through the steps without carrying them out, and actions show **Dry run ok**. With unsaved changes, the button says **Save and test run** and saves them first.
+In the list above the blocks, choose a sample that fits the flow's event and select **Test run**. Tantalar goes through the steps without carrying them out, and actions show **Dry run ok**. With unsaved changes, the button says **Save and test run** and saves them first.
 
 If the result says **Skipped: trigger did not match**, the sample does not fit the event. Choose another one. If none fits, turn on the flow and cause the event yourself, for example with a scan. Then look in **History**.
 
@@ -106,11 +106,13 @@ flows:
 
 The bottom of the **Flows** page shows what is on.
 
+In Docker, you can [set environment variables](/install/manage/#set-an-environment-variable) instead: `TANTALAR_FLOWS_HTTP_ALLOW_HOSTS` with the names and addresses separated by commas, and `TANTALAR_FLOWS_SCRIPTS_ENABLED` with the value `true`. A variable replaces the matching line of the file.
+
 **Web requests** go only to the names and addresses in `allowHosts`. Leave out `http://` and the port there, but include them in the block's **URL**.
 
 To keep a password out of the flow, put the whole header value, such as `Bearer YOUR_TOKEN`, in an environment variable. Its name must start with `TANTALAR_FLOW_SECRET_` and end with a word of your own in capitals, such as `NTFY`. [Set an environment variable](/install/manage/#set-an-environment-variable) shows how. In the block, select **Add secret header**, then enter the header's name, such as `Authorization`, and `env:` followed by the name of the variable, without a space.
 
-**Scripts** work on a Mac, on Linux and in Docker, but not on Windows. They can read and change every file that Tantalar can, so add only those you trust. Put them in one folder, give its full path in `dir`, and make them executable with `chmod +x`. In the block, choose the file under **Script**. To give the script a detail of the event, select **Add argument** and then a name under **Variables**.
+**Scripts** work on a Mac, on Linux and in Docker, but not on Windows. They can read and change every file that Tantalar can, so add only those you trust. Put them in one folder, give its full path in `dir`, and make them executable with `chmod +x`. In the block, choose the file under **Script**. To give the script a detail of the event, select **Add argument**. Select the new field, then a name under **Variables**.
 
 In Docker, leave out the `dir` line. Make a folder called `scripts` next to your Compose file, put your executable scripts in it, and copy it into the container. Copy it again after each change:
 

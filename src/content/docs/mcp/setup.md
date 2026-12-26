@@ -32,8 +32,8 @@ Tantalar accepts agents from another computer only through HTTPS, even inside yo
 
 ## Make a key
 
-1. In **Control → Integrations → MCP**, enter a **Key name**, such as the name of your computer.
-2. To keep something from the agent, select **Show connection permissions** and clear its box:
+1. In **Control → Integrations → MCP**, enter a **Key name**, such as the name of your computer. If the key should stop working by itself, choose a date in **Expiry (optional)**. It stops at the start of that day, in UTC.
+2. To keep something from the agent, select **Show connection permissions** and untick its box:
    - `events.read`: the events, such as downloads and playback
    - `operations.read`: the state of the plugins, which every agent can also see in the health check
    - `config.read`: the server's configuration
@@ -55,6 +55,14 @@ Then ask: "Use Tantalar to check that every plugin works." The request appears i
 ## Remove an agent
 
 In **Control → Integrations → MCP**, select **Show existing keys**, then **Revoke** next to the key. The agent loses access at once.
+
+## Turn off the server for agents
+
+Tantalar listens for agents on port 8642 of its own computer, even when no agent has a key. To stop that:
+
+1. In **Control → Integrations → MCP**, select **Show server settings**.
+2. Turn off **Enable Streamable HTTP**.
+3. Select **Apply configuration**. The page now shows **No active endpoint**.
 
 ## Change the limits
 

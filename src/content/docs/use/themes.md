@@ -28,6 +28,8 @@ Your theme is now in use and appears under **Saved themes**. All administrators 
 
 Tantalar does not save a theme with text that is hard to read. The message names the colours that need more contrast.
 
+To make the text larger, select **Advanced appearance** and enter a **Base font size**, such as `17px`, before you save the theme. Tantalar starts with `15px`.
+
 ## Copy a theme to another server
 
 1. In **Control → System → Appearance**, select **Advanced appearance**, then **Export theme**. Your browser downloads `tantalar-appearance.json`.

@@ -16,7 +16,7 @@ The first person to open the address creates the administrator account. Create y
 3. On **Account**, select **Continue**.
 4. On **Appearance**, select a theme and then **Continue**, or select **Skip for now**.
 5. On **How you watch**, select **Tantalar in this browser**, then **Continue**. You can [add a Jellyfin app](/use/jellyfin-clients/), for example on your TV, later. **Another app** is for people who never watch in the browser. It hides Media, the part of Tantalar where you browse and watch.
-6. On **Libraries**, add your folders as described below. Then select **Check and continue**.
+6. On **Libraries**, [add your folders](#add-a-folder-during-setup). Then select **Check and continue**.
 7. On **Downloads**, keep **Not now** if you only want to play files that you already have, and select **Continue**. You can add [downloads](/use/acquisition/) later.
 8. On **Metadata**, keep **Built-in (recommended)** and select **Continue**. Titles, posters and descriptions come from TMDB, a public movie and TV database.
 9. On **Review**, check your choices and select **Finish setup**. Control opens, the part where you manage the server.

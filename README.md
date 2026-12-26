@@ -24,7 +24,7 @@ pnpm check:spelling
 pnpm test --workers=2
 ```
 
-The tests use the built site, so build first.
+The tests use the built site, so build first. They also need a browser: the first time, run `pnpm exec playwright install chromium`.
 
 To test analytics too, build with a test key. This build talks only to a fake address:
 
@@ -33,7 +33,7 @@ PUBLIC_POSTHOG_KEY=phc_test_fixture PUBLIC_POSTHOG_HOST=https://analytics.exampl
 DOCS_ANALYTICS_TEST=1 pnpm test --workers=2
 ```
 
-Nothing in this repository publishes the site. The **Production build artifact** workflow only builds the files.
+Nothing in this repository publishes the site. Each Tantalar release publishes it from the commit of this repository that the release names. The **Production build artifact** workflow only builds the files.
 
 ## Analytics
 
