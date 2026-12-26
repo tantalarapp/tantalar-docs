@@ -21,7 +21,7 @@ Select **Settings**:
 | --- | --- |
 | **Version** | Choose between [copies](/use/versions/) of the same movie, such as 1080p and 4K. You see this only when there is more than one. |
 | **Audio** | Choose another language or sound track, if the file has more than one. |
-| **Quality** | Choose the size of the picture, from 360p up to the size of the file. A smaller one helps on a slow connection. |
+| **Quality** | Choose the size of the picture, from 360p up to the size of the file. A smaller one helps on a slow connection. A converted HDR movie [stays at 1080p or less](/use/playback/#settings), even if you choose more. |
 | **Mode** | Leave it on **Auto**. **Direct play** sends the file as it is. **Convert** changes it, while you watch, into a form that your browser plays. |
 | **Encoder** | Leave it on **Auto**. This chooses what converts the movie: the graphics card (**GPU**) or the processor (**Software**). |
 | **Speed** | Play from 0.5× to 2×. |

@@ -3,7 +3,7 @@ title: Watch in a Jellyfin app
 description: Play your Tantalar library on a TV, phone or tablet with an app made for Jellyfin.
 ---
 
-Apps made for Jellyfin, another media server, can play your Tantalar library on a TV, phone or tablet. You do not need to install Jellyfin itself.
+Apps made for Jellyfin, another media server, can play your Tantalar library on a TV, phone or tablet. You do not need to install Jellyfin itself. For apps made for Emby, see [Watch in an Emby app](/use/emby-clients/).
 
 ## Turn it on
 
@@ -37,10 +37,10 @@ Never open port 8096 on your router. Passwords and movies cross this connection 
 
 This is often a Jellyfin server on the same computer.
 
-- **Mac, Windows and Linux:** The **Jellyfin clients** page says **Not listening**. On that page, type `8097` in **Port for apps**, select **Save port** and restart Tantalar.
-- **Docker Compose:** Docker says that the address or port is already in use. Write `"8097:8096"` in step 3. Then type `8097` in **Port for apps** on the **Jellyfin clients** page and select **Save port**, so that the page shows the right **Server address**.
+- **Mac, Windows and Linux:** The **Jellyfin clients** page says **Not listening**. On that page, type `8098` in **Port for apps**, select **Save port** and restart Tantalar.
+- **Docker Compose:** Docker says that the address or port is already in use. Write `"8098:8096"` in step 3. Then type `8098` in **Port for apps** on the **Jellyfin clients** page and select **Save port**, so that the page shows the right **Server address**.
 
-Then use port 8097 in the app.
+Then use port 8098 in the app.
 
 ## Connect an app
 

@@ -37,7 +37,7 @@ If Tantalar says that the folder does not exist, check the path. In Docker, a fo
 
 ## Watch in another app
 
-If you chose **Another app** in step 5, connect a [Jellyfin app](/use/jellyfin-clients/) next. To show Media in the browser later, open **Control → Playback** and turn on **Tantalar Media**.
+If you chose **Another app** in step 5, connect a [Jellyfin app](/use/jellyfin-clients/) or an [Emby app](/use/emby-clients/) next. To show Media in the browser later, open **Control → Playback** and turn on **Tantalar Media**.
 
 ## Stop, or change your answers later
 

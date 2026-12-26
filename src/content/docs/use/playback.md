@@ -35,13 +35,15 @@ Change the settings under **Playback policy**, then select **Apply policy**. The
 
 </div>
 
-Long movies can stop part-way in Safari, on an iPhone or iPad, and in Jellyfin apps. If Tantalar runs on Windows, they can stop in every browser. To prevent that, set **Transcode cache limit for each stream** to 4 GB for each hour of your longest movie, such as 16 GB for four hours. If people at home choose a **Quality** above 1080p, use 12 GB for each hour. The default is enough for a movie of two and a half hours in 1080p.
+Long movies can stop part-way in Jellyfin and Emby apps, on a TV that plays through AirPlay, and on an iPhone with iOS 17.0 or older. If Tantalar runs on Windows, they can stop in every browser. To prevent that, set **Transcode cache limit for each stream** to 4 GB for each hour of your longest movie, such as 16 GB for four hours. If people at home choose a **Quality** above 1080p, use 12 GB for each hour. The default is enough for a movie of two and a half hours in 1080p.
 
 After you change a ceiling, Tantalar also converts files above it that the browser could play as they are. Jellyfin apps still get such files as they are, unless the viewer chooses a smaller quality in the app.
 
 Unless a viewer chooses a **Quality** in the player, a converted picture is at most 1080p at home and 720p elsewhere. "At home" means that the viewer has a private address, such as `192.168.1.20`. Somebody who [watches from elsewhere with Tailscale](/use/remote-playback/) usually counts as elsewhere. On [a server with a public address](/use/remote-playback/#on-a-server-with-a-public-address), that person counts as at home.
 
 If you use a reverse proxy, a program that gives Tantalar its own web address, it must send the viewer's address in the `X-Forwarded-For` header, as Caddy and Nginx Proxy Manager do. Without the header, everyone counts as at home. With it, you can count as elsewhere even on your own network, so use an address such as `http://192.168.1.20:8790` there.
+
+Many 4K movies are in HDR, which has brighter colours than an ordinary screen can show. When Tantalar converts such a movie, it changes the colours for an ordinary screen, and the picture is at most 1080p. Without [a graphics card](#convert-with-a-graphics-card), an HDR movie above 1080p becomes 720p. A larger **Quality** in the player does not change this.
 
 ### See whether a movie is converted
 
