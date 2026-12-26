@@ -9,7 +9,7 @@ If you already use qBittorrent or SABnzbd, [Tantalar can use them](/use/download
 
 ## Indexers
 
-Create an account with an indexer first. Its account or API page shows an address and an API key, a code that lets Tantalar search it.
+Create an account with an indexer first. Its account or API page shows an address and an API key, a code that lets Tantalar search it. A public torrent site needs no account: see [Search a torrent site with a site file](#search-a-torrent-site-with-a-site-file).
 
 1. Open **Control → Acquisition → Indexers** and select **Add indexer**.
 2. Enter a **Name** and choose the **Protocol** that the indexer lists: **Newznab (Usenet)** or **Torznab (torrent)**.
@@ -29,6 +29,30 @@ Select **Edit** on the indexer to change these settings. All except **Priority**
 | **Retention (days)** | On each Usenet indexer, enter how many days your Usenet provider keeps files. Automatic searches then skip older releases. 0 means no limit. |
 | **Automatic search** | Tantalar uses this indexer when it searches by itself. |
 | **Interactive search** | Tantalar uses this indexer when you select **Search releases**. |
+
+### Search a torrent site with a site file
+
+Tantalar can search a public torrent site itself. You give it a **site file**, a small text file that says how to search that site and read its results. Tantalar includes no site files. Search only for content that you may download.
+
+You need a file in the Cardigann format that ends in `.yml` and is at most 256 KB. Tantalar refuses a file for a site that needs an account. Add such a site as **Torznab (torrent)** through a program that supports it.
+
+:::caution
+These searches do not use your VPN. The site and your internet provider can see that your server contacted the site.
+:::
+
+1. Open **Control → Acquisition → Indexers** and select **Add indexer**.
+2. Set **Protocol** to **Site file (torrent)**.
+3. Under **Site file**, choose the file. Tantalar fills in the name and shows the settings of that site.
+4. If the file lists more than one **Address**, select one.
+5. Select **Save indexer**, then **Test** on its row.
+
+To use a newer file, select **Edit** on the indexer and choose it under **Replace the site file**.
+
+| Problem | What to do |
+| --- | --- |
+| The site asks for a browser check | Tantalar cannot pass it. Try another address or another site. |
+| The test finds nothing, but the site has results | The site changed its pages. Get a newer file. |
+| A download stays at 0% | Nobody shares the complete file now. Choose another release. |
 
 ## Usenet
 
