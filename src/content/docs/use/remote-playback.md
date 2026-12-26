@@ -39,7 +39,7 @@ sudo tailscale serve --bg --tcp=8790 tcp://localhost:8790
 sudo tailscale serve --bg --tcp=8096 tcp://localhost:8096
 ```
 
-The second line is for Jellyfin apps. Then use the same addresses as above.
+The second line is for Jellyfin apps. For [Emby apps](/use/emby-clients/), run it again with 8097 in place of 8096. Then use the same addresses as above.
 
 Everybody who connects this way counts as [at home](/use/playback/#settings), so they get the higher quality limit, **Local bitrate ceiling**. If movies stop for them, lower it.
 

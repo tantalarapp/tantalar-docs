@@ -31,9 +31,9 @@ Never open port 8097 on your router. Passwords and movies cross this connection 
          - "8097:8097"
    ```
 
-   Then run `docker compose up -d`. On Unraid, select the stack's icon, then **Edit Stack**. Add the line on the **Compose** tab and select **Okay**. Then select the icon and **Compose Up**.
+   On a server with a public address, or without a Compose file, do as for [Jellyfin apps](/use/jellyfin-clients/#turn-it-on) instead, with 8097 in place of 8096.
 
-   On a server with a public address, or without a Compose file, do as for [Jellyfin apps](/use/jellyfin-clients/#turn-it-on), with 8097 in place of 8096.
+   Otherwise, run `docker compose up -d`. On Unraid, select the stack's icon, then **Edit Stack**. Add the line on the **Compose** tab and select **Okay**. Then select the icon and **Compose Up**.
 
 **Control → System → Emby clients** now says **Listening on port 8097**.
 

@@ -43,7 +43,7 @@ Unless a viewer chooses a **Quality** in the player, a converted picture is at m
 
 If you use a reverse proxy, a program that gives Tantalar its own web address, it must send the viewer's address in the `X-Forwarded-For` header, as Caddy and Nginx Proxy Manager do. Without the header, everyone counts as at home. With it, you can count as elsewhere even on your own network, so use an address such as `http://192.168.1.20:8790` there.
 
-Many 4K movies are in HDR, which has brighter colours than an ordinary screen can show. When Tantalar converts such a movie, it changes the colours for an ordinary screen, and the picture is at most 1080p. Without [a graphics card](#convert-with-a-graphics-card), an HDR movie above 1080p becomes 720p. A larger **Quality** in the player does not change this.
+Many 4K movies are in HDR, which has brighter colours than an ordinary screen can show. If your screen and your browser can show HDR, Tantalar can send the picture as it is. For an ordinary screen, it changes the colours, and the picture is at most 1080p. Without [a graphics card](#convert-with-a-graphics-card), an HDR movie above 1080p becomes 720p. A larger **Quality** in the player does not change this.
 
 ### See whether a movie is converted
 
@@ -119,4 +119,4 @@ Put the file beside the movie and give it the same name, with the language befor
 
 ## Turn off Media
 
-If everyone watches in another app, turn off the **Tantalar Media** switch in **Control → Playback**. People can then no longer browse or play in the browser. Control and Jellyfin apps keep working.
+If everyone watches in another app, turn off the **Tantalar Media** switch in **Control → Playback**. People can then no longer browse or play in the browser. Control, Jellyfin apps and Emby apps keep working.

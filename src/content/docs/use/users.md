@@ -22,7 +22,7 @@ Until you finish the last step, the person sees **You do not have access to a li
 
 Give the person [the address of Tantalar](/install/#open-tantalar), the username and the temporary password. They can choose their own password on their account page.
 
-People can watch in a browser only while **Tantalar Media** is on in **Control → Playback**. When it is off, they need a [Jellyfin app](/use/jellyfin-clients/).
+People can watch in a browser only while **Tantalar Media** is on in **Control → Playback**. When it is off, they need a [Jellyfin app](/use/jellyfin-clients/) or an [Emby app](/use/emby-clients/).
 
 ## Reset a password
 
