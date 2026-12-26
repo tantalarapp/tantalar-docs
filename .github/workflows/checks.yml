@@ -13,6 +13,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - name: Check the commit identity
+        # Commits in a fork are not commits of this repository, so a pull request from a fork skips this step.
+        if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        # With this shell, the step also fails when git fails.
+        shell: bash
+        # The full history each time: a push that started no run is then checked by the next run.
+        run: |
+          identity='Tantalar <noreply@tantalar.app>'
+          git log --format='%h%x09%an <%ae>%x09%cn <%ce>' "$HEAD" | awk -F'\t' -v identity="$identity" '
+            $2 != identity || $3 != identity { print "Commit " $1 ": the author or the committer is not " identity; wrong = 1 }
+            END { exit wrong }'
       - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:

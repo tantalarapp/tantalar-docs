@@ -2,6 +2,9 @@
 
 Small corrections are welcome. Open a pull request against `main`.
 
+Every commit in this repository has the author and the committer `Tantalar <noreply@tantalar.app>`, and the checks fail when a commit has another one.
+In your own fork, use any identity: a maintainer applies your change under the project identity.
+
 ## Write for someone at home
 
 The reader runs a media server at home. They know what a folder, a password and a web address are. They do not know how Tantalar works inside.
