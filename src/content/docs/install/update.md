@@ -66,7 +66,7 @@ Once a day, Tantalar reads one public file from GitHub to see whether there is a
 
 ## If the new version does not work
 
-Look at the [log](/install/manage/#restart-tantalar-and-read-its-log) and [ask for help](/help/troubleshooting/#ask-for-help).
+Look at the [log](/install/manage/#restart-tantalar-and-read-its-log) and [ask for help](/help/troubleshooting/#ask-for-help). If the last lines of the log have the words `the update from Tantalar`, the version after them is the one that you had before the update. Write it down.
 
 To go back, you need the old version and the copy of the database from before the update. The old version alone is not enough: it can refuse a database that the newer one has changed. Everything that you changed since the update is lost.
 

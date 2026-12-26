@@ -41,7 +41,7 @@ If you saw **Dispatch failed** when you selected **Grab**, the download is not o
 
 Failed downloads are also listed at the top of the page. **Acknowledge** takes one off that list. Its row stays in the queue.
 
-The **Detail** column says what went wrong. If it asks for another release and the title is **Monitored**, Tantalar tries one by itself at its next search. To do that now, choose **Delete and search again**. If it says how to fix the cause, do that, then select **Retry**. Three messages need more explanation:
+The **Detail** column says what went wrong. If it asks for another release and the title is **Monitored**, Tantalar tries one by itself at its next search. To do that now, select the arrow beside **Remove** and choose **Delete and search again**. If it says how to fix the cause, do that, then select **Retry**. Three messages need more explanation:
 
 | **Detail** says | What to do |
 | --- | --- |

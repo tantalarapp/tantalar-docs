@@ -57,7 +57,7 @@ The backup does not say which version made it, but its name has the date. On the
 
 - **Mac and Windows:** open the old version on that page and download `Tantalar-mac.dmg` or `Tantalar-windows.exe`.
 - **Docker:** [choose the version yourself](/install/docker/#stay-on-one-version).
-- **Linux without Docker:** use the command in step 4 of [the Linux steps](/install/update/#on-linux), with that version in place of `OLD-VERSION`.
+- **Linux without Docker:** use the command in step 4 of [the Linux steps](/install/update/#on-linux), with that version in place of `OLD-VERSION`. The title of a release has a space before `alpha`: [write a hyphen there](/overview/releases/#see-which-version-you-have).
 
 ### Move to a new computer or server
 

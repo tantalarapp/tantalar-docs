@@ -56,6 +56,7 @@ Select **Try again** first, and a second time if the message comes back. If that
 | --- | --- |
 | "The browser blocked autoplay" | Select **Play**. |
 | "no playable file" | The file has gone, or its disk is not connected to the server. Tell an administrator. |
+| "If the hard disk was asleep" | Wait. This is normal for a hard disk that stops when nobody uses it. |
 | "taking longer than usual" or "The video stopped loading" | Check that your device can still reach Tantalar. If it can, choose a smaller **Quality**. If a long movie stops part-way, ask an administrator to [raise **Transcode cache limit for each stream**](/use/playback/#settings). |
 | "This browser could not play the video" | Set **Settings → Mode** to **Convert**. |
 | "already converting as many videos as it can" | Wait until someone finishes, or ask an administrator to [raise the limit](/use/playback/#settings). |

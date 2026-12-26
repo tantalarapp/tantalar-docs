@@ -15,7 +15,7 @@ To see them, open **Control → Plugins**.
 | Media Serving | Shows your libraries and plays your files. |
 | Movies | Looks after managed movies. |
 | Series | Looks after managed series. |
-| TMDB & TVDB Metadata | Fetches titles, posters and descriptions. |
+| TMDB & TVDB Metadata | Fetches titles, posters and descriptions from TMDB. It does not use TVDB. |
 | Native Usenet | Downloads from Usenet. |
 | Native Torrent | Downloads torrents. |
 | VPN Manager | Sends downloads through your VPN. |

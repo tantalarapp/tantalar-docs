@@ -37,8 +37,8 @@ Never open port 8096 on your router. Passwords and movies cross this connection 
 
 This is often a Jellyfin server on the same computer.
 
-- **Mac, Windows and Linux:** The **Jellyfin clients** page says **Not listening**. Add `port: 8097` under `enabled: true`, with the same spaces in front, and restart Tantalar.
-- **Docker Compose:** Docker says that the address or port is already in use. Write `"8097:8096"` in step 3.
+- **Mac, Windows and Linux:** The **Jellyfin clients** page says **Not listening**. On that page, type `8097` in **Port for apps**, select **Save port** and restart Tantalar.
+- **Docker Compose:** Docker says that the address or port is already in use. Write `"8097:8096"` in step 3. Then type `8097` in **Port for apps** on the **Jellyfin clients** page and select **Save port**, so that the page shows the right **Server address**.
 
 Then use port 8097 in the app.
 

@@ -83,7 +83,7 @@ docker exec tantalar tantalar-entrypoint backup
 
 This copy appears in `/mnt/cache/appdata/tantalar/db/backups`. It does not hold your saved passwords, such as the one for your Usenet account. Those are in the hidden file `/mnt/cache/appdata/tantalar/db/.secrets.json`, if there is one. Copy both files to another device.
 
-To restore the copy, put both files back in these folders. Then run this with your own version and file name:
+To restore the copy, put both files back in these folders. Then run this with your own file name and your version, written as on the **.env** tab:
 
 ```sh
 docker stop tantalar

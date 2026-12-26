@@ -23,7 +23,7 @@ Use made-up names, addresses and keys in examples. Never include secrets, person
 
 ## The menu
 
-`astro.config.mjs` holds the menu. If you add a page, add it there too.
+`src/sidebar.mjs` holds the menu. If you add a page, add it there too.
 
 ## Check your work
 
