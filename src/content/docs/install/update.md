@@ -23,7 +23,23 @@ The page shows a reason and a command in place of the button when Tantalar canno
 
 ## With Docker Compose
 
-In Docker, Tantalar cannot replace itself, so the **Updates** page shows commands in place of the button. On Unraid, follow [its own steps](/install/unraid/#update).
+### Update with one click
+
+If your administrator set up the optional update service on the Docker host, open **Control → System → Updates**. Select **Check now**. When a newer version with a signed Docker image is available, select **Update now**. The update starts immediately. The restart interrupts playback and downloads.
+
+The host checks the download, stops Tantalar, backs up the database and starts the new version. The page refreshes after the restart. If the new version fails to start, the service tries to restore the previous image and database. If the service is offline or the update fails, check its log on the host.
+
+### Set up the button once
+
+The service requires Linux, Docker Compose and a separate SQLite folder. If your version predates the button, first update with the manual steps below. Back up the database before changing any mounts. **Do not point an existing installation at an empty folder.**
+
+Follow the [host service setup instructions](https://github.com/tantalarapp/tantalar/blob/main/docs/deploy.md#one-click-updates-on-a-linux-compose-host). They explain how to protect the project folder, start the service and connect the container. Never give the Tantalar container access to the Docker socket.
+
+The service keeps the previous Compose file and database in a private folder whose name starts with `backup.` in the project folder. Keep the backup until you have checked your library. The service pins the image to the exact version it installed. Use **Update now** for later releases.
+
+### Update without the service
+
+Use these steps for standard Compose installations, including PostgreSQL. On Unraid, follow [its own steps](/install/unraid/#update).
 
 First write down [the exact version that you have](/overview/releases/#see-which-version-you-have). You need it if you want to go back.
 
@@ -111,6 +127,8 @@ These commands are for an install as your normal user. If you installed Tantalar
    The command starts Tantalar and shows its address.
 
 ### With Docker Compose
+
+If the host service installed the update, check **Last update** first. If it already restored the previous version, check your library before you do anything else. If recovery stopped, keep the backup folder and [ask for help](/help/troubleshooting/#ask-for-help). The commands below use the backup from a manual update.
 
 1. In your Compose file, change `ghcr.io/tantalarapp/tantalar` to `ghcr.io/tantalarapp/tantalar:OLD-VERSION`. If you have a version number in `.env`, change that instead.
 2. Restore the copy with the name that you wrote down:

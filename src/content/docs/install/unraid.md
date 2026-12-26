@@ -94,6 +94,8 @@ docker start tantalar
 
 ## Update
 
+If you use the optional [host update service](/install/update/#update-with-one-click), select **Update now** in Tantalar. Otherwise, use these steps.
+
 1. Write down [the exact version that you have](/overview/releases/#see-which-version-you-have). In the Unraid terminal, run `docker exec tantalar tantalar-entrypoint backup`, and write down the file name that it prints. This copy is the way back.
 2. Select the stack's icon, then **Edit Stack**. On the **.env** tab, change `TANTALAR_IMAGE_TAG` to [the new version](/overview/releases/) and select **Okay**.
 3. Select the icon again, then **Update** or **Force Update**, whichever the menu shows. Select it again in the window that opens.
