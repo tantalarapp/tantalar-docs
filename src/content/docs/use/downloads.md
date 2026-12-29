@@ -13,7 +13,7 @@ The **Queue** tab has one row for each download.
 | --- | --- |
 | **Queued** | It waits for its turn, or a torrent has not found anyone who shares it yet. |
 | **Waiting** | A Usenet download needs more free space. The row shows how much, and the download continues by itself after you free some. |
-| **Downloading** | The **Progress** column shows the speed and size. |
+| **Downloading** | The **Progress** column shows the speed, the size and about how much time is left. |
 | **Verifying**, **Repairing**, **Extracting** | Tantalar checks a Usenet download, repairs it and unpacks it. |
 | **Paused** | You paused it. |
 | **Awaiting import**, **Importing** | Tantalar adds the file to your library. |
@@ -24,7 +24,7 @@ A row disappears when the file is in your library. To see it again, turn on **Sh
 
 ## Pause, retry or remove
 
-The buttons are at the end of each row. If you cannot see them, scroll the table sideways.
+The pause button is in front of the title. The other buttons are at the end of each row. If you cannot see them, scroll the table sideways.
 
 - The pause button stops a download that is running. Select it again to resume.
 - **Retry** tries a failed download again.

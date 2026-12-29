@@ -5,7 +5,7 @@ description: Play movies and series in your browser, change sound, subtitles and
 
 Select **Play** on a movie or episode. Tantalar remembers your place in your account, so next time you carry on where you stopped, on any device. To start again, drag the bar back to the beginning.
 
-Move the mouse or tap the screen to show the controls.
+Move the mouse or tap the screen to show the controls. In a series or a playlist, two of them go to the previous and the next video.
 
 ## Subtitles
 

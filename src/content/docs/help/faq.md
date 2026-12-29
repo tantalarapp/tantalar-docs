@@ -46,7 +46,7 @@ No. A [backup](/install/backups/) holds your settings, accounts and watch histor
 
 ## Can an AI agent change my server?
 
-No. An agent that you connect can read your server's settings and events, but it cannot change anything. See [AI agents](/mcp/).
+Not at first. An agent that you connect can only read. If you [allow changes](/mcp/setup/#let-an-agent-make-changes), it can add titles, control downloads and scan libraries. It can never delete files, change settings or manage accounts. See [AI agents](/mcp/).
 
 ## Where do I ask for a feature?
 

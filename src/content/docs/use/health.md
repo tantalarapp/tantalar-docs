@@ -27,7 +27,9 @@ A number with a red square next to **Media**, **Acquisition** or **Jobs** counts
 
 ## Check the server itself
 
-**Control → System → Health** shows memory, the free space on the disk that holds Tantalar's own data, FFmpeg (the program that converts video) and each plugin. To see whether the VPN is connected, open **Control → Acquisition → VPN**.
+**Control → System → Health** shows memory, how busy the processor is, the free space on the disk that holds Tantalar's own data, FFmpeg (the program that converts video) and each plugin. To see whether the VPN is connected, open **Control → Acquisition → VPN**.
+
+When the server is very busy for more than about 30 seconds, Tantalar sends administrators a notification, because videos can stop and downloads can slow down. The player says so too.
 
 To test the database, select **Check** next to **Database storage**. **Ready** means that it found no problem.
 

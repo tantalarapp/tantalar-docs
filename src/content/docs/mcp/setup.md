@@ -1,9 +1,9 @@
 ---
 title: Connect an AI agent
-description: Give your AI agent a key, so that it can read from your server.
+description: Give your AI agent a key, and choose what it can see and do on your server.
 ---
 
-This lets an AI agent, such as Claude Code, [read from your server](/mcp/). You need an administrator account, and an agent that connects to MCP servers over HTTP and lets you add a header.
+This lets an AI agent, such as Claude Code, [use your server](/mcp/). You need an administrator account, and an agent that connects to MCP servers over HTTP and lets you add a header.
 
 ## Find the address
 
@@ -33,12 +33,24 @@ Tantalar accepts agents from another computer only through HTTPS, even inside yo
 ## Make a key
 
 1. In **Control → Integrations → MCP**, enter a **Key name**, such as the name of your computer. If the key should stop working by itself, choose a date in **Expiry (optional)**. It stops at the start of that day, in UTC.
-2. To keep something from the agent, select **Show connection permissions** and untick its box:
+2. To change what the agent can see, select **Show connection permissions**. These three boxes are ticked at first:
    - `events.read`: the events, such as downloads and playback
    - `operations.read`: the state of the plugins, which every agent can also see in the health check
    - `config.read`: the server's configuration
+
+   You can also tick `library.read` (your files), `acquisition.read` (managed titles and searches), `queue.read` (downloads) and `serving.read` (what each person watched). With `serving.read`, the key can also play your movies.
 3. Select **Create read-only key**. Tantalar also tests your address.
 4. When you see **Protocol test passed**, select **Copy configuration with key**. Tantalar does not show the key again after you leave the page.
+
+## Let an agent make changes
+
+This lets an agent add titles, start and control downloads, scan libraries and mark things as watched. An agent can misunderstand you, so allow only what you need.
+
+1. In **Control → Integrations → MCP**, select **Show server settings**, then **Show advanced settings**.
+2. Turn on **Enable the global mutation gate** and select **Apply configuration**.
+3. [Make a key](#make-a-key). Under **Write scopes**, tick what the agent may change: `library.write`, `acquisition.write`, `queue.write` or `serving.write`. Then select **Create key with write scopes**.
+
+To stop all changes at once, turn off **Enable the global mutation gate** and select **Apply configuration**. Programs that use the same key outside MCP keep their access until you revoke the key.
 
 ## Add it to your agent
 

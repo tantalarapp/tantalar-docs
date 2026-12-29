@@ -5,13 +5,13 @@ description: Browse your movies and series, save favourites, make playlists and 
 
 **Media** is where you browse and watch. Its menu is on the left. On a phone, open it with the menu button at the top. You see only the libraries that an administrator [has shared with you](/use/users/#add-a-person).
 
-To find a title or a person by name, type in **Search movies, series and people** at the top of Media. On a phone, select the magnifying glass first.
+To find a title or a person by name, type in **Search movies, series and people** at the top of Media. On a phone, select the magnifying glass first. A small typing mistake still finds the title.
 
 ## Start from Home
 
 **Continue watching** holds up to 20 movies and episodes that you started and have not finished. Select one to carry on from the same place. To take one out, select its pencil, then **Remove from Continue watching**. If you use a mouse, point at a picture to see its pencil.
 
-If you stop at the end of an episode, **Continue watching** does not offer the next one. Open the series and choose it there.
+When you finish an episode, **Continue watching** offers the next one that you have and have not watched. It says **Next episode**.
 
 The rows below come from your own library: **New in your library**, then suggestions such as **Highly rated** and **Quick watches**. The suggestions change every day and leave out what you have finished. A small library shows fewer rows.
 

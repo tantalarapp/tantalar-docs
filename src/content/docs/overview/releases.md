@@ -17,7 +17,7 @@ If a guide does not match your screen, you probably have an older version. [Upda
 
 ## See what changed
 
-Each version has its own notes on the [releases page](https://github.com/tantalarapp/tantalar/releases).
+**Control → System → Updates** shows the changes of your version and older ones under **Release history**. Each version also has its own notes on the [releases page](https://github.com/tantalarapp/tantalar/releases).
 
 ## What alpha means
 

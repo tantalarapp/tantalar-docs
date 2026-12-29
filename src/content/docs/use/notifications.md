@@ -22,7 +22,7 @@ Tantalar collects these messages only while you have it open in a browser. For w
 
 Media and Control keep separate messages.
 
-- **Control** has news about the server: downloads, imports, plugins, the VPN and indexers. Only administrators see it.
+- **Control** has news about the server: downloads, imports, plugins, the VPN, indexers and a server that is too busy. Only administrators see it.
 - **Media** has messages about what you do there.
 
 ## Choose what you get
@@ -35,7 +35,7 @@ Select the bell in the menu, then **Settings**. Change what you need and select 
 | --- | --- | --- |
 | **Show in-app notifications** | On | Off removes the dot. Messages still go into the panel. |
 | **Minimum severity** | Success | With **Warning** or **Error**, less serious messages no longer cause a dot. |
-| **Downloads**, **Imports**, **Plugins**, **VPN**, **Indexers** | On | Off stops the server's messages about that subject. Only administrators have these. |
+| **Downloads**, **Imports**, **Plugins**, **VPN**, **Indexers**, **System load** | On | Off stops the server's messages about that subject. Only administrators have these. |
 
 </div>
 

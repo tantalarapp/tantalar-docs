@@ -1,9 +1,9 @@
 ---
 title: API keys and webhooks
-description: Let your own scripts and other programs read from Tantalar, control its downloads and get its events.
+description: Let your own scripts and other programs read from Tantalar, control it and get its events.
 ---
 
-With an API key, your own scripts and other programs can read from Tantalar and control its downloads. With a webhook, Tantalar tells them when something happens. Only administrators can set these up.
+With an API key, your own scripts and other programs can read from Tantalar, add movies and series, and control downloads. With a webhook, Tantalar tells them when something happens. Only administrators can set these up.
 
 ## Make an API key
 
@@ -12,7 +12,7 @@ Give a key only to programs you trust.
 1. Open **Control → Integrations → API and webhooks**.
 2. Enter a **Key name** that tells you which program uses it.
 3. If the key should stop working by itself, enter a date in **Expires (optional)**, such as `2027-12-31`. It stops at the start of that day, in UTC.
-4. Choose one **Scope**, which is what the key may do.
+4. Tick the scopes, which are what the key may do, under **Read scopes** and **Write scopes**. Tick only what the program needs.
 5. Select **Create key**, then **Copy key**. Tantalar shows the key only once.
 
 | Scope | What the key can do |
@@ -21,8 +21,16 @@ Give a key only to programs you trust.
 | `plugins.read` | List the plugins and their state. |
 | `plugins.invoke` | Run any plugin operation. This is close to full control of the server. |
 | `operations.read`, `config.read` | Not for scripts. An AI agent gets its key in [Connect an AI agent](/mcp/setup/). |
+| `library.read` | List your libraries, their files and the last scans, without the folders on your server. |
+| `library.write` | Scan a library. |
+| `acquisition.read` | Search for movies and series, and list your managed titles, the wanted ones and their releases. |
+| `acquisition.write` | Add and change managed titles, search for releases and start downloads. |
 | `queue.read` | Read the list of downloads. |
 | `queue.write` | Pause, resume, retry, reorder and remove downloads. |
+| `serving.read` | See what each person watched, and play what they can play. |
+| `serving.write` | Change what each person has watched, and where they stopped. |
+
+A key cannot delete your files, change the server's settings or manage accounts, unless it has `plugins.invoke`.
 
 ## Use the key
 
@@ -47,23 +55,23 @@ curl -H "Authorization: Bearer YOUR_KEY" \
 
 </div>
 
-To change a download, you need two keys, because a key has only one scope. Ask for the list with a `queue.read` key and find the `jobId` of the download. Its `state` is `queued`, `downloading`, `paused`, `completed` or `failed`. With the program `jq`, this command shows the `jobId` of each download that is running:
+To change a download, use a key with both `queue.read` and `queue.write`. Ask for the list and find the `jobId` of the download. Its `state` is `queued`, `downloading`, `paused`, `completed` or `failed`. With the program `jq`, this command shows the `jobId` of each download that is running:
 
 ```sh
 curl -s -H "Authorization: Bearer YOUR_KEY" "http://YOUR-SERVER:8790/api/v1/queue" \
   | jq -r '.jobs[] | select(.state == "downloading") | .jobId'
 ```
 
-Then use a `queue.write` key. This pauses one download that is running:
+This pauses one download that is running:
 
 ```sh
 curl -X POST -H "Authorization: Bearer YOUR_KEY" -H "Content-Type: application/json" \
   -d '{"action":"pause"}' "http://YOUR-SERVER:8790/api/v1/queue/JOB_ID/actions"
 ```
 
-The other actions are `resume`, `retry`, `remove` and `prioritize`. `remove` keeps the downloaded files unless you add `"deleteDataFiles":true`. `prioritize` also needs a number. Downloads with a lower number start first, and 1 is the front of the queue: `{"action":"prioritize","priority":1}`.
+The other actions are `resume`, `retry`, `remove` and `prioritize`. `remove` always keeps the downloaded files. To delete them too, use **Remove** in [Downloads](/use/downloads/#pause-retry-or-remove). `prioritize` also needs a number. Downloads with a lower number start first, and 1 is the front of the queue: `{"action":"prioritize","priority":1}`.
 
-`401` means that the key is wrong, expired or revoked. `403` means that it has a different scope.
+`401` means that the key is wrong, expired or revoked. `403` means that it lacks the scope, or that no key may do this.
 
 ## Revoke a key
 

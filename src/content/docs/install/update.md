@@ -11,7 +11,7 @@ An update keeps your settings, accounts and library. Tantalar looks for a new ve
 2. Select **Update now**. A window says that Tantalar stops for a short time. If people are watching or downloads are running, it says how many, because they stop too.
 3. Select **Update now** in that window.
 
-Tantalar downloads the new version and checks that it comes from Tantalar. You can use Tantalar during the download. Then Tantalar restarts, and the page opens again with the new version. **Last update** now says that it is installed.
+Tantalar downloads the new version and checks that it comes from Tantalar. You can use Tantalar during the download. Then Tantalar restarts, and the page opens again with the new version. **Install history** on the same page now lists it. **Release history** shows what changed in your version and older ones.
 
 Before the new version starts, Tantalar copies its database to the `before-update` folder inside [Tantalar's folder](/install/manage/#find-tantalars-files). It keeps only the copy from the last update.
 
@@ -128,7 +128,7 @@ These commands are for an install as your normal user. If you installed Tantalar
 
 ### With Docker Compose
 
-If the host service installed the update, check **Last update** first. If it already restored the previous version, check your library before you do anything else. If recovery stopped, keep the backup folder and [ask for help](/help/troubleshooting/#ask-for-help). The commands below use the backup from a manual update.
+If the host service installed the update, look at your version in **Control → System → Updates** first. If the service already restored the previous version, check your library before you do anything else. If recovery stopped, keep the backup folder and [ask for help](/help/troubleshooting/#ask-for-help). The commands below use the backup from a manual update.
 
 1. In your Compose file, change `ghcr.io/tantalarapp/tantalar` to `ghcr.io/tantalarapp/tantalar:OLD-VERSION`. If you have a version number in `.env`, change that instead.
 2. Restore the copy with the name that you wrote down:
