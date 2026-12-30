@@ -20,7 +20,7 @@ For a child, first put the children's movies in a folder of their own and [add i
 
 Until you finish the last step, the person sees **You do not have access to a library yet**. When you add a library later, come back and tick it for each viewer who needs it.
 
-Give the person [the address of Tantalar](/install/#open-tantalar), the username and the temporary password. They can choose their own password on their account page.
+Give the person [the address of Tantalar](/install/#open-tantalar), the username and the temporary password. They can change both on their account page.
 
 People can watch in a browser only while **Tantalar Media** is on in **Control → Playback**. When it is off, they need a [Jellyfin app](/use/jellyfin-clients/) or an [Emby app](/use/emby-clients/).
 
@@ -40,9 +40,9 @@ You cannot delete an account or deactivate your own.
 
 ## Change somebody's picture
 
-In **Control → People**, select **Manage profile** on the person. On the **Picture** tab, choose a picture or select **Upload photo**, then select **Save picture**.
+In **Control → People**, select **Manage profile** on the person. On the **Picture** tab, choose a picture from the **Shared album** or select **Upload photo**, then select **Save picture**.
 
-Administrators can also change the pictures that everyone chooses from. Under the pictures, **Import** adds JPEG, PNG or WebP files of up to 2 MB each. To remove the picture in the middle, select **Delete**, then **Remove from album**. People who already use that picture keep it.
+Administrators can also change the album that everyone chooses from. **Import pictures** adds JPEG, PNG or WebP files of up to 2 MB each. To remove a picture, select it, then **Delete**, then **Remove from album**. People who already use that picture keep it.
 
 ## Change what somebody can do
 
@@ -52,7 +52,8 @@ On the **Access** tab, change **Access level** and select **Save access level**.
 
 Everybody has this page. Select your name in the menu to open **Your account**.
 
-- **Picture:** Choose one of the pictures or select **Upload photo**, then select **Save picture**. A photo can be a JPEG, PNG or WebP file of up to 2 MB.
+- **Picture:** Choose one from the **Shared album** or select **Upload photo**, then select **Save picture**. A photo can be a JPEG, PNG or WebP file of up to 2 MB. Your own photo does not go into the album.
+- **Change username:** Enter the new name and select **Save username**. Use it the next time you sign in. Your browsers and apps stay signed in. Two people cannot have the same name, also not with other capital letters.
 - **Change password:** You need your current password. Your other browsers and connected apps are signed out.
 - **Sign out others:** Signs out every other browser and app, for example a Jellyfin app on a TV.
 - **Theme** and **Colour mode:** Change how Tantalar looks for you only. See [themes](/use/themes/).
