@@ -3,7 +3,7 @@ title: Docker
 description: Run Tantalar with Docker Compose, choose your media folder, and use PostgreSQL if you want it.
 ---
 
-Run Tantalar with Docker on a NAS, a home server or a Raspberry Pi 4 or 5. You need a 64-bit system and Docker with Docker Compose. If a command answers `permission denied` on Linux, [let your user run Docker](https://docs.docker.com/engine/install/linux-postinstall/) first.
+Run Tantalar with Docker on a NAS, a home server or a Raspberry Pi 4 or 5. You need a 64-bit system and Docker 23 or later with Docker Compose. `docker version` shows yours. The `docker.io` package of Debian 12 is too old, so [install Docker from its own site](https://docs.docker.com/engine/install/debian/) there. If a command answers `permission denied` on Linux, [let your user run Docker](https://docs.docker.com/engine/install/linux-postinstall/) first.
 
 On a Windows PC, use the [Windows installer](/install/#windows) instead. Some commands on this page do not work in PowerShell.
 

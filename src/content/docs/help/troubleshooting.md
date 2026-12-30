@@ -16,6 +16,7 @@ Read the reason first:
 | --- | --- |
 | `Another program uses port 8790` | Close the other program, or change `port` in [the settings file](/install/manage/#change-the-settings-file) and use the new number in the address. |
 | `address already in use` or `port is already allocated` (Docker) | In `compose.yml`, change `"8790:8790"` to `"8791:8790"`. Run `docker compose up -d`, then open `http://localhost:8791`. |
+| `invalid tar header` during the download (Docker) | Your Docker is older than version 23. [Update Docker](https://docs.docker.com/engine/install/), then download again. |
 | `does not exist, but this database data does` (Docker) | The settings file names a database that is not there. The message lists the ones that Tantalar found. Put the right path under `database.sqlite.path` in [the settings file](/install/manage/#change-the-settings-file), then restart Tantalar. It has deleted nothing. |
 | `needs … MB of free disk space to keep a copy of your database` | Free that much space, then start Tantalar again. |
 | `This was the first start after the update` | The new version does not start. The first part of the message gives the reason. If you cannot solve it, [go back to the old version](/install/update/#if-the-new-version-does-not-work). |

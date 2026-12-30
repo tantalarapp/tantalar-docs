@@ -23,6 +23,8 @@ The page shows a reason and a command in place of the button when Tantalar canno
 
 ## With Docker Compose
 
+Tantalar needs Docker 23 or later. If the download stops with `invalid tar header`, [update Docker](https://docs.docker.com/engine/install/) first. Your present version keeps running until then.
+
 ### Update with one click
 
 If your administrator set up the optional update service on the Docker host, open **Control → System → Updates**. Select **Check now**. When a newer version with a signed Docker image is available, select **Update now**. The update starts immediately. The restart interrupts playback and downloads.
@@ -60,6 +62,8 @@ docker compose up -d
 The first line saves a copy of the database and prints its name. Write the name down too: this copy is the way back to the old version.
 
 ## With Docker, without a Compose file
+
+You need Docker 23 or later here too. If the `docker pull` line fails, do not run the lines after it.
 
 First write down [the exact version that you have](/overview/releases/#see-which-version-you-have). You need it if you want to go back.
 

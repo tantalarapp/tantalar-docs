@@ -93,7 +93,7 @@ The server must run Linux, and `ls /dev/dri` must list `renderD128`. If it does 
 
 ### NVIDIA in Docker
 
-1. On the server, install the NVIDIA driver and the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html), and do the **Configuring Docker** steps on that page.
+1. On the server, install the NVIDIA driver, version 520.56 or newer, and the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html), and do the **Configuring Docker** steps on that page.
 2. In your Compose file, add these lines to the `tantalar` service:
 
    ```yaml
