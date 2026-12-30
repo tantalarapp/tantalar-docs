@@ -36,6 +36,8 @@ Your choices here and under **Subtitles** last until you leave the player, so th
 | Space or K | Play or pause |
 | J or ← | Back 10 seconds |
 | L or → | Forward 10 seconds |
+| Shift + P | Previous video in a series or a playlist |
+| Shift + N | Next video in a series or a playlist |
 | M | Sound off or on |
 | C | Subtitles on or off |
 | F | Full screen on or off |
