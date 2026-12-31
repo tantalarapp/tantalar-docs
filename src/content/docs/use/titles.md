@@ -22,7 +22,7 @@ A managed title is a movie or series that Tantalar keeps track of. Your own file
    - **Add & search manually** opens a list so that you can choose.
    - **Add only** starts nothing now. Tantalar still searches for monitored titles every 15 minutes. To prevent that, choose **Unmonitored** or **None** under **Monitor**.
 
-A suggestion that you added stays in its place and says **Added**. Select **Undo** on it to remove the title again. A download that already started continues.
+A suggestion that you added stays in its place and says **Added**. Select **Undo** on it to remove the title again. This also cancels and deletes downloads for that title that have not reached a library. Files in your libraries stay on disk.
 
 ## Choose a download yourself
 
