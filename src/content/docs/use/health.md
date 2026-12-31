@@ -15,6 +15,8 @@ Here, the TV folder is missing, perhaps because its disk is not connected. Fix t
 
 The list also asks you to finish setting up. **Set up an indexer** stays there until you add one, even if you only play your own files. You can ignore it, but until then **Overview** says **Needs attention** instead of **Healthy**.
 
+If an indexer needs a pause, check when searches can resume. For a series with many missing episodes, use the link to check its monitoring settings. **Future episodes** lets you follow new episodes without searching the whole series. The warning clears when the problem ends.
+
 **Recent incidents** are downloads, imports and plugins that failed in the past seven days, and errors in an administrator's browser. The cause may already be gone. Select **Review incidents** to read them and dismiss the ones you have dealt with.
 
 ## Follow a number in the menu

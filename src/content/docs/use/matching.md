@@ -64,6 +64,10 @@ A movie belongs to one library, so a copy in another library stays unmatched. To
 
 The **File issues** tab compares a library with a naming scheme, which is the pattern for folder and file names. Choose a **Library** to see each **Suspected duplicate**, each file in the **Wrong folder** and each file whose **Name differs**. To rename some of them, select them and then **Preview 2 fixes** (or your number). Under **Fix 2 files**, select the files again, then select **Rename 2 files** and confirm.
 
+To review every page, choose the library, naming scheme and filters. Select **Review all fixes** without selecting rows. The button includes the number of fixes when available. Check the names, folders and skipped files. A file with several issues counts once. Select **Rename** with the file count to start one job.
+
+Tantalar skips suspected duplicates and destinations that would overwrite a file. It checks the files again before renaming them. Check the results for files that still need your attention.
+
 ## Rename files
 
 You can rename files that have a match. The default scheme gives `Sintel (2010)/Sintel (2010) 1080p.mkv` and `The Beverly Hillbillies/Season 01/The Beverly Hillbillies S01E02 1080p.mkv`. Tantalar takes the quality, such as `1080p`, from the current file name. If the name has none, the new name ends in `unknown`.

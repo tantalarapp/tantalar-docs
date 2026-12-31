@@ -19,7 +19,7 @@ Create an account with an indexer first. Its account or API page shows an addres
 
 If the test fails, the page shows why. If it works, you get the message **… is reachable**. To read it, select the [button with four small squares](/use/notifications/#read-your-messages) beside the play icon (**Back to Media**).
 
-Select **Edit** on the indexer to change these settings. All except **Priority** and the two search switches are under **Show advanced settings**.
+Select **Edit** on the indexer to change these settings. Open **Show advanced settings** for categories and retention.
 
 | Setting | What it does |
 | --- | --- |
@@ -29,6 +29,14 @@ Select **Edit** on the indexer to change these settings. All except **Priority**
 | **Retention (days)** | On each Usenet indexer, enter how many days your Usenet provider keeps files. Automatic searches then skip older releases. 0 means no limit. |
 | **Automatic search** | Tantalar uses this indexer when it searches by itself. |
 | **Interactive search** | Tantalar uses this indexer when you select **Search releases**. |
+
+### Limit requests to an indexer
+
+Select **Edit** beside the indexer. Under **Show request limits**, change the values and select **Save indexer**. Zero turns off that local limit.
+
+By default, Tantalar allows 20 automatic requests in the past hour and 400 in the past 24 hours per indexer. One search can make several requests. **Automatic requests** shows how many remain. After a search finds nothing, Tantalar waits 24 hours before repeating it automatically.
+
+Your own searches skip these limits. Both kinds of search wait 3 seconds between requests. A refusal stops further requests to that indexer in the batch. If the indexer specifies a wait, Tantalar follows it even if you set the local pause to zero. Otherwise the default pause starts at 60 minutes and increases after repeated refusals.
 
 ### Search a torrent site with a site file
 

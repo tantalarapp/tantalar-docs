@@ -67,6 +67,8 @@ In **Managed titles**, select **Edit** on the title.
 
 Select **Save changes** after you edit details or monitoring. Uploaded images are saved at once. **Refresh metadata** gets new information from TMDB and keeps your changes.
 
+**Files** and **Episodes** load when you open them. Search and sort apply across pages. On a computer, move the pointer over a poster or use the keyboard to see its checkbox. On a touch screen the checkbox stays visible.
+
 ## Start or stop monitoring many titles
 
 Titles that came from your own files start **Unmonitored**. You can let Tantalar look for better copies.
@@ -82,6 +84,8 @@ Tantalar then looks for better copies of [20 files every 6 hours](/use/quality/#
 
 ## Remove a title
 
-In **Managed titles**, select **Edit** on the title. Select **Remove title** at the bottom, then confirm. Tantalar stops looking for it, and deletes its tags and the artwork that you uploaded. The files stay, and you can still play them in Media. To manage the title again, add it in Discover.
+In **Managed titles**, select **Edit** on the title. Select **Remove title** beside **Refresh metadata**. For several titles, tick them in **Managed titles** and select **Remove**.
+
+Check the list before you confirm. Tantalar cancels and deletes downloads that have not reached a library. It removes the tags and uploaded artwork. Files in your libraries stay on disk. If some removals fail, you can retry the failed ones. To manage the title again, add it in Discover.
 
 If you want to delete the files of a **Monitored** title from the disk, first remove the title or [stop monitoring it](#start-or-stop-monitoring-many-titles). Otherwise Tantalar can download it again after the next scan.

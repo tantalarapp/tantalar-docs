@@ -66,7 +66,7 @@ Then ask: "Use Tantalar to check that every plugin works." The request appears i
 
 ## Remove an agent
 
-In **Control → Integrations → MCP**, select **Show existing keys**, then **Revoke** next to the key. The agent loses access at once.
+In **Control → Integrations → MCP**, select **Revoke** next to the key, then **Revoke key**. The server refuses new requests with that key. To keep access during a change, [replace the key](/use/integrations/#replace-a-key) first.
 
 ## Turn off the server for agents
 

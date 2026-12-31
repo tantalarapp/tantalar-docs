@@ -10,9 +10,9 @@ With an API key, your own scripts and other programs can read from Tantalar, add
 Give a key only to programs you trust.
 
 1. Open **Control → Integrations → API and webhooks**.
-2. Enter a **Key name** that tells you which program uses it.
+2. Select **New API key**. Enter a **Key name** that tells you which program uses it.
 3. If the key should stop working by itself, enter a date in **Expires (optional)**, such as `2027-12-31`. It stops at the start of that day, in UTC.
-4. Tick the scopes, which are what the key may do, under **Read scopes** and **Write scopes**. Tick only what the program needs.
+4. Tick the scopes, which are what the key may do, under **Read access** and **Write access**. Tick only what the program needs.
 5. Select **Create key**, then **Copy key**. Tantalar shows the key only once.
 
 | Scope | What the key can do |
@@ -73,9 +73,18 @@ The other actions are `resume`, `retry`, `remove` and `prioritize`. `remove` alw
 
 `401` means that the key is wrong, expired or revoked. `403` means that it lacks the scope, or that no key may do this.
 
+## Replace a key
+
+1. Select **Rotate** beside the key, then **Create replacement**. The replacement keeps the permissions and expiry date.
+2. Select **Copy replacement** before you leave the page. You cannot see the value again.
+3. Install and test the replacement in each program that uses the original. Both keys work at this point.
+4. Tick the box to confirm installation. Select **Revoke original key**.
+
+If you need more time, select **Keep both and close**. Revoke the original when each program uses the replacement. Have one administrator change a key at a time.
+
 ## Revoke a key
 
-Select **Revoke** next to the key. It stops working at once, and you cannot turn it on again.
+Select **Revoke** next to the key, then **Revoke key**. The server refuses new requests with that key. You cannot restore it.
 
 ## Send events to another program
 
@@ -83,8 +92,8 @@ A webhook sends every event to a web address that you choose. Your program uses 
 
 1. Make a secret, for example with `openssl rand -hex 32`. [Set an environment variable](/install/manage/#set-an-environment-variable) with a name such as `MY_WEBHOOK_SECRET` and the secret as its value.
 2. Open **Control → Integrations → API and webhooks**.
-3. In **Destination URL**, enter the address of your program, such as `http://192.168.1.20:9000/tantalar`.
-4. In **Signing secret env var**, enter the name `MY_WEBHOOK_SECRET`, not the secret itself.
+3. Select **New webhook**. In **Destination URL**, enter the address of your program, such as `http://192.168.1.20:9000/tantalar`.
+4. In **Signing secret variable name**, enter the name `MY_WEBHOOK_SECRET`, not the secret itself.
 5. Select **Add webhook**, then **Test delivery** next to its address.
 
 If the line under the address says **delivered (status 200)**, your program got the message. If it says **signing env var missing**, Tantalar does not have the secret. Check the name, then do step 1 again.

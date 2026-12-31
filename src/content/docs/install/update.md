@@ -3,7 +3,7 @@ title: Update Tantalar
 description: Get a new version of Tantalar and keep your settings, accounts and library.
 ---
 
-An update keeps your settings, accounts and library. Tantalar looks for a new version once a day. When there is one, administrators see a line on **Control → Overview**. On a screen wider than a phone, **Update available** also shows at the top of Control. **Control → System → Updates** lists what changes.
+An update keeps your settings, accounts and library. Tantalar looks for a new version once a day. When there is one, select **Update available** beside the **Overview** heading in Control to see the version and release notes. The menu shows an arrow beside **System**. Expand **System** to see it beside **Updates**. On a screen wider than a phone, **Update available** also shows at the top of Control. **Control → System → Updates** lists what changes.
 
 ## On a Mac, Windows or Linux computer
 

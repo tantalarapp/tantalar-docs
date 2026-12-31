@@ -35,7 +35,9 @@ Leave **Prefer proper / repack releases** ticked. A proper or repack is a correc
 
 ## Choose a video format
 
-Under **Profiles**, set **Preferred video codec** to **HEVC (H.265)**, **H.264 (AVC)** or **No preference**. Select **Save changes**. This choice applies to every profile. Resolution and corrected releases rank first. Other codecs stay eligible. A codec preference alone never triggers an upgrade.
+Under **Profiles**, select **Edit** beside a profile. Set **Preferred video codec** to **HEVC (H.265)**, **H.264 (AVC)** or **No preference**. Select **Save changes**. The preference applies to this profile. Existing profiles keep the previous shared preference. Resolution and corrected releases rank first. Other codecs stay eligible. A codec preference alone never triggers an upgrade.
+
+To make an exception, open the title in **Managed titles**. Under **Monitoring and quality**, set **Preferred video codec** and select **Save changes**. **No preference** ignores the profile choice. **Use profile default** follows it again.
 
 The codec filter groups x265 with HEVC and x264 with H.264. Release tags use the release name. For library files, a measured codec takes priority over the name.
 
