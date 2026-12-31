@@ -7,7 +7,7 @@ Tantalar tells administrators when a download fails, an import finishes or the V
 
 ## Read your messages
 
-Select the button with four small squares at the top right of the page. In Control, it is beside **Back to Media**. The **Activity** panel shows:
+Select the button with four small squares at the top right of the page. In Control, it is beside the play icon (**Back to Media**). The **Activity** panel shows:
 
 - **Running now:** in Control, scans, downloads, imports and other jobs, with their progress. In Media, what you are playing.
 - **Messages:** the last five since you opened Tantalar. Some have a button that opens the right page, such as **Open Downloads**.

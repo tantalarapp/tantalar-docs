@@ -20,7 +20,7 @@ The first person to open the address creates the administrator account. Create y
 7. On **Downloads**, keep **Not now** if you only want to play files that you already have, and select **Continue**. You can add [downloads](/use/acquisition/) later.
 8. On **Metadata**, keep **Built-in (recommended)** and select **Continue**. Titles, posters and descriptions come from TMDB, a public movie and TV database.
 9. On **Review**, check your choices and select **Finish setup**. Control opens, the part where you manage the server.
-10. Select **Back to Media** at the top (**Media** on a phone), then select **Play** on a movie.
+10. Select the play icon (**Back to Media**) at the top right. Then select **Play** on a movie.
 
 ## Add a folder during setup
 

@@ -33,6 +33,18 @@ The change applies to every title that uses the profile. You cannot add more pro
 
 Leave **Prefer proper / repack releases** ticked. A proper or repack is a corrected copy of a faulty release.
 
+## Choose a video format
+
+Under **Profiles**, set **Preferred video codec** to **HEVC (H.265)**, **H.264 (AVC)** or **No preference**. Select **Save changes**. This choice applies to every profile. Resolution and corrected releases rank first. Other codecs stay eligible. A codec preference alone never triggers an upgrade.
+
+The codec filter groups x265 with HEVC and x264 with H.264. Release tags use the release name. For library files, a measured codec takes priority over the name.
+
+## Choose a Blu-ray Remux
+
+Edit a profile and select **Blu-ray Remux only** to require a release labelled as a Blu-ray remux. Select **Save changes**. The label cannot prove that the video matches the disc. The profile still controls resolution.
+
+**Remux-only profiles have no file size limits by default.** Under **Quality definitions**, select **Use separate sizes for Blu-ray Remux releases** to set limits for 1080p and 2160p. These limits apply across profiles. Without separate limits, mixed profiles use their normal sizes for remuxes.
+
 ## When Tantalar replaces a file
 
 For [monitored titles](/use/titles/#start-or-stop-monitoring-many-titles), Tantalar searches every 6 hours for better copies of 20 files that are below the resolution under **Upgrade until**, so a large library can take days. It replaces a file only with one of a higher resolution.
@@ -40,6 +52,12 @@ For [monitored titles](/use/titles/#start-or-stop-monitoring-many-titles), Tanta
 The old file stays in the [recycle bin](/use/jobs/#get-a-file-back-from-the-recycle-bin) for 7 days.
 
 Tantalar reads the resolution from the file's name. It never replaces a file with no resolution in its name. If your own file has none, add it, such as `1080p`, and [scan the library](/use/libraries/#scan-for-changes).
+
+## Choose a size preset
+
+Under **Quality definitions**, choose **Compact**, **Balanced** or **Generous** separately for movies and episodes. Compare the estimates for 100 items before you select **Save changes**. **Custom** restores your own sizes while you preview a preset.
+
+Presets change the preferred and maximum sizes for 1080p and 2160p. They leave 480p, 720p and separate Blu-ray Remux sizes unchanged.
 
 ## Limit file sizes
 

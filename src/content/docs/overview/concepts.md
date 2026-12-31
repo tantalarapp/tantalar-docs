@@ -10,7 +10,7 @@ Tantalar is a program that runs on your own computer or server. You use it in a 
 - **Media** is where people browse and watch.
 - **Control** is where administrators run the server: libraries, downloads, people and settings. Viewers, the people you give an ordinary account, cannot open it.
 
-Administrators move between them with the **Open Control** and **Back to Media** buttons.
+Administrators select the gear icon to open Control and the play icon to return to Media. To run setup again, select **Control → System → Configuration and backups → Open setup**.
 
 ## From a search to your screen
 

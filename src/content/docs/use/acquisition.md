@@ -17,7 +17,7 @@ Create an account with an indexer first. Its account or API page shows an addres
 4. Enter the **API key**. Tantalar cannot search without one.
 5. Select **Save indexer**, then **Test** on its row.
 
-If the test fails, the page shows why. If it works, you get the message **… is reachable**. To read it, select the [button with four small squares](/use/notifications/#read-your-messages) beside **Back to Media**.
+If the test fails, the page shows why. If it works, you get the message **… is reachable**. To read it, select the [button with four small squares](/use/notifications/#read-your-messages) beside the play icon (**Back to Media**).
 
 Select **Edit** on the indexer to change these settings. All except **Priority** and the two search switches are under **Show advanced settings**.
 
