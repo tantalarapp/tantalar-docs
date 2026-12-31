@@ -43,7 +43,7 @@ The codec filter groups x265 with HEVC and x264 with H.264. Release tags use the
 
 Edit a profile and select **Blu-ray Remux only** to require a release labelled as a Blu-ray remux. Select **Save changes**. The label cannot prove that the video matches the disc. The profile still controls resolution.
 
-**Remux-only profiles have no file size limits by default.** Under **Quality definitions**, select **Use separate sizes for Blu-ray Remux releases** to set limits for 1080p and 2160p. These limits apply across profiles. Without separate limits, mixed profiles use their normal sizes for remuxes.
+**Remux-only profiles have no file size limits by default.** Under **Quality definitions**, select **Use separate sizes for Blu-ray Remux releases** to set limits for 1080p and 2160p. These limits apply across profiles. Without separate limits, mixed profiles use their normal sizes for Remux releases.
 
 ## When Tantalar replaces a file
 
