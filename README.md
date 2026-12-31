@@ -45,4 +45,6 @@ On the public site, analytics use no cookies, session recordings or user profile
 
 The text, code samples and configuration use CC BY 4.0. See [LICENSE](LICENSE). The licence does not cover the Tantalar name and logo.
 
-The screenshots in `public/screens` show Tantalar with a sample library of invented people. The posters, film pictures and descriptions in them belong to their owners and are not under this licence. Posters and descriptions come from [TMDB](https://www.themoviedb.org/). The film in the player is [Sintel](https://durian.blender.org/sharing/), © Blender Foundation, CC BY 3.0.
+The screenshots in `public/screens` show Tantalar with a sample library of invented people. The posters, film pictures and descriptions in them belong to their owners and are not under this licence. Posters and descriptions come from [TMDB](https://www.themoviedb.org/). Tantalar uses the TMDB API but is not endorsed or certified by TMDB.
+
+Films: [Sintel](https://durian.blender.org/), © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), and [Cosmos Laundromat](https://studio.blender.org/projects/cosmos-laundromat/), © Blender Foundation, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
