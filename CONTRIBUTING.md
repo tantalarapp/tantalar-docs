@@ -24,6 +24,18 @@ Do every step in the current version of Tantalar before you publish it. If you c
 
 Use made-up names, addresses and keys in examples. Never include secrets, personal data or private addresses.
 
+## Screenshots
+
+A screenshot helps when it shows what the reader sees after a step. One for each guide is usually enough.
+
+- Use the sample library, never your own server. A picture must not show a real name, address, key or library.
+- Save it as WebP, 1920 × 1280 pixels, in `public/screens`.
+- Link it to itself, so that a reader can open the full size. In the alternative text, say what the picture shows.
+
+```md
+[![The Libraries page with three libraries](/screens/libraries.webp)](/screens/libraries.webp)
+```
+
 ## The menu
 
 `src/sidebar.mjs` holds the menu. If you add a page, add it there too.

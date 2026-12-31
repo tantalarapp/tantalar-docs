@@ -16,6 +16,8 @@ There are seven dark themes and four light ones, with a high contrast theme in e
 - **Viewers:** select your name in the menu. The themes are under **Preferences**.
 - **Administrators:** open **Control → System → Appearance**. The themes are under **Themes**.
 
+[![The Appearance page, with the seven dark themes and the four light ones](/screens/appearance.webp)](/screens/appearance.webp)
+
 ## Make your own theme
 
 Administrators can change single colours in **Control → System → Appearance**.

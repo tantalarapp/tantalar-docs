@@ -31,6 +31,8 @@ The change applies to every title that uses the profile. You cannot add more pro
 4. To remove a resolution, select **Disallow**. This does not work for the one under **Upgrade until**.
 5. Select **Save changes**.
 
+[![The Edit UHD profile panel, with Upgrade until, the video codec and the allowed qualities](/screens/quality.webp)](/screens/quality.webp)
+
 Leave **Prefer proper / repack releases** ticked. A proper or repack is a corrected copy of a faulty release.
 
 ## Choose a video format

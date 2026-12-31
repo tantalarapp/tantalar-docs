@@ -5,6 +5,8 @@ description: See what Tantalar does by itself, change when it runs, and recover 
 
 Jobs are the tasks that Tantalar runs by itself, such as scans, searches and backups. **Control → Jobs** shows when each one runs next and whether the last run worked.
 
+[![The Schedules tab, with the next run and the last result of each job](/screens/jobs.webp)](/screens/jobs.webp)
+
 ## What runs, and when
 
 <div class="settings">

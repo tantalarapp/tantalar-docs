@@ -54,6 +54,9 @@ h1,h2,h3 { text-wrap: balance; letter-spacing: -.025em; }
 .sl-markdown-content p { max-width: 70ch; }
 .sl-markdown-content a { text-underline-offset: .2em; }
 :focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: 4px; }
+/* A screenshot of 1920 x 1280. The fixed shape keeps the text in place while it loads. A click opens the full size. */
+.sl-markdown-content p:has(img[src^='/screens/']) { max-width: none; }
+.sl-markdown-content img[src^='/screens/'] { display: block; width: 100%; aspect-ratio: 3 / 2; border: 1px solid var(--sl-color-hairline); border-radius: .5rem; }
 .hero { padding-block: 2rem; }
 .hero h1 { font-size: clamp(2.4rem, 5vw, 4.3rem); max-width: 14ch; }
 .hero .tagline { max-width: 38ch; }

@@ -7,6 +7,10 @@ Select **Play** on a movie or episode. Tantalar remembers your place in your acc
 
 Move the mouse or tap the screen to show the controls. In a series or a playlist, two of them go to the previous and the next video.
 
+[![The player with its controls. Subtitles, Settings, Info and full screen are at the bottom right](/screens/player.webp)](/screens/player.webp)
+
+Film: [Sintel](https://durian.blender.org/), © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+
 ## Subtitles
 
 Select **Subtitles** and choose a language. To use a subtitle file of your own, select **Open subtitle file…** and choose an SRT or VTT file of up to 5 MB. Only you see it, and only until you leave the movie. To keep a subtitle for everybody, an administrator can [put the file beside the movie](/use/playback/#add-a-subtitle-file-to-a-movie).

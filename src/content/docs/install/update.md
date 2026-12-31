@@ -5,6 +5,8 @@ description: Get a new version of Tantalar and keep your settings, accounts and 
 
 An update keeps your settings, accounts and library. Tantalar looks for a new version once a day. When there is one, select **Update available** beside the **Overview** heading in Control to see the version and release notes. The menu shows an arrow beside **System**. Expand **System** to see it beside **Updates**. On other Control pages, a wide screen also shows **Update available** beside the logo. **Control → System → Updates** lists what changes.
 
+[![The Updates page, with the installed version, the release history and the install history](/screens/updates.webp)](/screens/updates.webp)
+
 ## On a Mac, Windows or Linux computer
 
 1. Open **Control → System → Updates**. To look for a new version at once, select **Check now**.

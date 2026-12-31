@@ -5,6 +5,8 @@ description: Find out what is wrong, fix it and see what happened before.
 
 Start at **Control → Overview** when something seems wrong. It lists each problem, with a button that takes you to the place where you fix it. If Tantalar does not open at all, see [Troubleshooting](/help/troubleshooting/).
 
+[![The Overview page of a healthy server, with recent activity, the library and running downloads](/screens/overview.webp)](/screens/overview.webp)
+
 ## See what needs attention
 
 The top of **Overview** says **Healthy** when nothing is wrong. Otherwise, the **Needs attention** list gives each problem and its cause. For example:

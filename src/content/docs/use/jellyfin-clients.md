@@ -33,6 +33,8 @@ Never open port 8096 on your router. Passwords and movies cross this connection 
 
 **Control → System → Jellyfin clients** now says **Listening on port 8096**.
 
+[![The Jellyfin clients page, which says Listening on port 8096 and gives the server address](/screens/jellyfin.webp)](/screens/jellyfin.webp)
+
 ### If something else uses port 8096
 
 This is often a Jellyfin server on the same computer.

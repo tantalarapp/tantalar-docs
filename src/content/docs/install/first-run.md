@@ -33,6 +33,8 @@ A whole drive, such as `D:\`, does not work. If your movies are directly on the 
 
 Tantalar checks the folder and scans it. The row then shows a count, such as **4 files · 4 new**. Add your series the same way.
 
+[![The Libraries step of the first setup, with a folder of movies that is ready and a folder of series that Tantalar scans](/screens/setup-libraries.webp)](/screens/setup-libraries.webp)
+
 If Tantalar says that the folder does not exist, check the path. In Docker, a folder has [another path than on your server](/use/libraries/#enter-a-folder-path-in-docker). If Tantalar cannot read the folder on Linux, [give it access](/install/#linux).
 
 ## Watch in another app

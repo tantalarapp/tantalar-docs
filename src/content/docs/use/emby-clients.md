@@ -37,6 +37,8 @@ Never open port 8097 on your router. Passwords and movies cross this connection 
 
 **Control → System → Emby clients** now says **Listening on port 8097**.
 
+[![The Emby clients page, which says Listening on port 8097 and gives the server address](/screens/emby.webp)](/screens/emby.webp)
+
 ### If something else uses port 8097
 
 - **Mac, Windows and Linux:** The **Emby clients** page says **Not listening** and **Port 8097 is already in use on this server**. On that page, type `8099` in **Port for apps**, select **Save port** and restart Tantalar.

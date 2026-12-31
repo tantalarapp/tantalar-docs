@@ -32,6 +32,8 @@ A release is one download that an indexer offers.
 2. Compare the size, quality and source. **Accepted · Best match** marks the one that fits the quality profile best.
 3. Select **Grab**, then follow it in [Downloads](/use/downloads/).
 
+[![The releases for a movie. One says Accepted, Best match. The others say Rejected, with the reason](/screens/releases.webp)](/screens/releases.webp)
+
 A **Rejected** release shows the reason, for example **Quality below the profile minimum**. If you want it anyway, select **Override**, read the reasons and select **Download anyway**. Some rejections have no **Override** button, for example a release that is no better than your current file.
 
 Tantalar replaces a file only with one of a higher resolution. To swap a bad file for another release of the same resolution:

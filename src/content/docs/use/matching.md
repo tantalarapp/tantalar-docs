@@ -15,6 +15,8 @@ Matching never moves or renames a file, and it never starts a download.
 4. If the right title is not listed, change the text in **Find title**. Leave out the year.
 5. Select **Use this movie** or **Use this series**.
 
+[![The Match panel for a file, with the movie that Tantalar found and the Use this movie button](/screens/match-file.webp)](/screens/match-file.webp)
+
 The file leaves the list.
 
 **Retry automatic matching** checks all unmatched files again. Use it when the first scan could not reach the movie database.

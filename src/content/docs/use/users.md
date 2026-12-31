@@ -18,6 +18,8 @@ For a child, first put the children's movies in a folder of their own and [add i
 5. Select the **Access** tab and tick each library that this person may watch. For a child, tick only the children's library.
 6. Select **Save library access**.
 
+[![The Access tab of a viewer, with a tick beside each library that this person may watch](/screens/person-edit.webp)](/screens/person-edit.webp)
+
 Until you finish the last step, the person sees **You do not have access to a library yet**. When you add a library later, come back and tick it for each viewer who needs it.
 
 Give the person [the address of Tantalar](/install/#open-tantalar), the username and the temporary password. They can change both on their account page.

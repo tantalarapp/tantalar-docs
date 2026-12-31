@@ -7,6 +7,8 @@ A plugin adds a feature to Tantalar, such as a new place to search for downloads
 
 To see them, open **Control → Plugins**.
 
+[![The Plugins page with ten built-in plugins, all healthy](/screens/plugins.webp)](/screens/plugins.webp)
+
 ## Built-in plugins
 
 | Plugin | What it does |

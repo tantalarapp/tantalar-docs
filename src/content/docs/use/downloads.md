@@ -9,6 +9,8 @@ description: Follow, pause, retry and remove downloads, and limit their speed an
 
 The **Queue** tab has one row for each download.
 
+[![The Downloads page, with the data of the last seven days above the queue](/screens/downloads.webp)](/screens/downloads.webp)
+
 | **Status** | What it means |
 | --- | --- |
 | **Queued** | It waits for its turn, or a torrent has not found anyone who shares it yet. |

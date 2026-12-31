@@ -9,6 +9,10 @@ To find a title or a person by name, type in **Search movies, series and people*
 
 ## Start from Home
 
+[![The Home page, with a movie to resume and the Continue watching row](/screens/home.webp)](/screens/home.webp)
+
+Films: [Sintel](https://durian.blender.org/), © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), and [Cosmos Laundromat](https://studio.blender.org/projects/cosmos-laundromat/), © Blender Foundation, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 **Continue watching** holds up to 20 movies and episodes that you started and have not finished. Select one to carry on from the same place. To take one out, select its pencil, then **Remove from Continue watching**. If you use a mouse, point at a picture to see its pencil.
 
 When you finish an episode, **Continue watching** offers the next one that you have and have not watched. It says **Next episode**.

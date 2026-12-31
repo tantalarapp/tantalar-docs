@@ -40,6 +40,8 @@ To check the flow now, select **Test run**. It shows **Dry run ok** and pauses n
 | **Custom HTTP request** | Sends a web request, for example [a message to your phone](#send-a-message-to-your-phone). |
 | **Custom script** | Runs [a script that you put on the server](#allow-web-requests-and-scripts). |
 
+[![A flow with an event, a condition and different blocks under Then and Otherwise](/screens/flow-editor.webp)](/screens/flow-editor.webp)
+
 To switch a block off without deleting it, select it, turn on **Mute this block** and select **Save**.
 
 ## Use details from the event
