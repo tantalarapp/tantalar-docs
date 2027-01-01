@@ -24,6 +24,17 @@ A managed title is a movie or series that Tantalar keeps track of. Your own file
 
 A suggestion that you added stays in its place and says **Added**. Select **Undo** on it to remove the title again. This also cancels and deletes downloads for that title that have not reached a library. Files in your libraries stay on disk.
 
+## Check for missing files
+
+Open **Control → Media → Managed titles**. The **Missing** column and the cards use the same tags.
+
+- **Yes** means a released movie or an aired episode has no file.
+- **No** means Tantalar found no missing file for the movie or the regular episodes that have aired.
+
+If Tantalar cannot tell, it shows neither tag. Specials have a separate filter. Open the title for the counts.
+
+On cards that show genres and tags, the tags start on a separate line. Select the number beside the genres to show the rest.
+
 ## Choose a download yourself
 
 A release is one download that an indexer offers.
