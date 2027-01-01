@@ -42,6 +42,10 @@ Tantalar sets no hourly or daily quota of its own. If your indexer gives you lim
 4. If the indexer limits download requests separately, enter the **Grab limit** and **Grab period**.
 5. Select **Save indexer**.
 
+:::caution[Check your account limits after an upgrade]
+Older versions saved 20 automatic requests per hour and 400 per day by default. Tantalar removes each of these values on upgrade. It cannot tell if you entered the same number yourself. If your indexer has one of those limits, enter it under **Account limits** before you start automatic searches. Tantalar keeps other saved values. Set an old automatic limit to zero if your indexer does not require it.
+:::
+
 A grab requests an NZB or torrent file. The size of the download does not affect the count. Tantalar counts requests that you start and automatic requests. It cannot count requests that other apps make independently.
 
 If Tantalar reaches a limit that you entered, the indexer status shows which limit caused the pause. The indexer can also refuse requests directly. If it gives a time to try again, Tantalar waits until then. Other indexers can continue.
