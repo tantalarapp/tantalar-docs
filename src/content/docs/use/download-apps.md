@@ -1,15 +1,23 @@
 ---
-title: Use qBittorrent or SABnzbd
-description: Let Tantalar hand its downloads to qBittorrent or SABnzbd. This is experimental.
+title: Use a download app
+description: Connect SABnzbd, NZBGet, qBittorrent, Transmission or Deluge and import finished downloads.
 ---
 
-Tantalar has its own downloader, so you do not need another download app. If you already use qBittorrent or SABnzbd, Tantalar can hand its downloads to them and add the finished files to your library.
+Tantalar has its own Usenet and torrent downloaders. If you already use a download app, Tantalar can send new downloads there, show their progress and import the finished files. You choose this for Usenet and for torrents separately.
+
+| App | For | Checked with |
+|---|---|---|
+| SABnzbd | Usenet | 4.5 to 5.2 |
+| NZBGet | Usenet | 26.3 |
+| qBittorrent | Torrents | 4.6 to 5.3 |
+| Transmission | Torrents | 4.1. Version 4.0 or later is necessary |
+| Deluge | Torrents | 2.2. Version 2 or later is necessary |
 
 :::caution
-This is experimental. Tantalar has no screen to set it up or test it, and its messages rarely say what went wrong. Tantalar's own [VPN](/install/vpn/) does not cover these apps, so protect them with a VPN of their own.
+These plugins are experimental. Tantalar's [VPN](/install/vpn/) does not cover these apps. Set up a VPN for the app itself if necessary.
 :::
 
-qBittorrent takes over torrents, and SABnzbd takes over Usenet. You can connect one of them or both. You still need [an indexer](/use/acquisition/#indexers) in Tantalar.
+You still need [an indexer](/use/acquisition/#indexers) to search for releases.
 
 ## 1. Share the download folder
 
@@ -42,60 +50,73 @@ In **SABnzbd**:
 2. Open **Config → General** and copy the **API Key**. With the **NZB Key**, downloads stay at **Queued**.
 3. If SABnzbd is in the same Compose file as Tantalar, open **Config → Special**. Add a comma and the name of its service, such as `sabnzbd`, to **host_whitelist**, and select **Save Changes**.
 
+For NZBGet, Deluge and Transmission, enable the web interface and check the folder for finished files.
+
 ## 3. Connect Tantalar
 
-1. Open **Control → Acquisition → Downloads** and wait until nothing is still downloading. A download that runs during the change gets stuck.
-2. Open the settings file as shown in [Change the settings file](/install/manage/#change-the-settings-file). Under `plugins:`, find the line `set:` and paste these lines directly below it. Leave out the part of an app that you do not use.
+1. Open **Control → Acquisition → Usenet** or **Torrents**.
+2. Next to **Download with**, select the button. It shows **Tantalar** at first. Then select the app in the menu.
+3. Enter the **Address** where you open the app in a browser, for example `http://192.168.1.20:8080`.
+4. Enter the sign-in:
+   - **SABnzbd:** the API key from **Config → General**. The NZB key is not sufficient.
+   - **NZBGet:** the user name and password in **ControlUsername** and **ControlPassword**, under **Settings → Security**.
+   - **qBittorrent** and **Transmission:** the user name and password of the web page. Leave both empty only if the app lets the Tantalar server in without a sign-in.
+   - **Deluge:** the password of the Deluge web page. The web page must run, and not only the Deluge daemon.
+5. Leave **Finished downloads folder** empty to use the folder that the app reports. Enter another folder only if the app saves these downloads somewhere else.
+6. Select **Test connection**. This tests what you typed and saves nothing.
+7. Select **Connect**. New downloads now go to the app.
 
-   ```yaml
-       dev.tantalar.plugin.qbittorrent:
-         enabled: true
-         manifestPath: plugins/qbittorrent/manifest.json
-         config:
-           baseUrl: http://qbittorrent:8080
-           username: 'YOUR-USERNAME'
-           password: 'YOUR-PASSWORD'
-       dev.tantalar.plugin.sabnzbd:
-         enabled: true
-         manifestPath: plugins/sabnzbd/manifest.json
-         config:
-           baseUrl: http://sabnzbd:8080
-           apiKey: 'YOUR-API-KEY'
-       dev.tantalar.plugin.library:
-         config:
-           sourceRoots:
-             - /media/app-downloads
-   ```
+The key or password stays on the server. It never returns to the browser.
 
-3. Change these values:
-   - **`baseUrl`:** the address at which you open the other app, such as `http://192.168.1.20:8080`. If the app is in the same Compose file as Tantalar, write `http://`, the name of its service, a colon and a port, as in the example. The port is the number after the colon in the app's `ports:` line. If both run on one computer without Docker, use `http://127.0.0.1:` and the port. qBittorrent shows its **Port** on the **WebUI** tab.
-   - **`username`, `password` and `apiKey`:** keep the single quotes. If the password contains a single quote, type it twice.
-   - **`sourceRoots`:** the download folder. It must exist, and it cannot be a whole drive such as `D:\`.
-4. Save the file and restart Tantalar, as that page shows. The file and your [backups](/install/backups/) now hold the password and the key, so do not share them.
-5. Open **Control → Plugins**. The list now has **qBittorrent (experimental)**, **SABnzbd (experimental)** or both.
-6. Turn off Tantalar's own downloader, or it takes every download. For qBittorrent, find **Native Torrent** and select **More → Disable**, then **Disable plugin**. For SABnzbd, do the same with **Native Usenet**.
+In the app, you can recognise these downloads:
+
+- SABnzbd, NZBGet and qBittorrent give them the category `tantalar`. If you give that category a folder of its own in the app, Tantalar uses that folder.
+- Transmission gives them a label that starts with `tantalar`. Do not remove the label, because Tantalar finds the download by it.
+- SABnzbd, NZBGet and Deluge show a name that starts with `tantalar-`. The names of the files do not change.
+
+You can connect more than one app. New downloads go only to the one that the button shows.
 
 ## 4. Try a download
 
 [Search releases](/use/titles/#choose-a-download-yourself) for a movie and select **Grab**. The download appears in **Control → Acquisition → Downloads** and in the other app. When it finishes, Tantalar adds the movie to your library.
 
-| You see | What to do |
-| --- | --- |
-| **Dispatch failed** | Check that the other app runs, then check the address and the password or key. For SABnzbd, also check **host_whitelist**. Then select **Grab** again. |
-| **Import failed** | The download folder in `sourceRoots` or in the other app is wrong. If you correct `sourceRoots`, restart Tantalar and select **Retry** on the download. If you correct the other app, select **Remove**, then **Keep downloaded files**, and grab the movie again. |
-| Tantalar does not open after the restart | The settings file has a mistake. The [log](/install/manage/#restart-tantalar-and-read-its-log) names the line. It can also show your password, so do not share it. |
-| **Blocked** on the **Overview** page | Tantalar cannot find the folder in `sourceRoots`. Check the path and step 1, then restart Tantalar. |
-| **Needs attention**, because a downloader is unavailable | Nothing. **Overview** and **Health** always say this while Tantalar's own downloader is off. |
-
 ## What works differently
 
-- Set news servers, speed limits and seeding limits in the other app. Tantalar's **Usenet** and **Torrents** pages control only its own downloader.
-- **Speed**, **Today** and **Last 7 days** at the top of **Downloads** leave these apps out.
-- If one of their downloads fails, [flows](/use/flows/) and [webhooks](/use/integrations/#send-events-to-another-program) do not hear about it.
-- After the import, qBittorrent keeps sharing the torrent, and SABnzbd leaves the file in the download folder. Delete them in the other app or its folder when you no longer need them. The movie in your library stays.
+Downloads from the app are in **Downloads** with the others. You can pause, resume, retry and remove them there. The app sets their order and their speed limits, so change those in the app.
 
-## Go back to Tantalar's own downloader
+Tantalar imports a finished file into your library and leaves the original in the app. Torrents therefore continue to share.
 
-1. Open **Control → Plugins**, find **Native Torrent** or **Native Usenet** and select **More → Enable**. New downloads go to it at once.
-2. Wait until nothing in **Downloads** is still downloading. The other app still finishes what it started.
-3. In the settings file, delete the lines that you pasted. Then restart Tantalar.
+Speed and usage figures in Tantalar exclude these apps.
+
+## Go back to Tantalar’s own downloader
+
+To use the built-in downloader again, select **Tantalar** in the same menu. Downloads that already started stay in the app, and Tantalar still imports them.
+
+To forget the connection, select **Disconnect**. Tantalar refuses this while downloads from the app are still in the queue.
+
+## Network and VPN
+
+The app uses its own network connection. **The download VPN of Tantalar does not protect it.** To use a VPN, set it up for the app itself.
+
+If the app is down, or its plugin is off, new downloads stop with the reason. Tantalar does not use the built-in downloader in its place.
+
+## If it does not work
+
+| You see | What to do |
+|---|---|
+| The app did not answer | Check the address and port, and that the app runs. In Docker, `localhost` is the Tantalar container itself: use the address of the host or the name of the other container |
+| SABnzbd refused the API key | Copy the API key again, not the NZB key |
+| SABnzbd refused the host name | Use the IP address, or add the name to **host_whitelist** under **Config → Special** |
+| qBittorrent refused the sign-in | Correct the user name and password. After some wrong passwords, qBittorrent blocks the address for a time |
+| NZBGet does not let this user control downloads | Use the user name in **ControlUsername**, and not the one in **AddUsername** |
+| Transmission refused access | Add the address of the Tantalar server to `rpc-whitelist` in the settings of Transmission |
+| Transmission refused the host name | Use the IP address, or add the name to `rpc-host-whitelist` |
+| The web page of Deluge has no connection to the daemon | Start the Deluge daemon, and check it in Deluge under **Connection Manager** |
+| qBittorrent refused the host name | Use the IP address, or add the name to the server domains under **Options → WebUI** |
+| Tantalar cannot read the folder | Give both programs the same folder at the same path, and give Tantalar read access |
+| Import failed: the files are not in the finished downloads folder | Select **Edit**, correct the folder, and then select **Retry** on the download. No restart is necessary |
+| SABnzbd or NZBGet cannot delete the files of a finished download | Remove the download without its files, and delete the files on the disk |
+
+## Settings in `tantalar.yaml`
+
+Earlier versions set up these apps in `tantalar.yaml`. Such a connection still works, and the page shows it. When you save the connection in Control, the saved settings replace the ones in the file. To disconnect an app that the file also sets up, remove it from the file first and restart Tantalar.
