@@ -70,7 +70,7 @@ The key or password stays on the server. It never returns to the browser.
 
 In the app, you can recognise these downloads:
 
-- SABnzbd, NZBGet and qBittorrent give them the category `tantalar`. If you give that category a folder of its own in the app, Tantalar uses that folder.
+- SABnzbd, NZBGet and qBittorrent give them the category `tantalar`. Leave **Finished downloads folder** empty when saving to detect the current category folder. In qBittorrent, this requires automatic torrent management. Save again with the field empty after you change the folder.
 - Transmission gives them a label that starts with `tantalar`. Do not remove the label, because Tantalar finds the download by it.
 - SABnzbd, NZBGet and Deluge show a name that starts with `tantalar-`. The names of the files do not change.
 
@@ -112,7 +112,7 @@ If the app is down, or its plugin is off, new downloads stop with the reason. Ta
 | Transmission refused access | Add the address of the Tantalar server to `rpc-whitelist` in the settings of Transmission |
 | Transmission refused the host name | Use the IP address, or add the name to `rpc-host-whitelist` |
 | The web page of Deluge has no connection to the daemon | Start the Deluge daemon, and check it in Deluge under **Connection Manager** |
-| qBittorrent refused the host name | Use the IP address, or add the name to the server domains under **Options → WebUI** |
+| qBittorrent or its proxy returns HTTP 401 | Check the proxy sign-in and the server domains under **Options → WebUI** |
 | Tantalar cannot read the folder | Give both programs the same folder at the same path, and give Tantalar read access |
 | Import failed: the files are not in the finished downloads folder | Select **Edit**, correct the folder, and then select **Retry** on the download. No restart is necessary |
 | SABnzbd or NZBGet cannot delete the files of a finished download | Remove the download without its files, and delete the files on the disk |
