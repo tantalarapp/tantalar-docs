@@ -56,7 +56,7 @@ For NZBGet, Deluge and Transmission, enable the web interface and check the fold
 
 1. Open **Control → Acquisition → Usenet** or **Torrents**.
 2. Next to **Download with**, select the button. It shows **Tantalar** at first. Then select the app in the menu.
-3. Enter the **Address** where you open the app in a browser, for example `http://192.168.1.20:8080`.
+3. Enter the **Address** where you open the app in a browser, for example `http://192.168.1.20:8080`. Use the final address. Tantalar refuses redirects to protect your sign-in details.
 4. Enter the sign-in:
    - **SABnzbd:** the API key from **Config → General**. The NZB key is not sufficient.
    - **NZBGet:** the user name and password in **ControlUsername** and **ControlPassword**, under **Settings → Security**.
@@ -115,6 +115,7 @@ If the app is down, or its plugin is off, new downloads stop with the reason. Ta
 | qBittorrent or its proxy returns HTTP 401 | Check the proxy sign-in and the server domains under **Options → WebUI** |
 | Tantalar cannot read the folder | Give both programs the same folder at the same path, and give Tantalar read access |
 | Import failed: the files are not in the finished downloads folder | Select **Edit**, correct the folder, and then select **Retry** on the download. No restart is necessary |
+| NZBGet can delete files when removing a failed download | Keep the history entry or move the files to a safe folder before you delete it. If you remove an active download and keep its files, NZBGet keeps a history entry. |
 | SABnzbd or NZBGet cannot delete the files of a finished download | Remove the download without its files, and delete the files on the disk |
 
 ## Settings in `tantalar.yaml`
