@@ -26,7 +26,7 @@ Select **Edit** on the indexer to change these settings. Open **Advanced setting
 | Setting | What it does |
 | --- | --- |
 | **Priority** | Starts at 25. When two releases are equal in every other way, size included, Tantalar takes the one from the indexer with the lower number. Give the indexer that you prefer a number below 25. |
-| **Searches per window**, **Window (seconds)** | Keep you within the limit of your account. For 100 searches a day, enter 100 and 86400. |
+| **Documentation address** | Add a public link to the indexer's guide. Do not include an API key or other private information. |
 | **Categories** | Limits searches to the category numbers that you enter, separated by commas. Empty uses the normal ones for movies and series. |
 | **Retention (days)** | On each Usenet indexer, enter how many days your Usenet provider keeps files. Automatic searches then skip older releases. 0 means no limit. |
 | **Automatic search** | Tantalar uses this indexer when it searches by itself. |
@@ -34,19 +34,19 @@ Select **Edit** on the indexer to change these settings. Open **Advanced setting
 
 ### Limit requests to an indexer
 
-Select **Edit** beside the indexer. Under **Request limits**, change the values and select **Save indexer**. Zero turns off that local limit.
+Tantalar sets no hourly or daily quota of its own. If your indexer gives you limits for your account, enter them here. Leave a limit at zero if you do not know it.
 
-By default, Tantalar allows 20 automatic requests in the past hour and 400 in the past 24 hours per indexer. One search can make several requests. **Automatic requests** shows how many remain. After a search finds nothing, the first wait is 24 hours by default. Repeated searches that find nothing wait longer.
+1. Select **Edit** beside the indexer.
+2. Open **Account limits**.
+3. Enter the **Search limit** and **Search period** from your account. One search can make several requests.
+4. If the indexer limits download requests separately, enter the **Grab limit** and **Grab period**.
+5. Select **Save indexer**.
 
-Your own searches skip the automatic limits. Both kinds of search wait 3 seconds between requests. A refusal stops further requests to that indexer in the batch. If the indexer specifies a wait, Tantalar follows it even if you set the local pause to zero. Otherwise the default pause starts at 60 minutes and increases after repeated refusals.
+A grab requests an NZB or torrent file. The size of the download does not affect the count. Tantalar counts requests that you start and automatic requests. It cannot count requests that other apps make independently.
 
-Under **Request limits**, set **Requests kept for new uploads (%)** on a supported indexer. Tantalar uses 25% by default. Set it to 0 to stop these checks. This share comes from the existing limits.
+If Tantalar reaches a limit that you entered, the indexer status shows which limit caused the pause. The indexer can also refuse requests directly. If it gives a time to try again, Tantalar waits until then. Other indexers can continue.
 
-One check compares recent uploads with many titles. The **New uploads check** job runs every 15 minutes. A low request limit can make an indexer wait longer. Tantalar still searches for individual titles, including older releases.
-
-Under **Account limits**, set a **Search limit** and a **Grab limit** if your indexer counts them separately. Select the period for each limit. These limits include requests you start yourself. Select **Save indexer**.
-
-A grab requests an NZB or torrent file. Its size does not affect the count. Tantalar cannot count requests that other apps make independently. Leave room for them if they use the same account.
+Under **Automatic search options**, use **Check new uploads** on supported indexers. One check compares recent uploads with many titles. Tantalar reserves no requests for these checks. It still searches for individual titles, including older releases.
 
 ### Search a torrent site with a site file
 
