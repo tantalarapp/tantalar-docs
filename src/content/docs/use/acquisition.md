@@ -21,7 +21,7 @@ Create an account with an indexer first. Its account or API page shows an addres
 
 If the test fails, the page shows why. If it works, you get the message **… is reachable**. To read it, select the [button with four small squares](/use/notifications/#read-your-messages) beside the play icon (**Back to Media**).
 
-Select **Edit** on the indexer to change these settings. Open **Show advanced settings** for categories and retention.
+Select **Edit** on the indexer to change these settings. Open **Advanced settings** for categories and retention.
 
 | Setting | What it does |
 | --- | --- |
@@ -34,11 +34,19 @@ Select **Edit** on the indexer to change these settings. Open **Show advanced se
 
 ### Limit requests to an indexer
 
-Select **Edit** beside the indexer. Under **Show request limits**, change the values and select **Save indexer**. Zero turns off that local limit.
+Select **Edit** beside the indexer. Under **Request limits**, change the values and select **Save indexer**. Zero turns off that local limit.
 
-By default, Tantalar allows 20 automatic requests in the past hour and 400 in the past 24 hours per indexer. One search can make several requests. **Automatic requests** shows how many remain. After a search finds nothing, Tantalar waits 24 hours before repeating it automatically.
+By default, Tantalar allows 20 automatic requests in the past hour and 400 in the past 24 hours per indexer. One search can make several requests. **Automatic requests** shows how many remain. After a search finds nothing, the first wait is 24 hours by default. Repeated searches that find nothing wait longer.
 
-Your own searches skip these limits. Both kinds of search wait 3 seconds between requests. A refusal stops further requests to that indexer in the batch. If the indexer specifies a wait, Tantalar follows it even if you set the local pause to zero. Otherwise the default pause starts at 60 minutes and increases after repeated refusals.
+Your own searches skip the automatic limits. Both kinds of search wait 3 seconds between requests. A refusal stops further requests to that indexer in the batch. If the indexer specifies a wait, Tantalar follows it even if you set the local pause to zero. Otherwise the default pause starts at 60 minutes and increases after repeated refusals.
+
+Under **Request limits**, set **Requests kept for new uploads (%)** on a supported indexer. Tantalar uses 25% by default. Set it to 0 to stop these checks. This share comes from the existing limits.
+
+One check compares recent uploads with many titles. The **New uploads check** job runs every 15 minutes. A low request limit can make an indexer wait longer. Tantalar still searches for individual titles, including older releases.
+
+Under **Account limits**, set a **Search limit** and a **Grab limit** if your indexer counts them separately. Select the period for each limit. These limits include requests you start yourself. Select **Save indexer**.
+
+A grab requests an NZB or torrent file. Its size does not affect the count. Tantalar cannot count requests that other apps make independently. Leave room for them if they use the same account.
 
 ### Search a torrent site with a site file
 
@@ -74,9 +82,9 @@ A Usenet provider sells access to a news server, which holds the files. You get 
 4. Set **Connections**, from 1 to 32, within your provider's limit. It starts at 4.
 5. Select **Test connection**. When you see **Connected to …**, select **Save server**.
 
-You can add a second provider, for when the first one is missing part of a download or does not answer. Tantalar tries it last. To change the order, edit **Priority** under **Show advanced settings**: the lowest number comes first.
+You can add a second provider, for when the first one is missing part of a download or does not answer. Tantalar tries it last. To change the order, edit **Priority** under **Advanced settings**: the lowest number comes first.
 
-To keep the password out of Tantalar, turn on **Read the password from an environment variable** under **Show advanced settings**. Under **Environment variable**, enter a name that starts with `TANTALAR_SECRET_` and ends with a word of your own in capitals, such as `USENET_PASSWORD`. Select **Save server**. Then [set an environment variable](/install/manage/#set-an-environment-variable) with that name and the password as its value. After Tantalar starts again, the server shows **Password saved**.
+To keep the password out of Tantalar, turn on **Read the password from an environment variable** under **Advanced settings**. Under **Environment variable**, enter a name that starts with `TANTALAR_SECRET_` and ends with a word of your own in capitals, such as `USENET_PASSWORD`. Select **Save server**. Then [set an environment variable](/install/manage/#set-an-environment-variable) with that name and the password as its value. After Tantalar starts again, the server shows **Password saved**.
 
 ### Check that repair and unpacking work
 

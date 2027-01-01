@@ -22,7 +22,15 @@ The **Queue** tab has one row for each download.
 | **Completed** | You added it with **Add Usenet job** or **Add Torrent job**, so it does not go into your library. The **Detail** column shows where the files are. |
 | **Failed** | The **Detail** column gives the reason. |
 
-A row disappears when the file is in your library. To see it again, turn on **Show history**. Its status there is **Removed**, because it left the queue. **Imported** in the **Import handoff** column means that the file is in your library.
+A row disappears when the file is in your library. To see it again, turn on **Show history**. Its status there is **Removed**, because it left the queue. **Imported** in the **Import** column means that the file is in your library.
+
+## Change the start order
+
+Select the **Queue** column to see the start order. Drag the numbered handle of a waiting download to its new place. You can also select the number to open the move menu. With the keyboard, focus the handle and use the arrow keys.
+
+The built-in Usenet and torrent engines each have their own order. A move does not interrupt a running transfer or import. If another client controls the order, make the change in that client.
+
+The **Codec** column shows the video format when available. Select a codec to filter the list.
 
 ## Pause, retry or remove
 

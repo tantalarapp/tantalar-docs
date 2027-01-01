@@ -24,7 +24,7 @@ Tantalar accepts agents from another computer only through HTTPS, even inside yo
 
 1. If Tantalar runs in Docker, open your Compose file. Under `ports`, copy the line for 8790 and change 8790 to 8642 in both places. Then run `docker compose up -d`.
 2. In your reverse proxy, send an address of your own, such as `https://agents.example.com`, to port 8642 on the server. Do not add a sign-in page to this address, because an agent cannot use it. Do not open port 8642 on your router.
-3. In **Control → Integrations → MCP**, select **Show server settings**, then **Show advanced settings**.
+3. In **Control → Integrations → MCP**, select **Server settings**, then **Advanced settings**.
 4. Change **Bind address** to `0.0.0.0`, so that the proxy can reach Tantalar. Skip this step only if the proxy and Tantalar run on the same computer, both without Docker.
 5. Turn on **Traffic uses a trusted reverse proxy with TLS**.
 6. In **Client endpoint**, enter your address, such as `https://agents.example.com/`.
@@ -46,7 +46,7 @@ Tantalar accepts agents from another computer only through HTTPS, even inside yo
 
 This lets an agent add titles, start and control downloads, scan libraries and mark things as watched. An agent can misunderstand you, so allow only what you need.
 
-1. In **Control → Integrations → MCP**, select **Show server settings**, then **Show advanced settings**.
+1. In **Control → Integrations → MCP**, select **Server settings**, then **Advanced settings**.
 2. Turn on **Enable the global mutation gate** and select **Apply configuration**.
 3. [Make a key](#make-a-key). Under **Write scopes**, tick what the agent may change: `library.write`, `acquisition.write`, `queue.write` or `serving.write`. Then select **Create key with write scopes**.
 
@@ -72,7 +72,7 @@ In **Control → Integrations → MCP**, select **Revoke** next to the key, then
 
 Tantalar listens for agents on port 8642 of its own computer, even when no agent has a key. To stop that:
 
-1. In **Control → Integrations → MCP**, select **Show server settings**.
+1. In **Control → Integrations → MCP**, select **Server settings**.
 2. Turn off **Enable Streamable HTTP**.
 3. Select **Apply configuration**. The page now shows **No active endpoint**.
 
@@ -80,7 +80,7 @@ Tantalar listens for agents on port 8642 of its own computer, even when no agent
 
 At first, an agent can make 120 requests a minute, and one answer can be up to 1 MB and take up to 30 seconds.
 
-1. In **Control → Integrations → MCP**, select **Show server settings**, then **Show advanced settings**.
+1. In **Control → Integrations → MCP**, select **Server settings**, then **Advanced settings**.
 2. Change **Requests per minute**, **Maximum result (bytes)** or **Timeout (ms)**.
 3. Select **Apply configuration**.
 
@@ -88,7 +88,7 @@ At first, an agent can make 120 requests a minute, and one answer can be up to 1
 
 | What you see | What to do |
 | --- | --- |
-| **Server needs attention** | Another program probably uses port 8642. Select **Show server settings**, enter another **Port**, such as `8643`, and select **Apply configuration**. Use that port in the address too. |
+| **Server needs attention** | Another program probably uses port 8642. Select **Server settings**, enter another **Port**, such as `8643`, and select **Apply configuration**. Use that port in the address too. |
 | "The server rejected the API key" | Make a new key. |
 | "The endpoint did not accept the transport request" | Check that your reverse proxy runs and sends the address to port 8642. |
 | The test passes, but the agent cannot connect | The test runs on the server. Check that the agent's computer can open the address too. |
