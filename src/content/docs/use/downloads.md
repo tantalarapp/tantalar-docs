@@ -24,6 +24,8 @@ The **Queue** tab shows active downloads and files that still need an import.
 
 Open **History** for finished, failed, cancelled and removed downloads. **Activity** shows the last change in your time zone, with the newest first. You can search and sort History separately from Queue. **Imported** in the **Import** column means that the file is in your library.
 
+[![Download history with the latest activity first](/screens/download-history.webp)](/screens/download-history.webp)
+
 ## Change the start order
 
 Select the **Queue** column to see the start order. Drag the numbered handle of a waiting download to its new place. You can also select the number to open the move menu. With the keyboard, focus the handle and use the arrow keys.
