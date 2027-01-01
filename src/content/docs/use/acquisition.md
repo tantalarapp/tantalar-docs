@@ -13,9 +13,10 @@ Create an account with an indexer first. Its account or API page shows an addres
 
 1. Open **Control → Acquisition → Indexers** and select **Add indexer**.
 2. Enter a **Name** and choose the **Protocol** that the indexer lists: **Newznab (Usenet)** or **Torznab (torrent)**.
-3. Enter the **Base URL**, such as `https://indexer.example.com`, without `/api` at the end.
+3. Enter the **Base URL**, such as `https://indexer.example.com` or `https://indexer.example.com/api`.
 4. Enter the **API key**. Tantalar cannot search without one.
-5. Select **Save indexer**, then **Test** on its row.
+5. Select **Test connection** to check the address before saving. A 404 response means that the server could not find that address.
+6. Select **Save indexer**, then **Test** on its row to record the search types it supports.
 
 [![The Indexers page with three indexers and their Test and Edit buttons](/screens/indexers.webp)](/screens/indexers.webp)
 
@@ -86,9 +87,11 @@ A Usenet provider sells access to a news server, which holds the files. You get 
 4. Set **Connections**, from 1 to 32, within your provider's limit. It starts at 4.
 5. Select **Test connection**. When you see **Connected to …**, select **Save server**.
 
+Select **Test** on a server to check its saved settings. Select **Edit** to change or remove it. Sorting the list does not change the order for downloads.
+
 You can add a second provider, for when the first one is missing part of a download or does not answer. Tantalar tries it last. To change the order, edit **Priority** under **Advanced settings**: the lowest number comes first.
 
-To keep the password out of Tantalar, turn on **Read the password from an environment variable** under **Advanced settings**. Under **Environment variable**, enter a name that starts with `TANTALAR_SECRET_` and ends with a word of your own in capitals, such as `USENET_PASSWORD`. Select **Save server**. Then [set an environment variable](/install/manage/#set-an-environment-variable) with that name and the password as its value. After Tantalar starts again, the server shows **Password saved**.
+To keep the password out of Tantalar, turn on **Read the password from an environment variable** under **Advanced settings**. Under **Environment variable**, enter a name that starts with `TANTALAR_SECRET_` and ends with a word of your own in capitals, such as `USENET_PASSWORD`. Select **Save server**. Then [set an environment variable](/install/manage/#set-an-environment-variable) with that name and the password as its value. After Tantalar starts again, check for **Environment variable** in the **Password** column.
 
 ### Check that repair and unpacking work
 

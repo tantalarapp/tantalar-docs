@@ -55,7 +55,7 @@ Open **Control → Acquisition → Downloads** and find the download in the **Qu
 - **Verifying**, **Repairing**, **Extracting**, **Awaiting import** or **Importing**: Tantalar is still working on it. Wait until the row disappears.
 - **Completed**: you added this download with **Add Usenet job** or **Add Torrent job**, so Tantalar does not add it to your library. The **Detail** column shows where the files are.
 - **Failed**: the **Detail** column gives the reason. [See what to do](/use/downloads/#fix-a-failed-download).
-- **No row**: turn on **Show history**. If **Import handoff** says **Imported**, the file is in your library. Search for the title in Media. If that column is empty, somebody removed the download before Tantalar added it. [Choose a release](/use/titles/#choose-a-download-yourself) again.
+- **No row**: open **History**. If **Import** says **Imported**, the file is in your library. Search for the title in Media. If that column is empty, somebody removed the download before Tantalar added it. [Choose a release](/use/titles/#choose-a-download-yourself) again.
 
 ## A download cannot be repaired or unpacked
 

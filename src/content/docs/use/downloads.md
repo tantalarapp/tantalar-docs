@@ -7,7 +7,7 @@ description: Follow, pause, retry and remove downloads, and limit their speed an
 
 ## Follow a download
 
-The **Queue** tab has one row for each download.
+The **Queue** tab shows active downloads and files that still need an import.
 
 [![The Downloads page, with the data of the last seven days above the queue](/screens/downloads.webp)](/screens/downloads.webp)
 
@@ -22,7 +22,7 @@ The **Queue** tab has one row for each download.
 | **Completed** | You added it with **Add Usenet job** or **Add Torrent job**, so it does not go into your library. The **Detail** column shows where the files are. |
 | **Failed** | The **Detail** column gives the reason. |
 
-A row disappears when the file is in your library. To see it again, turn on **Show history**. Its status there is **Removed**, because it left the queue. **Imported** in the **Import** column means that the file is in your library.
+Open **History** for finished, failed, cancelled and removed downloads. **Activity** shows the last change in your time zone, with the newest first. You can search and sort History separately from Queue. **Imported** in the **Import** column means that the file is in your library.
 
 ## Change the start order
 
@@ -94,4 +94,4 @@ All connections and downloads of one news server share its limit. The limits do 
 
 ## Check how much you downloaded
 
-The chart at the top of the **Queue** and **Wanted** tabs shows the amount for each of the last **7 days** or **30 days**. **Live** shows the speed of the last 5 minutes. If your Usenet account has a monthly limit, select **30 days** and **Show table** to see the figures for each news server.
+The chart at the top of the **Queue**, **History** and **Wanted** tabs shows the amount for each of the last **7 days** or **30 days**. **Live** shows the speed of the last 5 minutes. If your Usenet account has a monthly limit, select **30 days** and **Show table** to see the figures for each news server.
