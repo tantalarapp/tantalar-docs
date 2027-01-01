@@ -82,7 +82,7 @@ Before you monitor a movie, look at the **Target** column in **Managed titles**.
 1. In **Managed titles**, tick the titles.
 2. Select **Monitor**, then confirm.
 
-Tantalar then looks for better copies of [20 files every 6 hours](/use/quality/#when-tantalar-replaces-a-file). It skips titles that you added by matching a file by hand. **Unmonitor** stops the search.
+Tantalar then looks for better copies of [up to 100 files every 6 hours](/use/quality/#when-tantalar-replaces-a-file). It skips titles that you added by matching a file by hand. **Unmonitor** stops the search.
 
 ## Remove a title
 

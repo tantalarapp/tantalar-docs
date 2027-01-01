@@ -13,8 +13,8 @@ Jobs are the tasks that Tantalar runs by itself, such as scans, searches and bac
 
 | Job | Default | What it does |
 |---|---|---|
-| **Missing media search** | Every 15 minutes | Looks for [monitored](/use/titles/#start-or-stop-monitoring-many-titles) movies and episodes that are out and have no file, 20 at a time. |
-| **Quality upgrade search** | Every 6 hours | Looks for better copies of monitored titles that have a file, 20 files at a time. |
+| **Missing media search** | Every 15 minutes | Looks for [monitored](/use/titles/#start-or-stop-monitoring-many-titles) movies and episodes that are out and have no file, up to 100 at a time. |
+| **Quality upgrade search** | Every 6 hours | Looks for better copies of monitored titles that have a file, up to 100 files at a time. |
 | **Library scan** | Every 168 hours (one week) | Finds new and removed files. |
 | **Metadata refresh** | Daily at 03:00 UTC | Updates titles, release dates and artwork, up to 50 titles in each library. |
 | **Recycle-bin cleanup** | Daily at 04:30 UTC | Deletes recycled files that are past their limit. |

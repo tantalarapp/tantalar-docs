@@ -50,7 +50,7 @@ A grab requests an NZB or torrent file. The size of the download does not affect
 
 If Tantalar reaches a limit that you entered, the indexer status shows which limit caused the pause. The indexer can also refuse requests directly. If it gives a time to try again, Tantalar waits until then. Other indexers can continue.
 
-Under **Automatic search options**, use **Check new uploads** on supported indexers. One check compares recent uploads with many titles. Tantalar reserves no requests for these checks. It still searches for individual titles, including older releases.
+Under **Automatic search options**, use **Check new uploads** on supported indexers. One check compares recent uploads with many titles. These checks have no fixed share of the requests. When a check is due, it can use the last available request. It still searches for individual titles, including older releases.
 
 ### Search a torrent site with a site file
 
@@ -133,7 +133,7 @@ Tantalar downloads the files but does not add them to your library. [Downloads](
 
 To try your setup, [search releases](/use/titles/#choose-a-download-yourself) for a movie.
 
-Tantalar also searches by itself. Every 15 minutes, it looks for 20 monitored movies and episodes that have no file. It downloads the best release that fits the title's [quality profile](/use/quality/), renames it and adds it to Media.
+Tantalar also searches by itself. Every 15 minutes, it looks for up to 100 monitored movies and episodes that have no file. It downloads the best release that fits the title's [quality profile](/use/quality/), renames it and adds it to Media.
 
 If nothing downloads, check that:
 

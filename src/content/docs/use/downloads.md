@@ -61,7 +61,7 @@ The **Detail** column says what went wrong. If it asks for another release and t
 
 ## See what is missing
 
-The **Wanted** tab lists every monitored movie and episode that has no file. Every 15 minutes, Tantalar searches for 20 of those that are already released. To search now, tick the rows and select **Auto search**, which downloads the best release for each one. To choose for yourself, select **Search releases** on a row.
+The **Wanted** tab lists every monitored movie and episode that has no file. Every 15 minutes, Tantalar searches for up to 100 of those that are already released. To search now, tick the rows and select **Auto search**, which downloads the best release for each one. To choose for yourself, select **Search releases** on a row.
 
 ## Limit downloads
 
