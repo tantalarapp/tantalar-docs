@@ -28,7 +28,7 @@ Open **History** for finished, failed, cancelled and removed downloads. **Activi
 
 ## Change the start order
 
-Select the **Queue** column to see the start order. Drag the numbered handle of a waiting download to its new place. You can also select the number to open the move menu. With the keyboard, focus the handle and use the arrow keys.
+Select the **Queue** column to see the start order. Select **Move up** or **Move down** beside the queue number. Each press moves a waiting download one place.
 
 The built-in Usenet and torrent engines each have their own order. A move does not interrupt a running transfer or import. If another client controls the order, make the change in that client.
 

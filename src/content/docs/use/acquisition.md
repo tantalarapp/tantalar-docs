@@ -87,6 +87,8 @@ A Usenet provider sells access to a news server, which holds the files. You get 
 4. Set **Connections**, from 1 to 32, within your provider's limit. It starts at 4.
 5. Select **Test connection**. When you see **Connected to …**, select **Save server**.
 
+[![Usenet servers and the download app selector](/screens/usenet.webp)](/screens/usenet.webp)
+
 Select **Test** on a server to check its saved settings. Select **Edit** to change or remove it. Sorting the list does not change the order for downloads.
 
 You can add a second provider, for when the first one is missing part of a download or does not answer. Tantalar tries it last. To change the order, edit **Priority** under **Advanced settings**: the lowest number comes first.
