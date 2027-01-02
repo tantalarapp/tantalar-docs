@@ -7,7 +7,7 @@ A plugin adds a feature to Tantalar, such as a new place to search for downloads
 
 To see them, open **Control → Plugins**.
 
-[![The Plugins page with ten built-in plugins, all healthy](/screens/plugins.webp)](/screens/plugins.webp)
+[![The Plugins page with the health of each active plugin](/screens/plugins.webp)](/screens/plugins.webp)
 
 ## Built-in plugins
 
@@ -20,8 +20,12 @@ To see them, open **Control → Plugins**.
 | TMDB & TVDB Metadata | Fetches titles, posters and descriptions from TMDB. It does not use TVDB. |
 | Native Usenet | Downloads from Usenet. |
 | Native Torrent | Downloads torrents. |
-| VPN Manager | Sends downloads through your VPN. |
+| VPN Manager | Sends built-in Usenet and torrent downloads through your VPN. |
+| Torznab & Newznab Indexers | Searches your indexers for releases. |
+| Webhook | Sends event notifications to a web address. |
 | MCP | Answers [AI agents](/mcp/). |
+
+You can also [connect an external download app](/use/download-apps/). The experimental plugins support SABnzbd, NZBGet, qBittorrent, Transmission and Deluge. These apps use their own network connection.
 
 ## Check a plugin's health
 
